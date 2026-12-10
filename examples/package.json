@@ -32,7 +32,7 @@
     "@pdg/compare": "^1.0.9",
     "@pdg/data": "^1.0.9",
     "@pdg/eslint-plugin-react-hook": "^1.0.5",
-    "@pdg/react-admin-layout": "^1.0.58",
+    "@pdg/react-admin-layout": "^1.0.60",
     "@pdg/react-hook": "^2.0.25",
     "@rspack/cli": "^2.3.0",
     "@rspack/core": "^2.3.0",
