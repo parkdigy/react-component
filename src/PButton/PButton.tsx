@@ -1,10 +1,11 @@
-import React, { useMemo } from 'react';
+import React from 'react';
 import classNames from 'classnames';
-import { Button, darken, Tooltip } from '@mui/material';
+import { Box, Button, darken, Tooltip } from '@mui/material';
 import { type PButtonProps as Props } from './PButton.types';
 import PIcon from '../PIcon';
 import { contains } from '@pdg/compare';
 import { PFlexRowBox } from '../PFlexRowBox';
+import { PBaseComponent } from '../PBaseComponent';
 
 const NamedColor = ['inherit', 'primary', 'secondary', 'error', 'info', 'success', 'warning'] as const;
 
@@ -13,11 +14,6 @@ const PButton = ({
   size,
   children,
   className,
-  ph,
-  pv,
-  mh,
-  mv,
-  style: initStyle,
   sx: initSx,
   color: initColor,
   disabled,
@@ -35,46 +31,19 @@ const PButton = ({
   ...props
 }: Props) => {
   /********************************************************************************************************************
-   * Memo
-   * ******************************************************************************************************************/
-
-  const style = useMemo(() => {
-    const newStyle: React.CSSProperties = {
-      ...initStyle,
-    };
-    if (ph !== undefined) {
-      newStyle.paddingLeft = ph;
-      newStyle.paddingRight = ph;
-    }
-    if (pv !== undefined) {
-      newStyle.paddingTop = pv;
-      newStyle.paddingBottom = pv;
-    }
-    if (mh !== undefined) {
-      newStyle.marginLeft = mh;
-      newStyle.marginRight = mh;
-    }
-    if (mv !== undefined) {
-      newStyle.marginTop = mv;
-      newStyle.marginBottom = mv;
-    }
-    return newStyle;
-  }, [initStyle, mh, mv, ph, pv]);
-
-  /********************************************************************************************************************
    * Variable
    * ******************************************************************************************************************/
 
   const color = contains(NamedColor, initColor) ? initColor : undefined;
 
   const content = (
-    <Button
+    <PBaseComponent
+      baseComponent={Button}
       variant={variant}
       size={size}
       color={color}
       disabled={disabled}
       className={classNames(className, 'PButton')}
-      style={style}
       sx={
         variant === 'contained'
           ? {
@@ -135,7 +104,7 @@ const PButton = ({
           </PIcon>
         )}
       </PFlexRowBox>
-    </Button>
+    </PBaseComponent>
   );
 
   /********************************************************************************************************************

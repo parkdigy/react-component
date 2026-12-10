@@ -2,7 +2,7 @@
  * 아이콘과 텍스트를 함께 표시하는 컴포넌트
  * ******************************************************************************************************************/
 
-import React, { useMemo } from 'react';
+import React from 'react';
 import { type PIconTextProps as Props } from './PIconText.types';
 import { PIcon } from '../PIcon';
 import classNames from 'classnames';
@@ -19,27 +19,8 @@ const PIconText = ({
   iconProps: initIconProps,
   textProps,
   helper,
-  ph,
-  pv,
-  ...otherProps
+  ...props
 }: Props) => {
-  /********************************************************************************************************************
-   * Memo
-   * ******************************************************************************************************************/
-
-  const props: Props = useMemo(() => {
-    const newProps: Props = { ...otherProps };
-    if (ph !== undefined) {
-      newProps.paddingLeft = ph;
-      newProps.paddingRight = ph;
-    }
-    if (pv !== undefined) {
-      newProps.paddingTop = pv;
-      newProps.paddingBottom = pv;
-    }
-    return newProps;
-  }, [otherProps, ph, pv]);
-
   /********************************************************************************************************************
    * Render
    * ******************************************************************************************************************/

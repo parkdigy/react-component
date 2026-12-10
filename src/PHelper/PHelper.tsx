@@ -12,7 +12,6 @@ export const PHelper = ({
   icon = 'HelpOutline',
   size,
   position,
-  opacity,
   children,
   ...props
 }: Props) => {
@@ -30,7 +29,7 @@ export const PHelper = ({
     if (!React.isValidElement(text) && !['string', 'number'].includes(typeof text)) return null;
     if (typeof text === 'string' && text === '') return null;
 
-    const style: CSSProperties = { opacity };
+    const style: CSSProperties = {};
     if (existsChildren) {
       if (position === 'left') {
         style.marginRight = '0.1em';
@@ -51,7 +50,7 @@ export const PHelper = ({
         {icon}
       </PIcon>
     );
-  }, [className, existsChildren, icon, initStyle, opacity, position, props, size, sx, text]);
+  }, [className, existsChildren, icon, initStyle, position, props, size, sx, text]);
 
   /********************************************************************************************************************
    * Render

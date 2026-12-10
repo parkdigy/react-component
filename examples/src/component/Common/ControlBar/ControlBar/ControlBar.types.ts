@@ -1,3 +1,3 @@
-import { BoxProps } from '@mui/material';
+import { PBoxProps } from '../../../../../../src';
 
-export interface ControlBarProps extends BoxProps {}
+export interface ControlBarProps extends PBoxProps {}

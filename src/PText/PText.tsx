@@ -1,24 +1,19 @@
 import React, { useMemo } from 'react';
 import { type PTextProps as Props } from './PText.types';
-import { Typography, useTheme } from '@mui/material';
 import classNames from 'classnames';
 import { PHelper, type PHelperProps } from '../PHelper';
+import { PTypography } from '../PTypography';
+import { type SxProps, type Theme, useTheme } from '@mui/material';
+import { type AllSystemCSSProperties } from '@mui/system';
 
 export const PText = ({
   display = 'inline-block',
   line,
   center,
   className,
-  size,
   color,
+  size,
   helper,
-  ph,
-  pv,
-  mh,
-  mv,
-  fullWidth,
-  fullHeight,
-  fullSize,
   children,
   ...initProps
 }: Props) => {
@@ -39,6 +34,8 @@ export const PText = ({
         ...initProps?.style,
       },
     };
+
+    // newSxProps.color = color;
     if (size) {
       switch (size) {
         case 'inherit':
@@ -56,57 +53,35 @@ export const PText = ({
           newTextProps.style.fontSize = size;
           break;
       }
-    }
-    switch (color) {
-      case 'primary':
-        newTextProps.style.color = theme.palette.primary.main;
-        break;
-      case 'secondary':
-        newTextProps.style.color = theme.palette.secondary.main;
-        break;
-      case 'error':
-        newTextProps.style.color = theme.palette.error.main;
-        break;
-      case 'warning':
-        newTextProps.style.color = theme.palette.warning.main;
-        break;
-      case 'info':
-        newTextProps.style.color = theme.palette.info.main;
-        break;
-      case 'success':
-        newTextProps.style.color = theme.palette.success.main;
-        break;
-      default:
-        newTextProps.style.color = color;
-    }
 
-    if (ph !== undefined) {
-      newTextProps.paddingLeft = ph;
-      newTextProps.paddingRight = ph;
-    }
-    if (pv !== undefined) {
-      newTextProps.paddingTop = pv;
-      newTextProps.paddingBottom = pv;
-    }
-    if (mh !== undefined) {
-      newTextProps.marginLeft = mh;
-      newTextProps.marginRight = mh;
-    }
-    if (mv !== undefined) {
-      newTextProps.marginTop = mv;
-      newTextProps.marginBottom = mv;
+      // switch (color) {
+      //   case 'primary':
+      //     newTextProps.style.color = theme.palette.primary.main;
+      //     break;
+      //   case 'secondary':
+      //     newTextProps.style.color = theme.palette.secondary.main;
+      //     break;
+      //   case 'error':
+      //     newTextProps.style.color = theme.palette.error.main;
+      //     break;
+      //   case 'warning':
+      //     newTextProps.style.color = theme.palette.warning.main;
+      //     break;
+      //   case 'info':
+      //     newTextProps.style.color = theme.palette.info.main;
+      //     break;
+      //   case 'success':
+      //     newTextProps.style.color = theme.palette.success.main;
+      //     break;
+      //   default:
+      //     newTextProps.style.color = color;
+      // }
     }
     if (center) {
       newTextProps.textAlign = 'center';
     }
-    if (fullWidth || fullSize) {
-      newTextProps.width = '100%';
-    }
-    if (fullHeight || fullSize) {
-      newTextProps.height = '100%';
-    }
     return newTextProps;
-  }, [center, color, fullHeight, fullSize, fullWidth, initProps, mh, mv, ph, pv, size, theme]);
+  }, [center, initProps, size]);
 
   /********************************************************************************************************************
    * Render
@@ -114,16 +89,16 @@ export const PText = ({
 
   return (() => {
     const content = (
-      <Typography display={line ? 'block' : display} className={classNames('PText', className)} {...props}>
+      <PTypography display={line ? 'block' : display} className={classNames('PText', className)} {...props}>
         {children}
-      </Typography>
+      </PTypography>
     );
 
     if (!helper) return content;
 
     if (typeof helper === 'object' && Object.keys(helper).includes('text')) {
       return (
-        <PHelper size={size} color={color} {...(helper as PHelperProps)}>
+        <PHelper size={size} {...(helper as PHelperProps)}>
           {content}
         </PHelper>
       );

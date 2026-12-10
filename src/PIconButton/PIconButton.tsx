@@ -3,16 +3,13 @@ import { type PIconButtonProps as Props } from './PIconButton.types';
 import { IconButton, Tooltip } from '@mui/material';
 import PIcon from '../PIcon';
 import classNames from 'classnames';
-import { contains } from '@pdg/compare';
-
-const NamedColor = ['inherit', 'primary', 'secondary', 'error', 'info', 'success', 'warning'] as const;
+import { PBaseComponent } from '../PBaseComponent';
 
 export const PIconButton = ({
   children,
   className,
   sx: initSx,
   size,
-  color: initColor,
   iconSize,
   iconProps,
   tooltip,
@@ -22,23 +19,16 @@ export const PIconButton = ({
   ...props
 }: Props) => {
   /********************************************************************************************************************
-   * Variable
-   * ******************************************************************************************************************/
-
-  const color = contains(NamedColor, initColor) ? initColor : undefined;
-
-  /********************************************************************************************************************
    * Render
    * ******************************************************************************************************************/
 
   const content = useMemo(
     () => (
-      <IconButton
-        color={color}
+      <PBaseComponent
+        baseComponent={IconButton}
         className={classNames('PIconButton', className)}
         size={size}
         sx={{
-          color: color ? undefined : initColor,
           width: fullWidth ? '100%' : undefined,
           ...initSx,
         }}
@@ -47,9 +37,9 @@ export const PIconButton = ({
         <PIcon {...iconProps} size={iconSize ?? size} className={classNames('PIconButton-Icon', iconProps?.className)}>
           {children}
         </PIcon>
-      </IconButton>
+      </PBaseComponent>
     ),
-    [children, className, color, fullWidth, iconProps, iconSize, initColor, initSx, props, size]
+    [children, className, fullWidth, iconProps, iconSize, initSx, props, size]
   );
 
   /********************************************************************************************************************

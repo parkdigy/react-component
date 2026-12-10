@@ -3,6 +3,7 @@ import { type PReactCodeProps as Props } from './PReactCode.types';
 import { Box, styled } from '@mui/material';
 import classNames from 'classnames';
 import { makeObjectValue } from './PReactCode.function.private';
+import { PBox } from '../PBox';
 
 export const PReactCode = ({ className, name, content, props, ...boxProps }: Props) => {
   /********************************************************************************************************************
@@ -62,7 +63,7 @@ export default PReactCode;
  * Styled Component
  * ******************************************************************************************************************/
 
-const StyledBox = styled(Box)`
+const StyledBox = styled(PBox)`
   margin-top: 20px;
   font-size: 13px;
   border: 1px solid black;

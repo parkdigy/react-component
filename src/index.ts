@@ -1,3 +1,4 @@
+export * from './@Common';
 export * from './PText';
 export * from './PBusinessNoText';
 export * from './PDateText';

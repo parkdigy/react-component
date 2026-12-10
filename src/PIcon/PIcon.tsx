@@ -5,14 +5,17 @@
  * ******************************************************************************************************************/
 
 import React, { type CSSProperties, useCallback, useMemo, useRef, useState } from 'react';
-import { Icon, Tooltip } from '@mui/material';
+import { Icon, type IconProps, type Theme, Tooltip } from '@mui/material';
 import { type PIconProps as Props } from './PIcon.types';
 import classNames from 'classnames';
 import { contains } from '@pdg/compare';
 import { finalStyleFontSize, getParentSize } from './PIcon.function.private';
 import { useEventLayoutEffect, useFirstSkipChanged } from '@pdg/react-hook';
+import { PBaseComponent } from '../PBaseComponent';
+import type { SystemCssProperties } from '@mui/system';
+import { mergeSx } from '../@Common';
 
-const NamedFontSize = ['large', 'medium', 'small'] as const;
+const NamedFontSize = ['inherit', 'large', 'medium', 'small'] as const;
 const NamedColor = [
   'inherit',
   'action',
@@ -29,12 +32,12 @@ const PIcon = ({
   ref,
   className,
   children: InitChildren,
-  style: initStyle,
-  size,
-  color,
+  size: initSize,
+  color: initColor,
   tooltip,
   tooltipPlacement = 'top',
   tooltipProps,
+  sx,
   ...props
 }: Props) => {
   /********************************************************************************************************************
@@ -42,70 +45,6 @@ const PIcon = ({
    * ******************************************************************************************************************/
 
   const innerRef = useRef<HTMLSpanElement | null>(null);
-
-  /********************************************************************************************************************
-   * State
-   * ******************************************************************************************************************/
-
-  const [styleFontSize, setStyleFontSize] = useState<string | number>();
-
-  /********************************************************************************************************************
-   * Variable
-   * ******************************************************************************************************************/
-
-  const iconFontSize = contains(NamedFontSize, size) ? size : undefined;
-
-  /********************************************************************************************************************
-   * resetStyleFontSize
-   * ******************************************************************************************************************/
-
-  const resetStyleFontSize = useCallback(() => {
-    const el = innerRef.current;
-    if (el && iconFontSize === undefined) {
-      let sizeValue: number | undefined = undefined;
-      let sizeUnit: string | undefined = undefined;
-
-      if (size === 'inherit') {
-        const parentSize = getParentSize(el);
-        if (parentSize) {
-          sizeValue = parentSize.sizeValue;
-          sizeUnit = parentSize.sizeUnit;
-        }
-      } else if (typeof size === 'number') {
-        sizeValue = size;
-        sizeUnit = 'px';
-      } else if (typeof size === 'string') {
-        sizeValue = parseFloat(size);
-        sizeUnit = size.replace(sizeValue.toString(), '');
-      }
-
-      if (sizeValue && sizeUnit) {
-        setStyleFontSize(finalStyleFontSize(sizeValue, sizeUnit, el));
-      }
-    } else {
-      setStyleFontSize(undefined);
-    }
-  }, [iconFontSize, size]);
-
-  /********************************************************************************************************************
-   * Changed
-   * ******************************************************************************************************************/
-
-  useFirstSkipChanged(() => {
-    if (contains(NamedFontSize, size)) {
-      setStyleFontSize(undefined);
-    }
-  }, [size]);
-
-  /********************************************************************************************************************
-   * Effect
-   * ******************************************************************************************************************/
-
-  useEventLayoutEffect(() => {
-    if (!contains(NamedFontSize, size)) {
-      resetStyleFontSize();
-    }
-  }, []);
 
   /********************************************************************************************************************
    * Variable
@@ -121,35 +60,39 @@ const PIcon = ({
         }
       }
       innerRef.current = r;
-      resetStyleFontSize();
     },
-    [ref, resetStyleFontSize]
+    [ref]
   );
 
   const content = useMemo(() => {
     if (InitChildren === undefined) {
       return null;
     } else {
-      const style: CSSProperties = {
-        ...initStyle,
-      };
-      if (styleFontSize != null) {
-        style.fontSize = styleFontSize;
+      const extraSx: SystemCssProperties<Theme> = {};
+
+      let fontSize: IconProps['fontSize'] = undefined;
+      let color: IconProps['color'] = undefined;
+
+      if (typeof initSize === 'string' && contains(NamedFontSize, initSize)) {
+        fontSize = initSize;
+      } else {
+        extraSx.fontSize = initSize;
       }
 
-      const finalColor = contains(NamedColor, color) ? color : undefined;
-
-      if (finalColor === undefined && color !== undefined) {
-        style.color = color;
+      if (typeof initColor === 'string' && contains(NamedColor, initColor)) {
+        color = initColor;
+      } else {
+        extraSx.color = initColor;
       }
 
       return (
-        <Icon
+        <PBaseComponent<IconProps>
+          baseComponent={Icon}
           ref={contentIconRef}
-          fontSize={iconFontSize}
-          color={finalColor}
+          fontSize={fontSize}
+          color={color}
           className={classNames('PIcon', className)}
-          style={style}
+          sx={mergeSx(sx, extraSx)}
           {...props}
         >
           {typeof InitChildren === 'string' ? (
@@ -157,10 +100,10 @@ const PIcon = ({
           ) : (
             <InitChildren />
           )}
-        </Icon>
+        </PBaseComponent>
       );
     }
-  }, [InitChildren, className, color, contentIconRef, iconFontSize, initStyle, props, styleFontSize]);
+  }, [InitChildren, className, contentIconRef, initColor, initSize, props, sx]);
 
   /********************************************************************************************************************
    * Render
