@@ -18,3 +18,4 @@ export * from './PFlexColumnBox';
 export * from './PStack';
 export * from './PBox';
 export * from './PCopyToClipboard';
+export * from './PGrid';

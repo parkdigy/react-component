@@ -150,7 +150,7 @@ var PCommonBaseCssPropertyKeys = ['border', 'borderColor', 'borderStyle', 'borde
 
 /********************************************************************************************************************
  * PCommonCssProperties
- * ******************************************************************************************************************/var _excluded$k = ["sx", "children", "color", "bgcolor", "backgroundColor", "borderColor", "borderTopColor", "borderRightColor", "borderBottomColor", "borderLeftColor", "outlineColor", "ph", "pv", "mh", "mv", "fullSize", "fullWidth", "fullHeight", "baseComponent", "customCssProperties"];
+ * ******************************************************************************************************************/var _excluded$l = ["sx", "children", "color", "bgcolor", "backgroundColor", "borderColor", "borderTopColor", "borderRightColor", "borderBottomColor", "borderLeftColor", "outlineColor", "ph", "pv", "mh", "mv", "fullSize", "fullWidth", "fullHeight", "baseComponent", "customCssProperties"];
 var PBaseComponent = function PBaseComponent(t0) {
   var $ = compilerRuntime.c(59);
   var Component;
@@ -196,7 +196,7 @@ var PBaseComponent = function PBaseComponent(t0) {
     fullHeight = _t.fullHeight;
     Component = _t.baseComponent;
     customCssProperties = _t.customCssProperties;
-    initProps = _objectWithoutProperties(_t, _excluded$k);
+    initProps = _objectWithoutProperties(_t, _excluded$l);
     $[0] = t0;
     $[1] = Component;
     $[2] = children;
@@ -412,7 +412,7 @@ function _temp$3(v) {
         return v;
       }
   }
-}var _excluded$j = ["ref", "className", "children", "size", "color", "tooltip", "tooltipPlacement", "tooltipProps", "sx"];
+}var _excluded$k = ["ref", "className", "children", "size", "color", "tooltip", "tooltipPlacement", "tooltipProps", "sx"];
 var NamedFontSize = ['inherit', 'large', 'medium', 'small'];
 var NamedColor$1 = ['inherit', 'action', 'disabled', 'primary', 'secondary', 'error', 'info', 'success', 'warning'];
 var PIcon = function PIcon(t0) {
@@ -438,7 +438,7 @@ var PIcon = function PIcon(t0) {
     t1 = _t.tooltipPlacement;
     tooltipProps = _t.tooltipProps;
     sx = _t.sx;
-    props = _objectWithoutProperties(_t, _excluded$j);
+    props = _objectWithoutProperties(_t, _excluded$k);
     $[0] = t0;
     $[1] = InitChildren;
     $[2] = className;
@@ -617,7 +617,7 @@ function _temp$2(letter, idx) {
     t0 = $[1];
   }
   return t0;
-};var _excluded$i = ["className", "span", "inline", "center", "centerHorizontal", "centerCenter", "gap", "spacing", "flexWrap", "nowrap", "alignItems", "justifyContent"];
+};var _excluded$j = ["className", "span", "inline", "center", "centerHorizontal", "centerCenter", "gap", "spacing", "flexWrap", "nowrap", "alignItems", "justifyContent"];
 var PFlexRowBox = function PFlexRowBox(t0) {
   var $ = compilerRuntime.c(25);
   var alignItems;
@@ -647,7 +647,7 @@ var PFlexRowBox = function PFlexRowBox(t0) {
     nowrap = _t.nowrap;
     alignItems = _t.alignItems;
     justifyContent = _t.justifyContent;
-    props = _objectWithoutProperties(_t, _excluded$i);
+    props = _objectWithoutProperties(_t, _excluded$j);
     $[0] = t0;
     $[1] = alignItems;
     $[2] = center;
@@ -715,7 +715,7 @@ var PFlexRowBox = function PFlexRowBox(t0) {
     t8 = $[24];
   }
   return t8;
-};var _excluded$h = ["className", "style", "sx", "text", "icon", "position", "children"];
+};var _excluded$i = ["className", "style", "sx", "text", "icon", "position", "children"];
 var PHelper = function PHelper(t0) {
   var $ = compilerRuntime.c(28);
   var children;
@@ -735,7 +735,7 @@ var PHelper = function PHelper(t0) {
     t1 = _t.icon;
     position = _t.position;
     children = _t.children;
-    props = _objectWithoutProperties(_t, _excluded$h);
+    props = _objectWithoutProperties(_t, _excluded$i);
     $[0] = t0;
     $[1] = children;
     $[2] = className;
@@ -837,7 +837,7 @@ var PHelper = function PHelper(t0) {
     t3 = $[27];
   }
   return t3;
-};var _excluded$g = ["size", "fontSize", "center", "line"];
+};var _excluded$h = ["size", "fontSize", "center", "line"];
 var PTypography = function PTypography(t0) {
   var $ = compilerRuntime.c(13);
   var center;
@@ -851,7 +851,7 @@ var PTypography = function PTypography(t0) {
     initFontSize = _t.fontSize;
     center = _t.center;
     line = _t.line;
-    initProps = _objectWithoutProperties(_t, _excluded$g);
+    initProps = _objectWithoutProperties(_t, _excluded$h);
     $[0] = t0;
     $[1] = center;
     $[2] = initFontSize;
@@ -917,7 +917,7 @@ var PTypography = function PTypography(t0) {
     t1 = $[12];
   }
   return t1;
-};var _excluded$f = ["className", "size", "fontSize", "color", "helper", "children"];
+};var _excluded$g = ["className", "size", "fontSize", "color", "helper", "children"];
 var PText = function PText(_ref) {
   var className = _ref.className,
     size = _ref.size,
@@ -925,7 +925,7 @@ var PText = function PText(_ref) {
     color = _ref.color,
     helper = _ref.helper,
     children = _ref.children,
-    props = _objectWithoutProperties(_ref, _excluded$f);
+    props = _objectWithoutProperties(_ref, _excluded$g);
   /********************************************************************************************************************
    * Memo
    * ******************************************************************************************************************/
@@ -953,7 +953,7 @@ var PText = function PText(_ref) {
       }, content);
     }
   }();
-};var _excluded$e = ["children", "value", "className"];
+};var _excluded$f = ["children", "value", "className"];
 var PBusinessNoText = function PBusinessNoText(t0) {
   var $ = compilerRuntime.c(11);
   var children;
@@ -965,7 +965,7 @@ var PBusinessNoText = function PBusinessNoText(t0) {
     children = _t.children;
     value = _t.value;
     className = _t.className;
-    props = _objectWithoutProperties(_t, _excluded$e);
+    props = _objectWithoutProperties(_t, _excluded$f);
     $[0] = t0;
     $[1] = children;
     $[2] = className;
@@ -1000,7 +1000,7 @@ var PBusinessNoText = function PBusinessNoText(t0) {
     t2 = $[10];
   }
   return t2;
-};var _excluded$d = ["children", "value", "type", "className", "dateClassName", "dateStyle", "dateOpacity", "dateSeparator", "timeClassName", "timeStyle", "timeOpacity", "twoLine"];
+};var _excluded$e = ["children", "value", "type", "className", "dateClassName", "dateStyle", "dateOpacity", "dateSeparator", "timeClassName", "timeStyle", "timeOpacity", "twoLine"];
 var PDateText = function PDateText(t0) {
   var _initTimeStyle$opacit;
   var $ = compilerRuntime.c(38);
@@ -1031,7 +1031,7 @@ var PDateText = function PDateText(t0) {
     initTimeStyle = _t.timeStyle;
     timeOpacity = _t.timeOpacity;
     twoLine = _t.twoLine;
-    props = _objectWithoutProperties(_t, _excluded$d);
+    props = _objectWithoutProperties(_t, _excluded$e);
     $[0] = t0;
     $[1] = children;
     $[2] = className;
@@ -1152,7 +1152,7 @@ var PDateText = function PDateText(t0) {
     t4 = $[37];
   }
   return t4;
-};var _excluded$c = ["ref", "children", "value", "className", "color"];
+};var _excluded$d = ["ref", "children", "value", "className", "color"];
 var PEmailText = function PEmailText(t0) {
   var $ = compilerRuntime.c(13);
   var children;
@@ -1168,7 +1168,7 @@ var PEmailText = function PEmailText(t0) {
     initValue = _t.value;
     className = _t.className;
     t1 = _t.color;
-    props = _objectWithoutProperties(_t, _excluded$c);
+    props = _objectWithoutProperties(_t, _excluded$d);
     $[0] = t0;
     $[1] = children;
     $[2] = className;
@@ -1205,7 +1205,7 @@ var PEmailText = function PEmailText(t0) {
     t2 = $[12];
   }
   return t2;
-};var _excluded$b = ["children", "className", "color", "icon", "size", "iconMarginRight", "iconProps", "textProps", "helper"];
+};var _excluded$c = ["children", "className", "color", "icon", "size", "iconMarginRight", "iconProps", "textProps", "helper"];
 var PIconText = function PIconText(t0) {
   var _textProps$size, _textProps$color;
   var $ = compilerRuntime.c(34);
@@ -1230,7 +1230,7 @@ var PIconText = function PIconText(t0) {
     initIconProps = _t.iconProps;
     textProps = _t.textProps;
     helper = _t.helper;
-    props = _objectWithoutProperties(_t, _excluded$b);
+    props = _objectWithoutProperties(_t, _excluded$c);
     $[0] = t0;
     $[1] = children;
     $[2] = className;
@@ -1335,7 +1335,7 @@ var PIconText = function PIconText(t0) {
   }
   return t9;
 };var _templateObject$1, _templateObject2;
-var _excluded$a = ["className", "children", "value", "decimalOpacity", "prefix", "prefixOpacity", "suffix", "suffixOpacity"];
+var _excluded$b = ["className", "children", "value", "decimalOpacity", "prefix", "prefixOpacity", "suffix", "suffixOpacity"];
 var PNumberText = function PNumberText(t0) {
   var $ = compilerRuntime.c(25);
   var children;
@@ -1357,7 +1357,7 @@ var PNumberText = function PNumberText(t0) {
     prefixOpacity = _t.prefixOpacity;
     suffix = _t.suffix;
     suffixOpacity = _t.suffixOpacity;
-    props = _objectWithoutProperties(_t, _excluded$a);
+    props = _objectWithoutProperties(_t, _excluded$b);
     $[0] = t0;
     $[1] = children;
     $[2] = className;
@@ -1449,7 +1449,7 @@ var PNumberText = function PNumberText(t0) {
  * ******************************************************************************************************************/
 
 var StyledPrefix = material.styled('span')(_templateObject$1 || (_templateObject$1 = _taggedTemplateLiteral(["\n  margin-right: 2px;\n"])));
-var StyledSuffix = material.styled('span')(_templateObject2 || (_templateObject2 = _taggedTemplateLiteral(["\n  margin-left: 2px;\n"])));var _excluded$9 = ["children", "value", "className"];
+var StyledSuffix = material.styled('span')(_templateObject2 || (_templateObject2 = _taggedTemplateLiteral(["\n  margin-left: 2px;\n"])));var _excluded$a = ["children", "value", "className"];
 var PPersonalNoText = function PPersonalNoText(t0) {
   var _ref;
   var $ = compilerRuntime.c(11);
@@ -1462,7 +1462,7 @@ var PPersonalNoText = function PPersonalNoText(t0) {
     children = _t.children;
     value = _t.value;
     className = _t.className;
-    props = _objectWithoutProperties(_t, _excluded$9);
+    props = _objectWithoutProperties(_t, _excluded$a);
     $[0] = t0;
     $[1] = children;
     $[2] = className;
@@ -1497,7 +1497,7 @@ var PPersonalNoText = function PPersonalNoText(t0) {
     t2 = $[10];
   }
   return t2;
-};var _excluded$8 = ["children", "value", "className"];
+};var _excluded$9 = ["children", "value", "className"];
 var PTelText = function PTelText(t0) {
   var $ = compilerRuntime.c(11);
   var children;
@@ -1509,7 +1509,7 @@ var PTelText = function PTelText(t0) {
     children = _t.children;
     value = _t.value;
     className = _t.className;
-    props = _objectWithoutProperties(_t, _excluded$8);
+    props = _objectWithoutProperties(_t, _excluded$9);
     $[0] = t0;
     $[1] = children;
     $[2] = className;
@@ -1544,7 +1544,7 @@ var PTelText = function PTelText(t0) {
     t2 = $[10];
   }
   return t2;
-};var _excluded$7 = ["className"];
+};var _excluded$8 = ["className"];
 var PWonText = function PWonText(t0) {
   var $ = compilerRuntime.c(8);
   var className;
@@ -1552,7 +1552,7 @@ var PWonText = function PWonText(t0) {
   if ($[0] !== t0) {
     var _t = t0;
     className = _t.className;
-    props = _objectWithoutProperties(_t, _excluded$7);
+    props = _objectWithoutProperties(_t, _excluded$8);
     $[0] = t0;
     $[1] = className;
     $[2] = props;
@@ -3745,7 +3745,7 @@ function zeroArray(array, length) {
 	}
 
 	return array;
-}var _excluded$6 = ["variant", "size", "children", "className", "sx", "color", "borderColor", "bgcolor", "backgroundColor", "disabled", "startIcon", "startIconMarginLeft", "startIconMarginRight", "startIconProps", "endIcon", "endIconMarginLeft", "endIconMarginRight", "endIconProps", "tooltip", "tooltipPlacement", "tooltipProps"];
+}var _excluded$7 = ["variant", "size", "children", "className", "sx", "color", "borderColor", "bgcolor", "backgroundColor", "disabled", "startIcon", "startIconMarginLeft", "startIconMarginRight", "startIconProps", "endIcon", "endIconMarginLeft", "endIconMarginRight", "endIconProps", "tooltip", "tooltipPlacement", "tooltipProps"];
 var NamedColor = ['inherit', 'primary', 'secondary', 'error', 'info', 'success', 'warning'];
 var PButton = function PButton(t0) {
   var $ = compilerRuntime.c(93);
@@ -3794,7 +3794,7 @@ var PButton = function PButton(t0) {
     tooltip = _t.tooltip;
     t1 = _t.tooltipPlacement;
     tooltipProps = _t.tooltipProps;
-    props = _objectWithoutProperties(_t, _excluded$6);
+    props = _objectWithoutProperties(_t, _excluded$7);
     $[0] = t0;
     $[1] = backgroundColor;
     $[2] = borderColor;
@@ -4125,7 +4125,7 @@ function _temp4(v_0) {
 }
 function _temp5(v) {
   return Color(v).alpha(0.03).hexa();
-}var _excluded$5 = ["children", "className", "size", "iconSize", "iconProps", "tooltip", "tooltipPlacement", "tooltipProps"];
+}var _excluded$6 = ["children", "className", "size", "iconSize", "iconProps", "tooltip", "tooltipPlacement", "tooltipProps"];
 var PIconButton = function PIconButton(t0) {
   var $ = compilerRuntime.c(29);
   var children;
@@ -4147,7 +4147,7 @@ var PIconButton = function PIconButton(t0) {
     tooltip = _t.tooltip;
     t1 = _t.tooltipPlacement;
     tooltipProps = _t.tooltipProps;
-    props = _objectWithoutProperties(_t, _excluded$5);
+    props = _objectWithoutProperties(_t, _excluded$6);
     $[0] = t0;
     $[1] = children;
     $[2] = className;
@@ -4252,7 +4252,7 @@ var PIconButton = function PIconButton(t0) {
     return v != null;
   }).join(', ');
 };var _templateObject;
-var _excluded$4 = ["className", "name", "content", "props"];
+var _excluded$5 = ["className", "name", "content", "props"];
 var PReactCode = function PReactCode(t0) {
   var $ = compilerRuntime.c(21);
   var boxProps;
@@ -4266,7 +4266,7 @@ var PReactCode = function PReactCode(t0) {
     name = _t.name;
     content = _t.content;
     props = _t.props;
-    boxProps = _objectWithoutProperties(_t, _excluded$4);
+    boxProps = _objectWithoutProperties(_t, _excluded$5);
     $[0] = t0;
     $[1] = boxProps;
     $[2] = className;
@@ -4391,7 +4391,7 @@ function _temp(info, idx) {
       color: "yellow"
     }
   }, info.value));
-}var _excluded$3 = ["className", "row", "spacing", "center", "centerJustifyContent", "centerCenter", "alignItems", "justifyContent", "gap"];
+}var _excluded$4 = ["className", "row", "spacing", "center", "centerJustifyContent", "centerCenter", "alignItems", "justifyContent", "gap"];
 var PFlex = function PFlex(t0) {
   var $ = compilerRuntime.c(20);
   var alignItems;
@@ -4415,7 +4415,7 @@ var PFlex = function PFlex(t0) {
     alignItems = _t.alignItems;
     justifyContent = _t.justifyContent;
     gap = _t.gap;
-    props = _objectWithoutProperties(_t, _excluded$3);
+    props = _objectWithoutProperties(_t, _excluded$4);
     $[0] = t0;
     $[1] = alignItems;
     $[2] = center;
@@ -4474,7 +4474,7 @@ var PFlex = function PFlex(t0) {
     t7 = $[19];
   }
   return t7;
-};var _excluded$2 = ["className", "spacing", "center", "centerVertical", "centerCenter", "alignItems", "justifyContent", "gap"];
+};var _excluded$3 = ["className", "spacing", "center", "centerVertical", "centerCenter", "alignItems", "justifyContent", "gap"];
 var PFlexColumnBox = function PFlexColumnBox(t0) {
   var $ = compilerRuntime.c(18);
   var alignItems;
@@ -4496,7 +4496,7 @@ var PFlexColumnBox = function PFlexColumnBox(t0) {
     alignItems = _t.alignItems;
     justifyContent = _t.justifyContent;
     gap = _t.gap;
-    props = _objectWithoutProperties(_t, _excluded$2);
+    props = _objectWithoutProperties(_t, _excluded$3);
     $[0] = t0;
     $[1] = alignItems;
     $[2] = center;
@@ -4550,7 +4550,7 @@ var PFlexColumnBox = function PFlexColumnBox(t0) {
     t5 = $[17];
   }
   return t5;
-};var _excluded$1 = ["className", "row", "span", "inline", "center", "centerJustifyContent", "centerCenter", "gap", "spacing", "flexWrap", "wrap", "alignItems", "justifyContent"];
+};var _excluded$2 = ["className", "row", "span", "inline", "center", "centerJustifyContent", "centerCenter", "gap", "spacing", "flexWrap", "wrap", "alignItems", "justifyContent"];
 var PStack = function PStack(t0) {
   var $ = compilerRuntime.c(27);
   var alignItems;
@@ -4582,7 +4582,7 @@ var PStack = function PStack(t0) {
     wrap = _t.wrap;
     alignItems = _t.alignItems;
     justifyContent = _t.justifyContent;
-    props = _objectWithoutProperties(_t, _excluded$1);
+    props = _objectWithoutProperties(_t, _excluded$2);
     $[0] = t0;
     $[1] = alignItems;
     $[2] = center;
@@ -4655,7 +4655,7 @@ var PStack = function PStack(t0) {
     t9 = $[26];
   }
   return t9;
-};var _excluded = ["text", "options", "children", "onCopy"];
+};var _excluded$1 = ["text", "options", "children", "onCopy"];
 var PCopyToClipboard = function PCopyToClipboard(t0) {
   var $ = compilerRuntime.c(20);
   var children;
@@ -4669,7 +4669,7 @@ var PCopyToClipboard = function PCopyToClipboard(t0) {
     options = _t.options;
     children = _t.children;
     onCopy = _t.onCopy;
-    props = _objectWithoutProperties(_t, _excluded);
+    props = _objectWithoutProperties(_t, _excluded$1);
     $[0] = t0;
     $[1] = children;
     $[2] = onCopy;
@@ -4735,4 +4735,53 @@ var PCopyToClipboard = function PCopyToClipboard(t0) {
     t3 = $[16];
   }
   return t3;
-};exports.PBox=PBox;exports.PBusinessNoText=PBusinessNoText;exports.PButton=PButton;exports.PCopyToClipboard=PCopyToClipboard;exports.PDateText=PDateText;exports.PEmailText=PEmailText;exports.PFlex=PFlex;exports.PFlexColumnBox=PFlexColumnBox;exports.PFlexRowBox=PFlexRowBox;exports.PHelper=PHelper;exports.PIcon=PIcon;exports.PIconButton=PIconButton;exports.PIconText=PIconText;exports.PNumberText=PNumberText;exports.PPersonalNoText=PPersonalNoText;exports.PReactCode=PReactCode;exports.PStack=PStack;exports.PTelText=PTelText;exports.PText=PText;exports.PWonText=PWonText;
+};var _excluded = ["alignItems", "justifyContent", "center", "centerJustifyContent", "centerCenter"];
+var PGrid = function PGrid(t0) {
+  var $ = compilerRuntime.c(11);
+  var alignItems;
+  var center;
+  var centerCenter;
+  var centerJustifyContent;
+  var justifyContent;
+  var props;
+  if ($[0] !== t0) {
+    var _t = t0;
+    alignItems = _t.alignItems;
+    justifyContent = _t.justifyContent;
+    center = _t.center;
+    centerJustifyContent = _t.centerJustifyContent;
+    centerCenter = _t.centerCenter;
+    props = _objectWithoutProperties(_t, _excluded);
+    $[0] = t0;
+    $[1] = alignItems;
+    $[2] = center;
+    $[3] = centerCenter;
+    $[4] = centerJustifyContent;
+    $[5] = justifyContent;
+    $[6] = props;
+  } else {
+    alignItems = $[1];
+    center = $[2];
+    centerCenter = $[3];
+    centerJustifyContent = $[4];
+    justifyContent = $[5];
+    props = $[6];
+  }
+  var t1 = alignItems !== null && alignItems !== void 0 ? alignItems : center || centerCenter ? "center" : undefined;
+  var t2 = justifyContent !== null && justifyContent !== void 0 ? justifyContent : centerJustifyContent || centerCenter ? "center" : undefined;
+  var t3;
+  if ($[7] !== props || $[8] !== t1 || $[9] !== t2) {
+    t3 = /*#__PURE__*/React.createElement(PBaseComponent, _extends({
+      baseComponent: material.Grid,
+      alignItems: t1,
+      justifyContent: t2
+    }, props));
+    $[7] = props;
+    $[8] = t1;
+    $[9] = t2;
+    $[10] = t3;
+  } else {
+    t3 = $[10];
+  }
+  return t3;
+};exports.PBox=PBox;exports.PBusinessNoText=PBusinessNoText;exports.PButton=PButton;exports.PCopyToClipboard=PCopyToClipboard;exports.PDateText=PDateText;exports.PEmailText=PEmailText;exports.PFlex=PFlex;exports.PFlexColumnBox=PFlexColumnBox;exports.PFlexRowBox=PFlexRowBox;exports.PGrid=PGrid;exports.PHelper=PHelper;exports.PIcon=PIcon;exports.PIconButton=PIconButton;exports.PIconText=PIconText;exports.PNumberText=PNumberText;exports.PPersonalNoText=PPersonalNoText;exports.PReactCode=PReactCode;exports.PStack=PStack;exports.PTelText=PTelText;exports.PText=PText;exports.PWonText=PWonText;
