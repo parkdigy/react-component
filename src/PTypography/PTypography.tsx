@@ -2,8 +2,15 @@ import React, { useMemo } from 'react';
 import { type PTypographyProps, type PTypographyProps as Props } from './PTypography.types';
 import { Typography } from '@mui/material';
 import PBaseComponent from '../PBaseComponent';
+import { useBreakpointSxValue } from '@pdg/react-mui';
 
-export const PTypography = ({ size: initSize, fontSize, center, line, ...initProps }: Props) => {
+export const PTypography = ({ size: initSize, fontSize: initFontSize, center, line, ...initProps }: Props) => {
+  /********************************************************************************************************************
+   * Use
+   * ******************************************************************************************************************/
+
+  const size = useBreakpointSxValue(initSize ?? initFontSize);
+
   /********************************************************************************************************************
    * Memo
    * ******************************************************************************************************************/
@@ -13,7 +20,6 @@ export const PTypography = ({ size: initSize, fontSize, center, line, ...initPro
       ...initProps,
     };
 
-    const size = initSize ?? fontSize;
     if (size) {
       switch (size) {
         case 'small':
@@ -39,7 +45,7 @@ export const PTypography = ({ size: initSize, fontSize, center, line, ...initPro
     }
 
     return newProps;
-  }, [center, fontSize, initProps, initSize, line]);
+  }, [center, initProps, line, size]);
 
   /********************************************************************************************************************
    * Render

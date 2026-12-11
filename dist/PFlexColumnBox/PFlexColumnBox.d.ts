@@ -1,4 +1,4 @@
 import React from 'react';
 import { type PFlexColumnBoxProps as Props } from './PFlexColumnBox.types';
-export declare const PFlexColumnBox: ({ className, spacing, center, centerVertical, alignItems, justifyContent, gap, ...props }: Props) => React.JSX.Element;
+export declare const PFlexColumnBox: ({ className, spacing, center, centerVertical, centerCenter, alignItems, justifyContent, gap, ...props }: Props) => React.JSX.Element;
 export default PFlexColumnBox;

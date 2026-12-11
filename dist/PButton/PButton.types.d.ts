@@ -1,13 +1,13 @@
 import React from 'react';
-import { type ButtonProps, type TooltipProps } from '@mui/material';
+import { type ButtonProps, type Theme, type TooltipProps } from '@mui/material';
 import { type PIconProps } from '../PIcon';
-export interface PButtonProps extends Omit<ButtonProps, 'ref' | 'startIcon' | 'endIcon' | 'color'> {
+import type { PBaseComponentProps } from '../PBaseComponent';
+import type { AllSystemCSSProperties, ResponsiveStyleValue } from '@mui/system/styleFunctionSx';
+type ButtonColor = Exclude<ButtonProps['color'], undefined>;
+type ResponsiveButtonColor = ResponsiveStyleValue<ButtonColor | AllSystemCSSProperties['color']>;
+export interface PButtonProps extends Omit<PBaseComponentProps<ButtonProps>, 'ref' | 'startIcon' | 'endIcon' | 'color'> {
     ref?: React.Ref<HTMLButtonElement>;
-    ph?: string | number;
-    pv?: string | number;
-    mh?: string | number;
-    mv?: string | number;
-    color?: ButtonProps['color'] | string;
+    color?: ResponsiveButtonColor | ((theme: Theme) => ResponsiveButtonColor) | null;
     startIcon?: PIconProps['children'];
     startIconMarginLeft?: number | string;
     startIconMarginRight?: number | string;
@@ -20,3 +20,4 @@ export interface PButtonProps extends Omit<ButtonProps, 'ref' | 'startIcon' | 'e
     tooltipPlacement?: TooltipProps['placement'];
     tooltipProps?: Omit<TooltipProps, 'title' | 'placement' | 'children'>;
 }
+export {};

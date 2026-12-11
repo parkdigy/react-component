@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react';
 import { type PReactCodeProps as Props } from './PReactCode.types';
-import { Box, styled } from '@mui/material';
+import { styled } from '@mui/material';
 import classNames from 'classnames';
 import { makeObjectValue } from './PReactCode.function.private';
 import { PBox } from '../PBox';

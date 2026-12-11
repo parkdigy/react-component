@@ -1,12 +1,8 @@
 import { type PIconProps } from '../PIcon';
 import { type ReactNode } from 'react';
-export interface PHelperProps extends Omit<PIconProps, 'ref' | 'children' | 'tooltip'> {
-    className?: PIconProps['className'];
-    style?: PIconProps['style'];
-    sx?: PIconProps['sx'];
+export interface PHelperProps extends Omit<PIconProps, 'ref' | 'children' | 'tooltip' | 'position'> {
     text: ReactNode;
     position?: 'left' | 'right';
-    opacity?: number;
     icon?: PIconProps['children'];
     children?: ReactNode;
 }

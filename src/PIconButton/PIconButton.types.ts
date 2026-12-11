@@ -12,5 +12,4 @@ export interface PIconButtonProps extends Omit<PBaseComponentProps<IconButtonPro
   tooltip?: TooltipProps['title'];
   tooltipPlacement?: TooltipProps['placement'];
   tooltipProps?: Omit<TooltipProps, 'title' | 'placement' | 'children'>;
-  fullWidth?: boolean;
 }

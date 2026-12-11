@@ -5,5 +5,5 @@
  * ******************************************************************************************************************/
 import React from 'react';
 import { type PIconProps as Props } from './PIcon.types';
-declare const PIcon: ({ ref, className, children: InitChildren, style: initStyle, size, color, tooltip, tooltipPlacement, tooltipProps, ...props }: Props) => React.JSX.Element | null;
+declare const PIcon: ({ ref, className, children: InitChildren, size: initSize, color: initColor, tooltip, tooltipPlacement, tooltipProps, sx, ...props }: Props) => React.JSX.Element | null;
 export default PIcon;

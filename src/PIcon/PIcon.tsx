@@ -11,7 +11,7 @@ import classNames from 'classnames';
 import { contains } from '@pdg/compare';
 import { PBaseComponent } from '../PBaseComponent';
 import type { SystemCssProperties } from '@mui/system';
-import { mergeSx } from '@pdg/react-mui';
+import { mergeSx, useBreakpointSxValue } from '@pdg/react-mui';
 
 const NamedFontSize = ['inherit', 'large', 'medium', 'small'] as const;
 const NamedColor = [
@@ -38,6 +38,13 @@ const PIcon = ({
   sx,
   ...props
 }: Props) => {
+  /********************************************************************************************************************
+   * Use
+   * ******************************************************************************************************************/
+
+  const breakpointColor = useBreakpointSxValue(initColor);
+  const breakpointSize = useBreakpointSxValue(initSize);
+
   /********************************************************************************************************************
    * Ref
    * ******************************************************************************************************************/
@@ -71,16 +78,16 @@ const PIcon = ({
       let fontSize: IconProps['fontSize'] = undefined;
       let color: IconProps['color'] = undefined;
 
-      if (typeof initSize === 'string' && contains(NamedFontSize, initSize)) {
-        fontSize = initSize;
+      if (typeof breakpointSize === 'string' && contains(NamedFontSize, breakpointSize)) {
+        fontSize = breakpointSize;
       } else {
-        extraSx.fontSize = initSize;
+        extraSx.fontSize = breakpointSize;
       }
 
-      if (typeof initColor === 'string' && contains(NamedColor, initColor)) {
-        color = initColor;
+      if (typeof breakpointColor === 'string' && contains(NamedColor, breakpointColor)) {
+        color = breakpointColor;
       } else {
-        extraSx.color = initColor;
+        extraSx.color = breakpointColor;
       }
 
       return (
@@ -102,7 +109,7 @@ const PIcon = ({
         </PBaseComponent>
       );
     }
-  }, [InitChildren, className, contentIconRef, initColor, initSize, props, sx]);
+  }, [InitChildren, className, contentIconRef, breakpointColor, breakpointSize, props, sx]);
 
   /********************************************************************************************************************
    * Render

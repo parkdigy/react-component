@@ -4,6 +4,7 @@ export interface PFlexRowBoxProps extends Omit<PBoxProps, 'ref' | 'display' | 'f
     ref?: React.Ref<HTMLDivElement | HTMLSpanElement>;
     center?: boolean;
     centerHorizontal?: boolean;
+    centerCenter?: boolean;
     inline?: boolean;
     span?: boolean;
     nowrap?: boolean;

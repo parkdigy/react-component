@@ -5,6 +5,7 @@ export interface PStackProps extends Omit<PBoxProps, 'ref' | 'display' | 'flexDi
     row?: boolean;
     center?: boolean;
     centerJustifyContent?: boolean;
+    centerCenter?: boolean;
     inline?: boolean;
     span?: boolean;
     wrap?: boolean;

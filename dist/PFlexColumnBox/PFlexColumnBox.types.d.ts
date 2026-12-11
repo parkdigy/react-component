@@ -5,4 +5,5 @@ export interface PFlexColumnBoxProps extends Omit<PBoxProps, 'ref' | 'display' |
     spacing?: number | string;
     center?: boolean;
     centerVertical?: boolean;
+    centerCenter?: boolean;
 }

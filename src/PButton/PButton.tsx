@@ -1,12 +1,13 @@
 import React, { useMemo } from 'react';
 import classNames from 'classnames';
-import { Box, Button, type ButtonProps, darken, lighten, Tooltip, useTheme } from '@mui/material';
+import { Button, Tooltip } from '@mui/material';
 import { type PButtonProps as Props } from './PButton.types';
 import PIcon from '../PIcon';
 import { contains } from '@pdg/compare';
 import { PFlexRowBox } from '../PFlexRowBox';
 import { PBaseComponent } from '../PBaseComponent';
-import { mergeSx } from '@pdg/react-mui';
+import { mergeSx, useBreakpointSxValue, useParseSxValue } from '@pdg/react-mui';
+import Color from 'color';
 
 const NamedColor = ['inherit', 'primary', 'secondary', 'error', 'info', 'success', 'warning'] as const;
 
@@ -16,7 +17,7 @@ const PButton = ({
   children,
   className,
   sx,
-  color,
+  color: initColor,
   borderColor,
   bgcolor: initBgcolor,
   backgroundColor,
@@ -38,7 +39,9 @@ const PButton = ({
    * Use
    * ******************************************************************************************************************/
 
-  const theme = useTheme();
+  const parseSxValue = useParseSxValue();
+  const color = useBreakpointSxValue(initColor);
+  const bgcolor = useBreakpointSxValue(initBgcolor ?? backgroundColor);
 
   /********************************************************************************************************************
    * Memo
@@ -49,33 +52,65 @@ const PButton = ({
     if (typeof color === 'string' && contains(NamedColor, color)) {
       extraProps.color = color;
     } else {
-      const bgcolor = initBgcolor ?? backgroundColor;
-
       switch (variant) {
         case 'contained':
           if (color != null && bgcolor != null) {
-            extraProps.sx = mergeSx({ color, bgcolor }, sx);
+            extraProps.sx = mergeSx(
+              {
+                color,
+                bgcolor,
+                '&:hover': { backgroundColor: parseSxValue('bgcolor', bgcolor, (v) => Color(v).darken(0.1).hexa()) },
+              },
+              sx
+            );
           } else if (color != null) {
-            extraProps.sx = mergeSx({ color: '#fff', bgcolor: color }, sx);
+            extraProps.sx = mergeSx(
+              {
+                color: '#fff',
+                bgcolor: color,
+                '&:hover': { backgroundColor: parseSxValue('color', color, (v) => Color(v).darken(0.1).hexa()) },
+              },
+              sx
+            );
           } else if (bgcolor != null) {
-            extraProps.sx = mergeSx({ color: '#fff', bgcolor: bgcolor }, sx);
+            extraProps.sx = mergeSx(
+              {
+                color: '#fff',
+                bgcolor: bgcolor,
+                '&:hover': { backgroundColor: parseSxValue('bgcolor', bgcolor, (v) => Color(v).darken(0.1).hexa()) },
+              },
+              sx
+            );
           }
           break;
         case 'outlined':
         case undefined:
           if (color != null) {
-            extraProps.sx = mergeSx({ color, borderColor: borderColor ?? color }, sx);
+            extraProps.sx = mergeSx(
+              {
+                color,
+                borderColor: borderColor ?? color,
+                '&:hover': { backgroundColor: parseSxValue('color', color, (v) => Color(v).alpha(0.03).hexa()) },
+              },
+              sx
+            );
           }
           break;
         case 'text':
           if (color != null) {
-            extraProps.sx = mergeSx({ color, '&:hover': { backgroundColor: lighten('#000', 0.7) } }, sx);
+            extraProps.sx = mergeSx(
+              {
+                color,
+                '&:hover': { backgroundColor: parseSxValue('color', color, (v) => Color(v).alpha(0.03).hexa()) },
+              },
+              sx
+            );
           }
           break;
       }
     }
     return extraProps;
-  }, [backgroundColor, borderColor, color, initBgcolor, sx, variant]);
+  }, [bgcolor, borderColor, color, parseSxValue, sx, variant]);
 
   /********************************************************************************************************************
    * Variable
