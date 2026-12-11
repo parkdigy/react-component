@@ -5,6 +5,7 @@ export interface PFlexProps extends Omit<PBoxProps, 'display' | 'flexDirection' 
   ref?: React.Ref<HTMLDivElement>;
   row?: boolean;
   spacing?: number | string;
-  alignCenter?: boolean;
-  justifyCenter?: boolean;
+  center?: boolean;
+  centerJustifyContent?: boolean;
+  centerCenter?: boolean;
 }

@@ -10,6 +10,7 @@ export const PStack = ({
   inline,
   center,
   centerJustifyContent,
+  centerCenter,
   gap,
   spacing,
   flexWrap,
@@ -24,8 +25,8 @@ export const PStack = ({
       component={span ? 'span' : 'div'}
       display={inline ? 'inline-flex' : 'flex'}
       flexDirection={row ? 'row' : 'column'}
-      alignItems={alignItems ?? (center ? 'center' : undefined)}
-      justifyContent={justifyContent ?? (centerJustifyContent ? 'center' : undefined)}
+      alignItems={alignItems ?? (center || centerCenter ? 'center' : undefined)}
+      justifyContent={justifyContent ?? (centerJustifyContent || centerCenter ? 'center' : undefined)}
       gap={gap ?? spacing}
       flexWrap={flexWrap ?? (wrap ? 'wrap' : 'nowrap')}
       {...props}

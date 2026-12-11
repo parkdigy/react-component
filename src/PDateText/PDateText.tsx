@@ -56,7 +56,7 @@ const PDateText = ({
     }
 
     const dateStyle = { ...initDateStyle };
-    if (dateOpacity !== undefined) {
+    if (dateOpacity != null) {
       dateStyle.opacity = dateOpacity;
     }
 

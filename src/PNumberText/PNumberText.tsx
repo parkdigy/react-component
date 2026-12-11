@@ -44,7 +44,7 @@ const PNumberText = ({
 
   return integerValue != undefined ? (
     <PText className={classNames('PNumberText', className)} {...props}>
-      {prefix !== undefined && (
+      {prefix != null && (
         <StyledPrefix
           className='PNumberText-Prefix'
           style={{ opacity: prefixOpacity === undefined ? 0.6 : prefixOpacity }}
@@ -53,12 +53,12 @@ const PNumberText = ({
         </StyledPrefix>
       )}
       <span className='PNumberText-Integer'>{integerValue === '' ? '0' : integerValue}</span>
-      {decimalValue !== undefined && (
+      {decimalValue != null && (
         <span className='PNumberText-Decimal' style={{ opacity: decimalOpacity === undefined ? 1 : decimalOpacity }}>
           .{decimalValue}
         </span>
       )}
-      {suffix !== undefined && (
+      {suffix != null && (
         <StyledSuffix
           className='PNumberText-Suffix'
           style={{ opacity: suffixOpacity === undefined ? 0.6 : suffixOpacity }}

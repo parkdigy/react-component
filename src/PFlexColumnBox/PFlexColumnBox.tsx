@@ -8,6 +8,7 @@ export const PFlexColumnBox = ({
   spacing,
   center,
   centerVertical,
+  centerCenter,
   alignItems,
   justifyContent,
   gap,
@@ -19,8 +20,8 @@ export const PFlexColumnBox = ({
       component='div'
       display='flex'
       flexDirection='column'
-      alignItems={alignItems ?? (center ? 'center' : undefined)}
-      justifyContent={justifyContent ?? (centerVertical ? 'center' : undefined)}
+      alignItems={alignItems ?? (center || centerCenter ? 'center' : undefined)}
+      justifyContent={justifyContent ?? (centerVertical || centerCenter ? 'center' : undefined)}
       gap={gap ?? spacing}
       {...props}
     />

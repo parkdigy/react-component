@@ -10,7 +10,6 @@ export const PHelper = ({
   sx,
   text,
   icon = 'HelpOutline',
-  size,
   position,
   children,
   ...props
@@ -41,7 +40,6 @@ export const PHelper = ({
     return (
       <PIcon
         className={classNames('PHelper-Icon', className)}
-        size={size}
         style={{ ...style, ...initStyle }}
         sx={sx}
         tooltip={text}
@@ -50,7 +48,7 @@ export const PHelper = ({
         {icon}
       </PIcon>
     );
-  }, [className, existsChildren, icon, initStyle, position, props, size, sx, text]);
+  }, [className, existsChildren, icon, initStyle, position, props, sx, text]);
 
   /********************************************************************************************************************
    * Render

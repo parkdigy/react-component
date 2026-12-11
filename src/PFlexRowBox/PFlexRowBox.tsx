@@ -9,6 +9,7 @@ export const PFlexRowBox = ({
   inline,
   center,
   centerHorizontal,
+  centerCenter,
   gap,
   spacing,
   flexWrap,
@@ -22,8 +23,8 @@ export const PFlexRowBox = ({
       className={classNames('PFlexRowBox', className)}
       component={span ? 'span' : 'div'}
       display={inline ? 'inline-flex' : 'flex'}
-      alignItems={alignItems ?? (center ? 'center' : undefined)}
-      justifyContent={justifyContent ?? (centerHorizontal ? 'center' : undefined)}
+      alignItems={alignItems ?? (center || centerCenter ? 'center' : undefined)}
+      justifyContent={justifyContent ?? (centerHorizontal || centerCenter ? 'center' : undefined)}
       gap={gap ?? spacing}
       flexWrap={flexWrap ?? (nowrap ? 'nowrap' : 'wrap')}
       {...props}

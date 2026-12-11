@@ -4,11 +4,12 @@ import { IconButton, Tooltip } from '@mui/material';
 import PIcon from '../PIcon';
 import classNames from 'classnames';
 import { PBaseComponent } from '../PBaseComponent';
+import { mergeSx } from '@pdg/react-mui';
 
 export const PIconButton = ({
   children,
   className,
-  sx: initSx,
+  sx,
   size,
   iconSize,
   iconProps,
@@ -28,10 +29,7 @@ export const PIconButton = ({
         baseComponent={IconButton}
         className={classNames('PIconButton', className)}
         size={size}
-        sx={{
-          width: fullWidth ? '100%' : undefined,
-          ...initSx,
-        }}
+        sx={mergeSx({ width: fullWidth ? '100%' : undefined }, sx)}
         {...props}
       >
         <PIcon {...iconProps} size={iconSize ?? size} className={classNames('PIconButton-Icon', iconProps?.className)}>
@@ -39,7 +37,7 @@ export const PIconButton = ({
         </PIcon>
       </PBaseComponent>
     ),
-    [children, className, fullWidth, iconProps, iconSize, initSx, props, size]
+    [children, className, fullWidth, iconProps, iconSize, sx, props, size]
   );
 
   /********************************************************************************************************************

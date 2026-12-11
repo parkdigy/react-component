@@ -1,5 +1,5 @@
 import React from 'react';
-import { type IconProps, type SxProps, type Theme, type TooltipProps } from '@mui/material';
+import { type IconProps, type Theme, type TooltipProps } from '@mui/material';
 import { type SvgIconComponent } from '@mui/icons-material';
 import type { PBaseComponentProps } from '../PBaseComponent';
 import type { SystemCssProperties } from '@mui/system';

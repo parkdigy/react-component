@@ -36,7 +36,7 @@ export const Layouts_PStack = ({}: Props) => {
 
       <PStack row={row} spacing={spacing} wrap={wrap} center={center} centerJustifyContent={centerJustifyContent}>
         {Array.from({ length: 30 }).map((_, i) => (
-          <div key={i} style={{ backgroundColor: '#efefef', padding: '5px 10px', height: 30 + (i % 2 === 0 ? 10 : 0) }}>
+          <div key={i} style={{ backgroundColor: '#efefef', padding: '5px 10px' }}>
             Item {i + 1}
           </div>
         ))}

@@ -5,12 +5,12 @@ import { PHelperProps } from '../../../../../../src';
 export interface ControlBarRowHelperProps {
   text: ControlItemTextProps['value'];
   position: PHelperProps['position'];
-  opacity: PHelperProps['opacity'];
+  opacity: number | undefined;
   tooltipPlacement: TooltipProps['placement'];
   icon: ControlItemIconProps['value'];
   onChangeText: (value: ControlItemTextProps['value']) => void;
   onChangePosition: (value: PHelperProps['position']) => void;
-  onChangeOpacity: (value: PHelperProps['opacity']) => void;
+  onChangeOpacity: (value: number | undefined) => void;
   onChangeTooltipPlacement: (value: TooltipProps['placement']) => void;
   onChangeIcon: (value: ControlItemIconProps['value']) => void;
 }

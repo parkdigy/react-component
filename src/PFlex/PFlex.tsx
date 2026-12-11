@@ -7,8 +7,9 @@ export const PFlex = ({
   className,
   row = false,
   spacing,
-  alignCenter,
-  justifyCenter,
+  center,
+  centerJustifyContent,
+  centerCenter,
   alignItems,
   justifyContent,
   gap,
@@ -20,8 +21,8 @@ export const PFlex = ({
       component='div'
       display='flex'
       flexDirection={row ? 'row' : 'column'}
-      alignItems={alignItems ?? (alignCenter ? 'center' : undefined)}
-      justifyContent={justifyContent ?? (justifyCenter ? 'center' : undefined)}
+      alignItems={alignItems ?? (center || centerCenter ? 'center' : undefined)}
+      justifyContent={justifyContent ?? (centerJustifyContent || centerCenter ? 'center' : undefined)}
       gap={gap ?? spacing}
       {...props}
     />

@@ -1,134 +1,163 @@
 import type { SystemCssProperties } from '@mui/system';
-import type { SxProps, Theme } from '@mui/material';
+import type { Theme } from '@mui/material';
 
-type PCommonBaseCssPropertyKeys =
-  | 'border'
-  | 'borderColor'
-  | 'borderStyle'
-  | 'borderTop'
-  | 'borderTopColor'
-  | 'borderTopStyle'
-  | 'borderTopWidth'
-  | 'borderRight'
-  | 'borderRightColor'
-  | 'borderRightStyle'
-  | 'borderRightWidth'
-  | 'borderBottom'
-  | 'borderBottomColor'
-  | 'borderBottomStyle'
-  | 'borderBottomWidth'
-  | 'borderLeft'
-  | 'borderLeftColor'
-  | 'borderLeftStyle'
-  | 'borderLeftWidth'
-  | 'borderRadius'
-  | 'borderTopLeftRadius'
-  | 'borderTopRightRadius'
-  | 'borderBottomLeftRadius'
-  | 'borderBottomRightRadius'
-  | 'outline'
-  | 'outlineColor'
-  | 'outlineStyle'
-  | 'outlineWidth'
-  | 'outlineOffset'
-  | 'color'
-  | 'backgroundColor'
-  | 'bgcolor'
-  | 'padding'
-  | 'paddingTop'
-  | 'paddingRight'
-  | 'paddingBottom'
-  | 'paddingLeft'
-  | 'p'
-  | 'pt'
-  | 'pr'
-  | 'pb'
-  | 'pl'
-  | 'px'
-  | 'py'
-  | 'paddingX'
-  | 'paddingY'
-  | 'paddingInline'
-  | 'paddingInlineStart'
-  | 'paddingInlineEnd'
-  | 'paddingBlock'
-  | 'paddingBlockStart'
-  | 'paddingBlockEnd'
-  | 'margin'
-  | 'marginTop'
-  | 'marginRight'
-  | 'marginBottom'
-  | 'marginLeft'
-  | 'marginX'
-  | 'marginY'
-  | 'm'
-  | 'mt'
-  | 'mr'
-  | 'mb'
-  | 'ml'
-  | 'mx'
-  | 'my'
-  | 'marginInline'
-  | 'marginInlineStart'
-  | 'marginInlineEnd'
-  | 'marginBlock'
-  | 'marginBlockStart'
-  | 'marginBlockEnd'
-  | 'displayPrint'
-  | 'display'
-  | 'overflow'
-  | 'textOverflow'
-  | 'visibility'
-  | 'whiteSpace'
-  | 'flexBasis'
-  | 'flexDirection'
-  | 'flexWrap'
-  | 'justifyContent'
-  | 'alignItems'
-  | 'alignContent'
-  | 'order'
-  | 'flex'
-  | 'flexGrow'
-  | 'flexShrink'
-  | 'alignSelf'
-  | 'justifyItems'
-  | 'justifySelf'
-  | 'gap'
-  | 'rowGap'
-  | 'columnGap'
-  | 'gridColumn'
-  | 'gridRow'
-  | 'gridAutoFlow'
-  | 'gridAutoColumns'
-  | 'gridAutoRows'
-  | 'gridTemplateColumns'
-  | 'gridTemplateRows'
-  | 'gridTemplateAreas'
-  | 'gridArea'
-  | 'position'
-  | 'zIndex'
-  | 'top'
-  | 'right'
-  | 'bottom'
-  | 'left'
-  | 'boxShadow'
-  | 'width'
-  | 'maxWidth'
-  | 'minWidth'
-  | 'height'
-  | 'maxHeight'
-  | 'minHeight'
-  | 'boxSizing'
-  | 'font'
-  | 'fontFamily'
-  | 'fontSize'
-  | 'fontStyle'
-  | 'fontWeight'
-  | 'letterSpacing'
-  | 'textTransform'
-  | 'lineHeight'
-  | 'textAlign';
+/********************************************************************************************************************
+ * PCommonBaseCssPropertyKeys
+ * ******************************************************************************************************************/
+export const PCommonBaseCssPropertyKeys = [
+  'border',
+  'borderColor',
+  'borderStyle',
+  'borderWidth',
+  'borderTop',
+  'borderTopColor',
+  'borderTopStyle',
+  'borderTopWidth',
+  'borderRight',
+  'borderRightColor',
+  'borderRightStyle',
+  'borderRightWidth',
+  'borderBottom',
+  'borderBottomColor',
+  'borderBottomStyle',
+  'borderBottomWidth',
+  'borderLeft',
+  'borderLeftColor',
+  'borderLeftStyle',
+  'borderLeftWidth',
+  'borderRadius',
+  'borderTopLeftRadius',
+  'borderTopRightRadius',
+  'borderBottomLeftRadius',
+  'borderBottomRightRadius',
+  'outline',
+  'outlineColor',
+  'outlineStyle',
+  'outlineWidth',
+  'outlineOffset',
+  'color',
+  'backgroundColor',
+  'bgcolor',
+  'padding',
+  'paddingTop',
+  'paddingRight',
+  'paddingBottom',
+  'paddingLeft',
+  'p',
+  'pt',
+  'pr',
+  'pb',
+  'pl',
+  'px',
+  'py',
+  'paddingX',
+  'paddingY',
+  'paddingInline',
+  'paddingInlineStart',
+  'paddingInlineEnd',
+  'paddingBlock',
+  'paddingBlockStart',
+  'paddingBlockEnd',
+  'margin',
+  'marginTop',
+  'marginRight',
+  'marginBottom',
+  'marginLeft',
+  'marginX',
+  'marginY',
+  'm',
+  'mt',
+  'mr',
+  'mb',
+  'ml',
+  'mx',
+  'my',
+  'marginInline',
+  'marginInlineStart',
+  'marginInlineEnd',
+  'marginBlock',
+  'marginBlockStart',
+  'marginBlockEnd',
+  'displayPrint',
+  'display',
+  'overflow',
+  'textOverflow',
+  'visibility',
+  'whiteSpace',
+  'flexBasis',
+  'flexDirection',
+  'flexWrap',
+  'justifyContent',
+  'alignItems',
+  'alignContent',
+  'order',
+  'flex',
+  'flexGrow',
+  'flexShrink',
+  'alignSelf',
+  'justifyItems',
+  'justifySelf',
+  'gap',
+  'rowGap',
+  'columnGap',
+  'gridColumn',
+  'gridRow',
+  'gridAutoFlow',
+  'gridAutoColumns',
+  'gridAutoRows',
+  'gridTemplateColumns',
+  'gridTemplateRows',
+  'gridTemplateAreas',
+  'gridArea',
+  'position',
+  'zIndex',
+  'top',
+  'right',
+  'bottom',
+  'left',
+  'boxShadow',
+  'width',
+  'maxWidth',
+  'minWidth',
+  'height',
+  'maxHeight',
+  'minHeight',
+  'boxSizing',
+  'font',
+  'fontFamily',
+  'fontSize',
+  'fontStyle',
+  'fontWeight',
+  'letterSpacing',
+  'textTransform',
+  'lineHeight',
+  'textAlign',
+  'opacity',
+  'fillOpacity',
+  'floodOpacity',
+  'stopOpacity',
+  'strokeOpacity',
+] as const;
+export type PCommonBaseCssPropertyKeys = (typeof PCommonBaseCssPropertyKeys)[number];
 
+/********************************************************************************************************************
+ * PCommonCssProperties
+ * ******************************************************************************************************************/
+export const PCommonCssPropertyKeys = [
+  ...PCommonBaseCssPropertyKeys,
+  'ph',
+  'pv',
+  'mh',
+  'mv',
+  'fullWidth',
+  'fullHeight',
+  'fullSize',
+] as const;
+export type PCommonCssPropertyKeys = (typeof PCommonCssPropertyKeys)[number];
+
+/********************************************************************************************************************
+ * PCommonCssProperties
+ * ******************************************************************************************************************/
 export interface PCommonCssProperties extends Pick<SystemCssProperties<Theme>, PCommonBaseCssPropertyKeys> {
   ph?: SystemCssProperties<Theme>['px'];
   pv?: SystemCssProperties<Theme>['py'];
@@ -137,14 +166,4 @@ export interface PCommonCssProperties extends Pick<SystemCssProperties<Theme>, P
   fullWidth?: boolean;
   fullHeight?: boolean;
   fullSize?: boolean;
-}
-
-export type PCommonCssPropertyKeys =
-  PCommonBaseCssPropertyKeys | 'ph' | 'pv' | 'mh' | 'mv' | 'fullWidth' | 'fullHeight' | 'fullSize';
-
-export function mergeSx(...args: (SxProps<Theme> | undefined)[]): SxProps<Theme> {
-  return args.reduce<Extract<SxProps<Theme>, readonly unknown[]>>(
-    (merged, sx) => (sx ? merged.concat(sx) : merged),
-    []
-  );
 }

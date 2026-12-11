@@ -1,151 +1,73 @@
 import React, { type ReactNode, useMemo } from 'react';
 import { type _PBaseComponentInnerProps as Props } from './PBaseComponent.types';
 import type { SystemCssProperties } from '@mui/system';
-import type { SxProps, Theme } from '@mui/material';
+import { type SxProps, type Theme, useTheme } from '@mui/material';
+import { PCommonBaseCssPropertyKeys } from '../@Common';
+//#####################################
+import type { AllSystemCSSProperties, ResponsiveStyleValue } from '@mui/system';
+
+function parseSxValue<Name extends keyof AllSystemCSSProperties, Value>(
+  name: Name,
+  value: Value,
+  callback: (value: Value) => AllSystemCSSProperties[Name]
+): ResponsiveStyleValue<AllSystemCSSProperties[Name]> | null;
+function parseSxValue<T extends Theme, Name extends keyof SystemCssProperties<T>, Value>(
+  theme: T,
+  name: Name,
+  value: Value,
+  callback: (value: Value) => AllSystemCSSProperties[Name]
+): SystemCssProperties<T>[Name];
+function parseSxValue<T extends Theme, CssValue>(
+  ...args:
+    | [
+        name: keyof AllSystemCSSProperties,
+        value: ResponsiveStyleValue<CssValue> | null,
+        callback: (value: CssValue) => CssValue,
+      ]
+    | [
+        theme: T,
+        name: keyof AllSystemCSSProperties,
+        value: ResponsiveStyleValue<CssValue> | ((theme: T) => ResponsiveStyleValue<CssValue>) | null,
+        callback: (value: CssValue) => CssValue,
+      ]
+): ResponsiveStyleValue<CssValue> | null {
+  const [theme, , value, callback] = args.length === 3 ? ([undefined, ...args] as const) : args;
+  const transform = (item: CssValue | null) => {
+    if (item == null) return item;
+    return callback(item);
+  };
+
+  const resolved =
+    theme !== undefined && typeof value === 'function'
+      ? (value as (theme: T) => ResponsiveStyleValue<CssValue>)(theme)
+      : value;
+  if (resolved == null) return resolved;
+  if (Array.isArray(resolved)) return (resolved as readonly (CssValue | null)[]).map(transform);
+
+  if (typeof resolved === 'object') {
+    const breakpoints = resolved as Record<string, CssValue | null>;
+    const result: Record<string, CssValue | null> = {};
+    for (const [key, item] of Object.entries(breakpoints)) {
+      result[key] = transform(item);
+    }
+    return result;
+  }
+
+  return callback(resolved as CssValue);
+}
 
 export const PBaseComponent = <P extends { children?: ReactNode; sx?: SxProps<Theme> }>({
-  // border
-  border,
-  borderColor,
-  borderStyle,
-  // borderTop
-  borderTop,
-  borderTopColor,
-  borderTopStyle,
-  borderTopWidth,
-  // borderRight
-  borderRight,
-  borderRightColor,
-  borderRightStyle,
-  borderRightWidth,
-  // borderBottom
-  borderBottom,
-  borderBottomColor,
-  borderBottomStyle,
-  borderBottomWidth,
-  // borderLeft
-  borderLeft,
-  borderLeftColor,
-  borderLeftStyle,
-  borderLeftWidth,
-  // borderRadius
-  borderRadius,
-  borderTopLeftRadius,
-  borderTopRightRadius,
-  borderBottomLeftRadius,
-  borderBottomRightRadius,
-  // outline
-  outline,
-  outlineColor,
-  outlineStyle,
-  outlineWidth,
-  outlineOffset,
-  // color
+  sx,
+  children,
   color,
-  backgroundColor,
   bgcolor,
-  // padding
-  padding,
-  paddingTop,
-  paddingRight,
-  paddingBottom,
-  paddingLeft,
-  p,
-  pt,
-  pr,
-  pb,
-  pl,
-  px,
-  py,
-  paddingX,
-  paddingY,
-  // paddingInline
-  paddingInline,
-  paddingInlineStart,
-  paddingInlineEnd,
-  // paddingBlock
-  paddingBlock,
-  paddingBlockStart,
-  paddingBlockEnd,
-  // margin
-  margin,
-  marginTop,
-  marginRight,
-  marginBottom,
-  marginLeft,
-  marginX,
-  marginY,
-  m,
-  mt,
-  mr,
-  mb,
-  ml,
-  mx,
-  my,
-  // marginInline
-  marginInline,
-  marginInlineStart,
-  marginInlineEnd,
-  // marginBlock
-  marginBlock,
-  marginBlockStart,
-  marginBlockEnd,
-  // display
-  displayPrint,
-  display,
-  overflow,
-  textOverflow,
-  visibility,
-  whiteSpace,
-  flexBasis,
-  flexDirection,
-  flexWrap,
-  justifyContent,
-  alignItems,
-  alignContent,
-  order,
-  flex,
-  flexGrow,
-  flexShrink,
-  alignSelf,
-  justifyItems,
-  justifySelf,
-  gap,
-  rowGap,
-  columnGap,
-  gridColumn,
-  gridRow,
-  gridAutoFlow,
-  gridAutoColumns,
-  gridAutoRows,
-  gridTemplateColumns,
-  gridTemplateRows,
-  gridTemplateAreas,
-  gridArea,
-  position,
-  zIndex,
-  top,
-  right,
-  bottom,
-  left,
-  boxShadow,
-  width,
-  maxWidth,
-  minWidth,
-  height,
-  maxHeight,
-  minHeight,
-  boxSizing,
-  font,
-  fontFamily,
-  fontSize,
-  fontStyle,
-  fontWeight,
-  letterSpacing,
-  textTransform,
-  lineHeight,
-  textAlign,
-  // extra
+  backgroundColor,
+  borderColor,
+  borderTopColor,
+  borderRightColor,
+  borderBottomColor,
+  borderLeftColor,
+  outlineColor,
   ph,
   pv,
   mh,
@@ -153,314 +75,129 @@ export const PBaseComponent = <P extends { children?: ReactNode; sx?: SxProps<Th
   fullSize,
   fullWidth,
   fullHeight,
-  sx,
-  children,
   baseComponent: Component,
-  ...props
+  customCssProperties,
+  ...initProps
 }: Props<P>) => {
+  /********************************************************************************************************************
+   * Use
+   * ******************************************************************************************************************/
+
+  const theme = useTheme();
+
   /********************************************************************************************************************
    * Memo
    * ******************************************************************************************************************/
-  const extraSx = useMemo(() => {
-    const newExtraSx: SystemCssProperties<Theme> = {
-      border,
-      borderColor,
-      borderStyle,
-      borderTop,
-      borderTopColor,
-      borderTopStyle,
-      borderTopWidth,
-      borderRight,
-      borderRightColor,
-      borderRightStyle,
-      borderRightWidth,
-      borderBottom,
-      borderBottomColor,
-      borderBottomStyle,
-      borderBottomWidth,
-      borderLeft,
-      borderLeftColor,
-      borderLeftStyle,
-      borderLeftWidth,
-      borderRadius,
-      borderTopLeftRadius,
-      borderTopRightRadius,
-      borderBottomLeftRadius,
-      borderBottomRightRadius,
-      outline,
-      outlineColor,
-      outlineStyle,
-      outlineWidth,
-      outlineOffset,
+
+  const colors = useMemo(() => {
+    const colors = {
       color,
-      backgroundColor,
       bgcolor,
-      padding,
-      paddingTop,
-      paddingRight,
-      paddingBottom,
-      paddingLeft,
-      p,
-      pt,
-      pr,
-      pb,
-      pl,
-      px,
-      py,
-      paddingX,
-      paddingY,
-      paddingInline,
-      paddingInlineStart,
-      paddingInlineEnd,
-      paddingBlock,
-      paddingBlockStart,
-      paddingBlockEnd,
-      margin,
-      marginTop,
-      marginRight,
-      marginBottom,
-      marginLeft,
-      marginX,
-      marginY,
-      m,
-      mt,
-      mr,
-      mb,
-      ml,
-      mx,
-      my,
-      marginInline,
-      marginInlineStart,
-      marginInlineEnd,
-      marginBlock,
-      marginBlockStart,
-      marginBlockEnd,
-      displayPrint,
-      display,
-      overflow,
-      textOverflow,
-      visibility,
-      whiteSpace,
-      flexBasis,
-      flexDirection,
-      flexWrap,
-      justifyContent,
-      alignItems,
-      alignContent,
-      order,
-      flex,
-      flexGrow,
-      flexShrink,
-      alignSelf,
-      justifyItems,
-      justifySelf,
-      gap,
-      rowGap,
-      columnGap,
-      gridColumn,
-      gridRow,
-      gridAutoFlow,
-      gridAutoColumns,
-      gridAutoRows,
-      gridTemplateColumns,
-      gridTemplateRows,
-      gridTemplateAreas,
-      gridArea,
-      position,
-      zIndex,
-      top,
-      right,
-      bottom,
-      left,
-      boxShadow,
-      width,
-      maxWidth,
-      minWidth,
-      height,
-      maxHeight,
-      minHeight,
-      boxSizing,
-      font,
-      fontFamily,
-      fontSize,
-      fontStyle,
-      fontWeight,
-      letterSpacing,
-      textTransform,
-      lineHeight,
-      textAlign,
+      backgroundColor,
+      borderColor,
+      borderTopColor,
+      borderRightColor,
+      borderBottomColor,
+      borderLeftColor,
+      outlineColor,
     };
-    if (ph !== undefined) {
-      newExtraSx.paddingLeft = ph;
-      newExtraSx.paddingRight = ph;
+
+    Object.entries(colors).forEach(([key, value]) => {
+      if (value === undefined) {
+        delete colors[key as keyof typeof colors];
+      } else if (!customCssProperties?.includes('color')) {
+        (colors as Record<string, unknown>)[key] = parseSxValue('color', value, (v) => {
+          switch (v) {
+            case 'primary':
+              return theme.palette.primary.main;
+            case 'secondary':
+              return theme.palette.secondary.main;
+            case 'error':
+              return theme.palette.error.main;
+            case 'info':
+              return theme.palette.info.main;
+            case 'success':
+              return theme.palette.success.main;
+            case 'warning':
+              return theme.palette.warning.main;
+            default:
+              return v;
+          }
+        });
+      }
+    });
+
+    return colors;
+  }, [
+    color,
+    bgcolor,
+    backgroundColor,
+    borderColor,
+    borderTopColor,
+    borderRightColor,
+    borderBottomColor,
+    borderLeftColor,
+    outlineColor,
+    customCssProperties,
+    theme.palette,
+  ]);
+
+  const props = useMemo(() => {
+    const extraSx: SystemCssProperties<Theme> = {};
+    const componentProps: Record<string, any> = {};
+
+    const allProps = { ...initProps, ...colors };
+    for (const key of Object.keys(allProps)) {
+      const value = allProps[key as keyof typeof allProps];
+      if (value === undefined) continue;
+
+      if (PCommonBaseCssPropertyKeys.includes(key as any)) {
+        if (customCssProperties?.includes(key as any)) {
+          componentProps[key] = value;
+        } else {
+          (extraSx as Record<string, unknown>)[key] = value;
+        }
+      } else {
+        componentProps[key] = value;
+      }
     }
-    if (pv !== undefined) {
-      newExtraSx.paddingTop = pv;
-      newExtraSx.paddingBottom = pv;
+
+    if (ph != null) {
+      extraSx.paddingLeft = ph;
+      extraSx.paddingRight = ph;
     }
-    if (mh !== undefined) {
-      newExtraSx.marginLeft = mh;
-      newExtraSx.marginRight = mh;
+    if (pv != null) {
+      extraSx.paddingTop = pv;
+      extraSx.paddingBottom = pv;
     }
-    if (mv !== undefined) {
-      newExtraSx.marginTop = mv;
-      newExtraSx.marginBottom = mv;
+    if (mh != null) {
+      extraSx.marginLeft = mh;
+      extraSx.marginRight = mh;
+    }
+    if (mv != null) {
+      extraSx.marginTop = mv;
+      extraSx.marginBottom = mv;
     }
     if (fullWidth || fullSize) {
-      newExtraSx.width = '100%';
+      extraSx.width = '100%';
     }
     if (fullHeight || fullSize) {
-      newExtraSx.height = '100%';
+      extraSx.height = '100%';
     }
-    return newExtraSx;
-  }, [
-    alignContent,
-    alignItems,
-    alignSelf,
-    backgroundColor,
-    bgcolor,
-    border,
-    borderBottom,
-    borderBottomColor,
-    borderBottomLeftRadius,
-    borderBottomRightRadius,
-    borderBottomStyle,
-    borderBottomWidth,
-    borderColor,
-    borderLeft,
-    borderLeftColor,
-    borderLeftStyle,
-    borderLeftWidth,
-    borderRadius,
-    borderRight,
-    borderRightColor,
-    borderRightStyle,
-    borderRightWidth,
-    borderStyle,
-    borderTop,
-    borderTopColor,
-    borderTopLeftRadius,
-    borderTopRightRadius,
-    borderTopStyle,
-    borderTopWidth,
-    bottom,
-    boxShadow,
-    boxSizing,
-    color,
-    columnGap,
-    display,
-    displayPrint,
-    flex,
-    flexBasis,
-    flexDirection,
-    flexGrow,
-    flexShrink,
-    flexWrap,
-    font,
-    fontFamily,
-    fontSize,
-    fontStyle,
-    fontWeight,
-    fullHeight,
-    fullSize,
-    fullWidth,
-    gap,
-    gridArea,
-    gridAutoColumns,
-    gridAutoFlow,
-    gridAutoRows,
-    gridColumn,
-    gridRow,
-    gridTemplateAreas,
-    gridTemplateColumns,
-    gridTemplateRows,
-    height,
-    justifyContent,
-    justifyItems,
-    justifySelf,
-    left,
-    letterSpacing,
-    lineHeight,
-    m,
-    margin,
-    marginBlock,
-    marginBlockEnd,
-    marginBlockStart,
-    marginBottom,
-    marginInline,
-    marginInlineEnd,
-    marginInlineStart,
-    marginLeft,
-    marginRight,
-    marginTop,
-    marginX,
-    marginY,
-    maxHeight,
-    maxWidth,
-    mb,
-    mh,
-    minHeight,
-    minWidth,
-    ml,
-    mr,
-    mt,
-    mv,
-    mx,
-    my,
-    order,
-    outline,
-    outlineColor,
-    outlineOffset,
-    outlineStyle,
-    outlineWidth,
-    overflow,
-    p,
-    padding,
-    paddingBlock,
-    paddingBlockEnd,
-    paddingBlockStart,
-    paddingBottom,
-    paddingInline,
-    paddingInlineEnd,
-    paddingInlineStart,
-    paddingLeft,
-    paddingRight,
-    paddingTop,
-    paddingX,
-    paddingY,
-    pb,
-    ph,
-    pl,
-    position,
-    pr,
-    pt,
-    pv,
-    px,
-    py,
-    right,
-    rowGap,
-    textAlign,
-    textOverflow,
-    textTransform,
-    top,
-    visibility,
-    whiteSpace,
-    width,
-    zIndex,
-  ]);
+
+    return {
+      sx: sx ? [...(Array.isArray(sx) ? sx : sx ? [sx] : []), extraSx] : [extraSx],
+      ...componentProps,
+    };
+  }, [ph, pv, mh, mv, fullWidth, fullSize, fullHeight, sx, initProps, colors, customCssProperties]);
 
   /********************************************************************************************************************
    * Render
    * ******************************************************************************************************************/
 
-  const finalProps = {
-    sx: sx ? [...(Array.isArray(sx) ? sx : sx ? [sx] : []), extraSx] : [extraSx],
-    ...props,
-  };
-
   const BaseComponent = Component as React.ElementType;
 
-  return <BaseComponent {...finalProps}>{children}</BaseComponent>;
+  return <BaseComponent {...props}>{children}</BaseComponent>;
 };
 
 export default PBaseComponent;

@@ -4,16 +4,14 @@
  * - Material 아이콘 목록 URL : https://mui.com/material-ui/material-icons/
  * ******************************************************************************************************************/
 
-import React, { type CSSProperties, useCallback, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useMemo, useRef } from 'react';
 import { Icon, type IconProps, type Theme, Tooltip } from '@mui/material';
 import { type PIconProps as Props } from './PIcon.types';
 import classNames from 'classnames';
 import { contains } from '@pdg/compare';
-import { finalStyleFontSize, getParentSize } from './PIcon.function.private';
-import { useEventLayoutEffect, useFirstSkipChanged } from '@pdg/react-hook';
 import { PBaseComponent } from '../PBaseComponent';
 import type { SystemCssProperties } from '@mui/system';
-import { mergeSx } from '../@Common';
+import { mergeSx } from '@pdg/react-mui';
 
 const NamedFontSize = ['inherit', 'large', 'medium', 'small'] as const;
 const NamedColor = [
@@ -93,6 +91,7 @@ const PIcon = ({
           color={color}
           className={classNames('PIcon', className)}
           sx={mergeSx(sx, extraSx)}
+          customCssProperties={['color', 'fontSize']}
           {...props}
         >
           {typeof InitChildren === 'string' ? (
