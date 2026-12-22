@@ -9,6 +9,7 @@ export const PTypography = ({
   fontSize: initFontSize,
   center: initCenter,
   line: initLine,
+  bold: initBold,
   ...initProps
 }: Props) => {
   /********************************************************************************************************************
@@ -16,7 +17,7 @@ export const PTypography = ({
    * ******************************************************************************************************************/
 
   const size = useBreakpointSxValue(initSize ?? initFontSize);
-  const { center, line } = useBreakpointValue({ center: initCenter, line: initLine });
+  const { center, line, bold } = useBreakpointValue({ center: initCenter, line: initLine, bold: initBold });
 
   /********************************************************************************************************************
    * Memo
@@ -51,8 +52,12 @@ export const PTypography = ({
       newProps.display = 'block';
     }
 
+    if (bold) {
+      newProps.fontWeight = 'bold';
+    }
+
     return newProps;
-  }, [center, initProps, line, size]);
+  }, [bold, center, initProps, line, size]);
 
   /********************************************************************************************************************
    * Render

@@ -9,5 +9,6 @@ export interface PTypographyProps extends Omit<PBaseComponentProps<TypographyPro
     fontSize?: TextSize | (string & Record<never, never>) | Exclude<FontSize, string>;
     center?: PResponsiveValue<boolean>;
     line?: PResponsiveValue<boolean>;
+    bold?: PResponsiveValue<boolean>;
 }
 export {};

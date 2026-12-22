@@ -927,9 +927,10 @@ var PHelper = function PHelper(t0) {
     t3 = $[27];
   }
   return t3;
-};var _excluded$h = ["size", "fontSize", "center", "line"];
+};var _excluded$h = ["size", "fontSize", "center", "line", "bold"];
 var PTypography = function PTypography(t0) {
-  var $ = c(16);
+  var $ = c(19);
+  var initBold;
   var initCenter;
   var initFontSize;
   var initLine;
@@ -941,38 +942,44 @@ var PTypography = function PTypography(t0) {
     initFontSize = _t.fontSize;
     initCenter = _t.center;
     initLine = _t.line;
+    initBold = _t.bold;
     initProps = _objectWithoutProperties(_t, _excluded$h);
     $[0] = t0;
-    $[1] = initCenter;
-    $[2] = initFontSize;
-    $[3] = initLine;
-    $[4] = initProps;
-    $[5] = initSize;
+    $[1] = initBold;
+    $[2] = initCenter;
+    $[3] = initFontSize;
+    $[4] = initLine;
+    $[5] = initProps;
+    $[6] = initSize;
   } else {
-    initCenter = $[1];
-    initFontSize = $[2];
-    initLine = $[3];
-    initProps = $[4];
-    initSize = $[5];
+    initBold = $[1];
+    initCenter = $[2];
+    initFontSize = $[3];
+    initLine = $[4];
+    initProps = $[5];
+    initSize = $[6];
   }
   var size = useBreakpointSxValue(initSize !== null && initSize !== void 0 ? initSize : initFontSize);
   var t1;
-  if ($[6] !== initCenter || $[7] !== initLine) {
+  if ($[7] !== initBold || $[8] !== initCenter || $[9] !== initLine) {
     t1 = {
       center: initCenter,
-      line: initLine
+      line: initLine,
+      bold: initBold
     };
-    $[6] = initCenter;
-    $[7] = initLine;
-    $[8] = t1;
+    $[7] = initBold;
+    $[8] = initCenter;
+    $[9] = initLine;
+    $[10] = t1;
   } else {
-    t1 = $[8];
+    t1 = $[10];
   }
   var _useBreakpointValue = useBreakpointValue(t1),
     center = _useBreakpointValue.center,
-    line = _useBreakpointValue.line;
+    line = _useBreakpointValue.line,
+    bold = _useBreakpointValue.bold;
   var newProps;
-  if ($[9] !== center || $[10] !== initProps || $[11] !== line || $[12] !== size) {
+  if ($[11] !== bold || $[12] !== center || $[13] !== initProps || $[14] !== line || $[15] !== size) {
     newProps = _objectSpread2({}, initProps);
     if (size) {
       bb0: switch (size) {
@@ -1002,24 +1009,28 @@ var PTypography = function PTypography(t0) {
     if (newProps.display === undefined && line) {
       newProps.display = "block";
     }
-    $[9] = center;
-    $[10] = initProps;
-    $[11] = line;
-    $[12] = size;
-    $[13] = newProps;
+    if (bold) {
+      newProps.fontWeight = "bold";
+    }
+    $[11] = bold;
+    $[12] = center;
+    $[13] = initProps;
+    $[14] = line;
+    $[15] = size;
+    $[16] = newProps;
   } else {
-    newProps = $[13];
+    newProps = $[16];
   }
   var props = newProps;
   var t2;
-  if ($[14] !== props) {
+  if ($[17] !== props) {
     t2 = /*#__PURE__*/React.createElement(PBaseComponent, _extends({
       baseComponent: Typography
     }, props));
-    $[14] = props;
-    $[15] = t2;
+    $[17] = props;
+    $[18] = t2;
   } else {
-    t2 = $[15];
+    t2 = $[18];
   }
   return t2;
 };var _excluded$g = ["className", "size", "fontSize", "color", "helper", "children"];
