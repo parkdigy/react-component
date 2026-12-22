@@ -1,13 +1,14 @@
 import React from 'react';
 import { type PBoxProps } from '../PBox';
+import type { PResponsiveValue } from '../@Common';
 
 export interface PFlexRowBoxProps extends Omit<PBoxProps, 'ref' | 'display' | 'flexDirection' | 'component'> {
   ref?: React.Ref<HTMLDivElement | HTMLSpanElement>;
-  center?: boolean;
-  centerHorizontal?: boolean;
-  centerCenter?: boolean;
-  inline?: boolean;
-  span?: boolean;
-  nowrap?: boolean;
-  spacing?: number | string;
+  center?: PResponsiveValue<boolean>;
+  centerHorizontal?: PResponsiveValue<boolean>;
+  centerCenter?: PResponsiveValue<boolean>;
+  inline?: PResponsiveValue<boolean>;
+  span?: PResponsiveValue<boolean>;
+  nowrap?: PResponsiveValue<boolean>;
+  spacing?: PBoxProps['gap'];
 }

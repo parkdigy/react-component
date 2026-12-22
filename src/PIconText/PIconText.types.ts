@@ -10,7 +10,7 @@ export interface PIconTextProps extends Omit<
   ref?: React.Ref<HTMLDivElement>;
   size?: PTextProps['size'];
   icon?: PIconProps['children'];
-  iconMarginRight?: string | number;
+  iconMarginRight?: PIconProps['marginRight'];
   iconProps?: Partial<Omit<PIconProps, 'children' | 'ref'>>;
   textProps?: Omit<PTextProps, 'children' | 'ref' | 'helper'>;
   helper?: PTextProps['helper'];

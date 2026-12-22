@@ -2,22 +2,32 @@ import React from 'react';
 import { type PFlexRowBoxProps as Props } from './PFlexRowBox.types';
 import classNames from 'classnames';
 import { PBox } from '../PBox';
+import { useBreakpointValue } from '@pdg/react-mui';
 
 export const PFlexRowBox = ({
   className,
-  span,
-  inline,
-  center,
-  centerHorizontal,
-  centerCenter,
+  span: initSpan,
+  inline: initInline,
+  center: initCenter,
+  centerHorizontal: initCenterHorizontal,
+  centerCenter: initCenterCenter,
   gap,
   spacing,
   flexWrap,
-  nowrap,
+  nowrap: initNowrap,
   alignItems,
   justifyContent,
   ...props
 }: Props) => {
+  const { span, inline, center, centerHorizontal, centerCenter, nowrap } = useBreakpointValue({
+    span: initSpan,
+    inline: initInline,
+    center: initCenter,
+    centerHorizontal: initCenterHorizontal,
+    centerCenter: initCenterCenter,
+    nowrap: initNowrap,
+  });
+
   return (
     <PBox
       className={classNames('PFlexRowBox', className)}

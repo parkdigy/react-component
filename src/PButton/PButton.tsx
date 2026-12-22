@@ -2,7 +2,7 @@ import React, { useMemo } from 'react';
 import classNames from 'classnames';
 import { Button, Tooltip } from '@mui/material';
 import { type PButtonProps as Props } from './PButton.types';
-import PIcon from '../PIcon';
+import PIcon, { type PIconProps } from '../PIcon';
 import { contains } from '@pdg/compare';
 import { PFlexRowBox } from '../PFlexRowBox';
 import { PBaseComponent } from '../PBaseComponent';
@@ -25,11 +25,11 @@ const PButton = ({
   startIcon,
   startIconMarginLeft,
   startIconMarginRight,
-  startIconProps,
+  startIconProps: initStartIconProps,
   endIcon,
   endIconMarginLeft,
   endIconMarginRight,
-  endIconProps,
+  endIconProps: initEndIconProps,
   tooltip,
   tooltipPlacement = 'top',
   tooltipProps,
@@ -42,6 +42,13 @@ const PButton = ({
   const parseSxValue = useParseSxValue();
   const color = useBreakpointSxValue(initColor);
   const bgcolor = useBreakpointSxValue(initBgcolor ?? backgroundColor);
+
+  /********************************************************************************************************************
+   * Variable
+   * ******************************************************************************************************************/
+
+  const { sx: startIconSx, ...startIconProps } = initStartIconProps ?? ({} as PIconProps);
+  const { sx: endIconSx, ...endIconProps } = initEndIconProps ?? ({} as PIconProps);
 
   /********************************************************************************************************************
    * Memo
@@ -158,11 +165,13 @@ const PButton = ({
           <PIcon
             className='PButton-StartIcon'
             size={size}
-            style={{
-              marginLeft: startIconMarginLeft ?? (variant !== 'text' && children ? '-0.15em' : undefined),
-              marginRight: startIconMarginRight ?? (children ? '0.2em' : undefined),
-              ...startIconProps?.style,
-            }}
+            sx={mergeSx(
+              {
+                marginLeft: startIconMarginLeft ?? (variant !== 'text' && children ? '-0.15em' : undefined),
+                marginRight: startIconMarginRight ?? (children ? '0.2em' : undefined),
+              },
+              startIconSx
+            )}
             {...startIconProps}
           >
             {startIcon}
@@ -180,11 +189,13 @@ const PButton = ({
           <PIcon
             className='PButton-EndIcon'
             size={size}
-            style={{
-              marginLeft: endIconMarginLeft ?? (children ? '0.2em' : undefined),
-              marginRight: endIconMarginRight ?? (variant !== 'text' && children ? '-0.15em' : undefined),
-              ...endIconProps?.style,
-            }}
+            sx={mergeSx(
+              {
+                marginLeft: endIconMarginLeft ?? (children ? '0.2em' : undefined),
+                marginRight: endIconMarginRight ?? (variant !== 'text' && children ? '-0.15em' : undefined),
+              },
+              endIconSx
+            )}
             {...endIconProps}
           >
             {endIcon}

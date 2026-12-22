@@ -7,6 +7,7 @@ import { type PDateTextProps as Props } from './PDateText.types';
 import dayjs from 'dayjs';
 import classNames from 'classnames';
 import { PText } from '../PText';
+import { useBreakpointValue } from '@pdg/react-mui';
 
 const PDateText = ({
   children,
@@ -20,9 +21,15 @@ const PDateText = ({
   timeClassName,
   timeStyle: initTimeStyle,
   timeOpacity,
-  twoLine,
+  twoLine: initTwoLine,
   ...props
 }: Props) => {
+  /********************************************************************************************************************
+   * Use
+   * ******************************************************************************************************************/
+
+  const twoLine = useBreakpointValue(initTwoLine);
+
   /********************************************************************************************************************
    * Variable
    * ******************************************************************************************************************/

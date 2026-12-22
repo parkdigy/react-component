@@ -28,7 +28,7 @@ export const Texts_PWonText = ({}: Props) => {
   const [size, setSize] = useState<ControlItemFontSizeProps['value']>();
   const [color, setColor] = useState<ControlItemColorProps['value']>();
   const [helperText, setHelperText] = useState<ControlBarRowHelperProps['text']>();
-  const [helperPosition, setHelperPosition] = useState<ControlBarRowHelperProps['position']>();
+  const [helperPosition, setHelperPosition] = useState<'left' | 'right'>();
   const [helperOpacity, setHelperOpacity] = useState<ControlBarRowHelperProps['opacity']>();
   const [helperTooltipPlacement, setHelperTooltipPlacement] = useState<ControlBarRowHelperProps['tooltipPlacement']>();
   const [helperIcon, setHelperIcon] = useState<ControlBarRowHelperProps['icon']>();

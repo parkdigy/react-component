@@ -3,13 +3,13 @@ import { type _PBaseComponentInnerProps as Props } from './PBaseComponent.types'
 import type { SystemCssProperties } from '@mui/system';
 import { type SxProps, type Theme } from '@mui/material';
 import { PCommonBaseCssPropertyKeys } from '../@Common';
-import { useParseSxValue, useBreakpointSxValue } from '@pdg/react-mui';
+import { useParseSxValue, useBreakpointSxValue, useBreakpointValue } from '@pdg/react-mui';
 
 export const PBaseComponent = <P extends { children?: ReactNode; sx?: SxProps<Theme> }>({
   sx,
   children,
   color: initColor,
-  bgcolor: initBgColor,
+  bgcolor: initBgcolor,
   backgroundColor: initBackgroundColor,
   borderColor: initBorderColor,
   borderTopColor: initBorderTopColor,
@@ -21,9 +21,9 @@ export const PBaseComponent = <P extends { children?: ReactNode; sx?: SxProps<Th
   pv,
   mh,
   mv,
-  fullSize,
-  fullWidth,
-  fullHeight,
+  fullSize: initFullSize,
+  fullWidth: initFullWidth,
+  fullHeight: initFullHeight,
   baseComponent: Component,
   customCssProperties,
   ...initProps
@@ -33,15 +33,34 @@ export const PBaseComponent = <P extends { children?: ReactNode; sx?: SxProps<Th
    * ******************************************************************************************************************/
 
   const parseSxValue = useParseSxValue();
-  const color = useBreakpointSxValue(initColor);
-  const bgcolor = useBreakpointSxValue(initBgColor);
-  const backgroundColor = useBreakpointSxValue(initBackgroundColor);
-  const borderColor = useBreakpointSxValue(initBorderColor);
-  const borderTopColor = useBreakpointSxValue(initBorderTopColor);
-  const borderRightColor = useBreakpointSxValue(initBorderRightColor);
-  const borderBottomColor = useBreakpointSxValue(initBorderBottomColor);
-  const borderLeftColor = useBreakpointSxValue(initBorderLeftColor);
-  const outlineColor = useBreakpointSxValue(initOutlineColor);
+
+  const {
+    color,
+    bgcolor,
+    backgroundColor,
+    borderColor,
+    borderTopColor,
+    borderRightColor,
+    borderBottomColor,
+    borderLeftColor,
+    outlineColor,
+  } = useBreakpointSxValue({
+    color: initColor,
+    bgcolor: initBgcolor,
+    backgroundColor: initBackgroundColor,
+    borderColor: initBorderColor,
+    borderTopColor: initBorderTopColor,
+    borderRightColor: initBorderRightColor,
+    borderBottomColor: initBorderBottomColor,
+    borderLeftColor: initBorderLeftColor,
+    outlineColor: initOutlineColor,
+  });
+
+  const { fullSize, fullWidth, fullHeight } = useBreakpointValue({
+    fullSize: initFullSize,
+    fullWidth: initFullWidth,
+    fullHeight: initFullHeight,
+  });
 
   /********************************************************************************************************************
    * Memo

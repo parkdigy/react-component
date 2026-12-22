@@ -1,4 +1,4 @@
-import React,{useRef}from'react';import classNames from'classnames';import {c}from'react/compiler-runtime';import {Tooltip,Icon,Box,Typography,styled,Button,IconButton,Grid}from'@mui/material';import {contains}from'@pdg/compare';import {useParseSxValue,useBreakpointSxValue,mergeSx}from'@pdg/react-mui';import {formatBusinessNo,formatNumber,formatPersonalNo,formatTelNo}from'@pdg/formatting';import dayjs from'dayjs';import copy from'copy-to-clipboard';function _arrayLikeToArray(r, a) {
+import React,{useRef}from'react';import classNames from'classnames';import {c}from'react/compiler-runtime';import {Tooltip,Icon,Box,Typography,styled,Button,IconButton,Grid}from'@mui/material';import {contains}from'@pdg/compare';import {useParseSxValue,useBreakpointSxValue,useBreakpointValue,mergeSx}from'@pdg/react-mui';import {formatBusinessNo,formatNumber,formatPersonalNo,formatTelNo}from'@pdg/formatting';import dayjs from'dayjs';import copy from'copy-to-clipboard';function _arrayLikeToArray(r, a) {
   (null == a || a > r.length) && (a = r.length);
   for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
   return n;
@@ -144,6 +144,10 @@ function _unsupportedIterableToArray(r, a) {
     return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0;
   }
 }/********************************************************************************************************************
+ * PResponsiveValue
+ * ******************************************************************************************************************/
+
+/********************************************************************************************************************
  * PCommonBaseCssPropertyKeys
  * ******************************************************************************************************************/
 var PCommonBaseCssPropertyKeys = ['border', 'borderColor', 'borderStyle', 'borderWidth', 'borderTop', 'borderTopColor', 'borderTopStyle', 'borderTopWidth', 'borderRight', 'borderRightColor', 'borderRightStyle', 'borderRightWidth', 'borderBottom', 'borderBottomColor', 'borderBottomStyle', 'borderBottomWidth', 'borderLeft', 'borderLeftColor', 'borderLeftStyle', 'borderLeftWidth', 'borderRadius', 'borderTopLeftRadius', 'borderTopRightRadius', 'borderBottomLeftRadius', 'borderBottomRightRadius', 'outline', 'outlineColor', 'outlineStyle', 'outlineWidth', 'outlineOffset', 'color', 'backgroundColor', 'bgcolor', 'padding', 'paddingTop', 'paddingRight', 'paddingBottom', 'paddingLeft', 'p', 'pt', 'pr', 'pb', 'pl', 'px', 'py', 'paddingX', 'paddingY', 'paddingInline', 'paddingInlineStart', 'paddingInlineEnd', 'paddingBlock', 'paddingBlockStart', 'paddingBlockEnd', 'margin', 'marginTop', 'marginRight', 'marginBottom', 'marginLeft', 'marginX', 'marginY', 'm', 'mt', 'mr', 'mb', 'ml', 'mx', 'my', 'marginInline', 'marginInlineStart', 'marginInlineEnd', 'marginBlock', 'marginBlockStart', 'marginBlockEnd', 'displayPrint', 'display', 'overflow', 'textOverflow', 'visibility', 'whiteSpace', 'flexBasis', 'flexDirection', 'flexWrap', 'justifyContent', 'alignItems', 'alignContent', 'order', 'flex', 'flexGrow', 'flexShrink', 'alignSelf', 'justifyItems', 'justifySelf', 'gap', 'rowGap', 'columnGap', 'gridColumn', 'gridRow', 'gridAutoFlow', 'gridAutoColumns', 'gridAutoRows', 'gridTemplateColumns', 'gridTemplateRows', 'gridTemplateAreas', 'gridArea', 'position', 'zIndex', 'top', 'right', 'bottom', 'left', 'boxShadow', 'width', 'maxWidth', 'minWidth', 'height', 'maxHeight', 'minHeight', 'boxSizing', 'font', 'fontFamily', 'fontSize', 'fontStyle', 'fontWeight', 'letterSpacing', 'textTransform', 'lineHeight', 'textAlign', 'opacity', 'fillOpacity', 'floodOpacity', 'stopOpacity', 'strokeOpacity'];
@@ -152,21 +156,21 @@ var PCommonBaseCssPropertyKeys = ['border', 'borderColor', 'borderStyle', 'borde
  * PCommonCssProperties
  * ******************************************************************************************************************/var _excluded$l = ["sx", "children", "color", "bgcolor", "backgroundColor", "borderColor", "borderTopColor", "borderRightColor", "borderBottomColor", "borderLeftColor", "outlineColor", "ph", "pv", "mh", "mv", "fullSize", "fullWidth", "fullHeight", "baseComponent", "customCssProperties"];
 var PBaseComponent = function PBaseComponent(t0) {
-  var $ = c(59);
+  var $ = c(73);
   var Component;
   var children;
   var customCssProperties;
-  var fullHeight;
-  var fullSize;
-  var fullWidth;
   var initBackgroundColor;
-  var initBgColor;
+  var initBgcolor;
   var initBorderBottomColor;
   var initBorderColor;
   var initBorderLeftColor;
   var initBorderRightColor;
   var initBorderTopColor;
   var initColor;
+  var initFullHeight;
+  var initFullSize;
+  var initFullWidth;
   var initOutlineColor;
   var initProps;
   var mh;
@@ -179,7 +183,7 @@ var PBaseComponent = function PBaseComponent(t0) {
     sx = _t.sx;
     children = _t.children;
     initColor = _t.color;
-    initBgColor = _t.bgcolor;
+    initBgcolor = _t.bgcolor;
     initBackgroundColor = _t.backgroundColor;
     initBorderColor = _t.borderColor;
     initBorderTopColor = _t.borderTopColor;
@@ -191,9 +195,9 @@ var PBaseComponent = function PBaseComponent(t0) {
     pv = _t.pv;
     mh = _t.mh;
     mv = _t.mv;
-    fullSize = _t.fullSize;
-    fullWidth = _t.fullWidth;
-    fullHeight = _t.fullHeight;
+    initFullSize = _t.fullSize;
+    initFullWidth = _t.fullWidth;
+    initFullHeight = _t.fullHeight;
     Component = _t.baseComponent;
     customCssProperties = _t.customCssProperties;
     initProps = _objectWithoutProperties(_t, _excluded$l);
@@ -201,17 +205,17 @@ var PBaseComponent = function PBaseComponent(t0) {
     $[1] = Component;
     $[2] = children;
     $[3] = customCssProperties;
-    $[4] = fullHeight;
-    $[5] = fullSize;
-    $[6] = fullWidth;
-    $[7] = initBackgroundColor;
-    $[8] = initBgColor;
-    $[9] = initBorderBottomColor;
-    $[10] = initBorderColor;
-    $[11] = initBorderLeftColor;
-    $[12] = initBorderRightColor;
-    $[13] = initBorderTopColor;
-    $[14] = initColor;
+    $[4] = initBackgroundColor;
+    $[5] = initBgcolor;
+    $[6] = initBorderBottomColor;
+    $[7] = initBorderColor;
+    $[8] = initBorderLeftColor;
+    $[9] = initBorderRightColor;
+    $[10] = initBorderTopColor;
+    $[11] = initColor;
+    $[12] = initFullHeight;
+    $[13] = initFullSize;
+    $[14] = initFullWidth;
     $[15] = initOutlineColor;
     $[16] = initProps;
     $[17] = mh;
@@ -223,17 +227,17 @@ var PBaseComponent = function PBaseComponent(t0) {
     Component = $[1];
     children = $[2];
     customCssProperties = $[3];
-    fullHeight = $[4];
-    fullSize = $[5];
-    fullWidth = $[6];
-    initBackgroundColor = $[7];
-    initBgColor = $[8];
-    initBorderBottomColor = $[9];
-    initBorderColor = $[10];
-    initBorderLeftColor = $[11];
-    initBorderRightColor = $[12];
-    initBorderTopColor = $[13];
-    initColor = $[14];
+    initBackgroundColor = $[4];
+    initBgcolor = $[5];
+    initBorderBottomColor = $[6];
+    initBorderColor = $[7];
+    initBorderLeftColor = $[8];
+    initBorderRightColor = $[9];
+    initBorderTopColor = $[10];
+    initColor = $[11];
+    initFullHeight = $[12];
+    initFullSize = $[13];
+    initFullWidth = $[14];
     initOutlineColor = $[15];
     initProps = $[16];
     mh = $[17];
@@ -243,17 +247,62 @@ var PBaseComponent = function PBaseComponent(t0) {
     sx = $[21];
   }
   var parseSxValue = useParseSxValue();
-  var color = useBreakpointSxValue(initColor);
-  var bgcolor = useBreakpointSxValue(initBgColor);
-  var backgroundColor = useBreakpointSxValue(initBackgroundColor);
-  var borderColor = useBreakpointSxValue(initBorderColor);
-  var borderTopColor = useBreakpointSxValue(initBorderTopColor);
-  var borderRightColor = useBreakpointSxValue(initBorderRightColor);
-  var borderBottomColor = useBreakpointSxValue(initBorderBottomColor);
-  var borderLeftColor = useBreakpointSxValue(initBorderLeftColor);
-  var outlineColor = useBreakpointSxValue(initOutlineColor);
+  var t1;
+  if ($[22] !== initBackgroundColor || $[23] !== initBgcolor || $[24] !== initBorderBottomColor || $[25] !== initBorderColor || $[26] !== initBorderLeftColor || $[27] !== initBorderRightColor || $[28] !== initBorderTopColor || $[29] !== initColor || $[30] !== initOutlineColor) {
+    t1 = {
+      color: initColor,
+      bgcolor: initBgcolor,
+      backgroundColor: initBackgroundColor,
+      borderColor: initBorderColor,
+      borderTopColor: initBorderTopColor,
+      borderRightColor: initBorderRightColor,
+      borderBottomColor: initBorderBottomColor,
+      borderLeftColor: initBorderLeftColor,
+      outlineColor: initOutlineColor
+    };
+    $[22] = initBackgroundColor;
+    $[23] = initBgcolor;
+    $[24] = initBorderBottomColor;
+    $[25] = initBorderColor;
+    $[26] = initBorderLeftColor;
+    $[27] = initBorderRightColor;
+    $[28] = initBorderTopColor;
+    $[29] = initColor;
+    $[30] = initOutlineColor;
+    $[31] = t1;
+  } else {
+    t1 = $[31];
+  }
+  var _useBreakpointSxValue = useBreakpointSxValue(t1),
+    color = _useBreakpointSxValue.color,
+    bgcolor = _useBreakpointSxValue.bgcolor,
+    backgroundColor = _useBreakpointSxValue.backgroundColor,
+    borderColor = _useBreakpointSxValue.borderColor,
+    borderTopColor = _useBreakpointSxValue.borderTopColor,
+    borderRightColor = _useBreakpointSxValue.borderRightColor,
+    borderBottomColor = _useBreakpointSxValue.borderBottomColor,
+    borderLeftColor = _useBreakpointSxValue.borderLeftColor,
+    outlineColor = _useBreakpointSxValue.outlineColor;
+  var t2;
+  if ($[32] !== initFullHeight || $[33] !== initFullSize || $[34] !== initFullWidth) {
+    t2 = {
+      fullSize: initFullSize,
+      fullWidth: initFullWidth,
+      fullHeight: initFullHeight
+    };
+    $[32] = initFullHeight;
+    $[33] = initFullSize;
+    $[34] = initFullWidth;
+    $[35] = t2;
+  } else {
+    t2 = $[35];
+  }
+  var _useBreakpointValue = useBreakpointValue(t2),
+    fullSize = _useBreakpointValue.fullSize,
+    fullWidth = _useBreakpointValue.fullWidth,
+    fullHeight = _useBreakpointValue.fullHeight;
   var colors;
-  if ($[22] !== backgroundColor || $[23] !== bgcolor || $[24] !== borderBottomColor || $[25] !== borderColor || $[26] !== borderLeftColor || $[27] !== borderRightColor || $[28] !== borderTopColor || $[29] !== color || $[30] !== customCssProperties || $[31] !== outlineColor || $[32] !== parseSxValue) {
+  if ($[36] !== backgroundColor || $[37] !== bgcolor || $[38] !== borderBottomColor || $[39] !== borderColor || $[40] !== borderLeftColor || $[41] !== borderRightColor || $[42] !== borderTopColor || $[43] !== color || $[44] !== customCssProperties || $[45] !== outlineColor || $[46] !== parseSxValue) {
     colors = {
       color: color,
       bgcolor: bgcolor,
@@ -265,8 +314,8 @@ var PBaseComponent = function PBaseComponent(t0) {
       borderLeftColor: borderLeftColor,
       outlineColor: outlineColor
     };
-    Object.entries(colors).forEach(function (t1) {
-      var _t2 = _slicedToArray(t1, 2),
+    Object.entries(colors).forEach(function (t3) {
+      var _t2 = _slicedToArray(t3, 2),
         key = _t2[0],
         value = _t2[1];
       if (value === undefined) {
@@ -277,35 +326,35 @@ var PBaseComponent = function PBaseComponent(t0) {
         }
       }
     });
-    $[22] = backgroundColor;
-    $[23] = bgcolor;
-    $[24] = borderBottomColor;
-    $[25] = borderColor;
-    $[26] = borderLeftColor;
-    $[27] = borderRightColor;
-    $[28] = borderTopColor;
-    $[29] = color;
-    $[30] = customCssProperties;
-    $[31] = outlineColor;
-    $[32] = parseSxValue;
-    $[33] = colors;
+    $[36] = backgroundColor;
+    $[37] = bgcolor;
+    $[38] = borderBottomColor;
+    $[39] = borderColor;
+    $[40] = borderLeftColor;
+    $[41] = borderRightColor;
+    $[42] = borderTopColor;
+    $[43] = color;
+    $[44] = customCssProperties;
+    $[45] = outlineColor;
+    $[46] = parseSxValue;
+    $[47] = colors;
   } else {
-    colors = $[33];
+    colors = $[47];
   }
   var colors_0 = colors;
   var componentProps;
   var extraSx;
-  if ($[34] !== colors_0 || $[35] !== customCssProperties || $[36] !== fullHeight || $[37] !== fullSize || $[38] !== fullWidth || $[39] !== initProps || $[40] !== mh || $[41] !== mv || $[42] !== ph || $[43] !== pv) {
+  if ($[48] !== colors_0 || $[49] !== customCssProperties || $[50] !== fullHeight || $[51] !== fullSize || $[52] !== fullWidth || $[53] !== initProps || $[54] !== mh || $[55] !== mv || $[56] !== ph || $[57] !== pv) {
     extraSx = {};
     componentProps = {};
     var _t3;
-    if ($[46] !== colors_0 || $[47] !== initProps) {
+    if ($[60] !== colors_0 || $[61] !== initProps) {
       _t3 = _objectSpread2(_objectSpread2({}, initProps), colors_0);
-      $[46] = colors_0;
-      $[47] = initProps;
-      $[48] = _t3;
+      $[60] = colors_0;
+      $[61] = initProps;
+      $[62] = _t3;
     } else {
-      _t3 = $[48];
+      _t3 = $[62];
     }
     var allProps = _t3;
     for (var _i = 0, _Object$keys = Object.keys(allProps); _i < _Object$keys.length; _i++) {
@@ -346,55 +395,55 @@ var PBaseComponent = function PBaseComponent(t0) {
     if (fullHeight || fullSize) {
       extraSx.height = "100%";
     }
-    $[34] = colors_0;
-    $[35] = customCssProperties;
-    $[36] = fullHeight;
-    $[37] = fullSize;
-    $[38] = fullWidth;
-    $[39] = initProps;
-    $[40] = mh;
-    $[41] = mv;
-    $[42] = ph;
-    $[43] = pv;
-    $[44] = componentProps;
-    $[45] = extraSx;
+    $[48] = colors_0;
+    $[49] = customCssProperties;
+    $[50] = fullHeight;
+    $[51] = fullSize;
+    $[52] = fullWidth;
+    $[53] = initProps;
+    $[54] = mh;
+    $[55] = mv;
+    $[56] = ph;
+    $[57] = pv;
+    $[58] = componentProps;
+    $[59] = extraSx;
   } else {
-    componentProps = $[44];
-    extraSx = $[45];
+    componentProps = $[58];
+    extraSx = $[59];
   }
-  var t1;
-  if ($[49] !== extraSx || $[50] !== sx) {
-    t1 = sx ? [].concat(_toConsumableArray(Array.isArray(sx) ? sx : sx ? [sx] : []), [extraSx]) : [extraSx];
-    $[49] = extraSx;
-    $[50] = sx;
-    $[51] = t1;
-  } else {
-    t1 = $[51];
-  }
-  var t2;
-  if ($[52] !== componentProps || $[53] !== t1) {
-    t2 = _objectSpread2({
-      sx: t1
-    }, componentProps);
-    $[52] = componentProps;
-    $[53] = t1;
-    $[54] = t2;
-  } else {
-    t2 = $[54];
-  }
-  var props = t2;
-  var BaseComponent = Component;
   var t3;
-  if ($[55] !== BaseComponent || $[56] !== children || $[57] !== props) {
-    t3 = /*#__PURE__*/React.createElement(BaseComponent, props, children);
-    $[55] = BaseComponent;
-    $[56] = children;
-    $[57] = props;
-    $[58] = t3;
+  if ($[63] !== extraSx || $[64] !== sx) {
+    t3 = sx ? [].concat(_toConsumableArray(Array.isArray(sx) ? sx : sx ? [sx] : []), [extraSx]) : [extraSx];
+    $[63] = extraSx;
+    $[64] = sx;
+    $[65] = t3;
   } else {
-    t3 = $[58];
+    t3 = $[65];
   }
-  return t3;
+  var t4;
+  if ($[66] !== componentProps || $[67] !== t3) {
+    t4 = _objectSpread2({
+      sx: t3
+    }, componentProps);
+    $[66] = componentProps;
+    $[67] = t3;
+    $[68] = t4;
+  } else {
+    t4 = $[68];
+  }
+  var props = t4;
+  var BaseComponent = Component;
+  var t5;
+  if ($[69] !== BaseComponent || $[70] !== children || $[71] !== props) {
+    t5 = /*#__PURE__*/React.createElement(BaseComponent, props, children);
+    $[69] = BaseComponent;
+    $[70] = children;
+    $[71] = props;
+    $[72] = t5;
+  } else {
+    t5 = $[72];
+  }
+  return t5;
 };
 function _temp$3(v) {
   switch (v) {
@@ -416,7 +465,7 @@ function _temp$3(v) {
 var NamedFontSize = ['inherit', 'large', 'medium', 'small'];
 var NamedColor$1 = ['inherit', 'action', 'disabled', 'primary', 'secondary', 'error', 'info', 'success', 'warning'];
 var PIcon = function PIcon(t0) {
-  var $ = c(45);
+  var $ = c(48);
   var InitChildren;
   var className;
   var initColor;
@@ -463,12 +512,25 @@ var PIcon = function PIcon(t0) {
     tooltipProps = $[10];
   }
   var tooltipPlacement = t1 === undefined ? "top" : t1;
-  var breakpointColor = useBreakpointSxValue(initColor);
-  var breakpointSize = useBreakpointSxValue(initSize);
-  var innerRef = useRef(null);
   var t2;
-  if ($[11] !== ref) {
-    t2 = function t2(r) {
+  if ($[11] !== initColor || $[12] !== initSize) {
+    t2 = {
+      breakpointColor: initColor,
+      breakpointSize: initSize
+    };
+    $[11] = initColor;
+    $[12] = initSize;
+    $[13] = t2;
+  } else {
+    t2 = $[13];
+  }
+  var _useBreakpointSxValue = useBreakpointSxValue(t2),
+    breakpointColor = _useBreakpointSxValue.breakpointColor,
+    breakpointSize = _useBreakpointSxValue.breakpointSize;
+  var innerRef = useRef(null);
+  var t3;
+  if ($[14] !== ref) {
+    t3 = function t3(r) {
       if (ref) {
         if (typeof ref === "function") {
           ref(r);
@@ -478,24 +540,24 @@ var PIcon = function PIcon(t0) {
       }
       innerRef.current = r;
     };
-    $[11] = ref;
-    $[12] = t2;
+    $[14] = ref;
+    $[15] = t3;
   } else {
-    t2 = $[12];
+    t3 = $[15];
   }
-  var contentIconRef = t2;
-  var t3;
+  var contentIconRef = t3;
+  var t4;
   if (InitChildren === undefined) {
-    t3 = null;
+    t4 = null;
   } else {
     var T0;
+    var t10;
     var _t2;
-    var t5;
     var t6;
     var t7;
     var t8;
     var t9;
-    if ($[13] !== breakpointColor || $[14] !== breakpointSize || $[15] !== className || $[16] !== contentIconRef || $[17] !== sx) {
+    if ($[16] !== breakpointColor || $[17] !== breakpointSize || $[18] !== className || $[19] !== contentIconRef || $[20] !== sx) {
       var extraSx = {};
       var fontSize = undefined;
       var color = undefined;
@@ -511,96 +573,96 @@ var PIcon = function PIcon(t0) {
       }
       T0 = PBaseComponent;
       _t2 = Icon;
-      t5 = contentIconRef;
-      t6 = fontSize;
-      t7 = color;
-      if ($[25] !== className) {
-        t8 = classNames("PIcon", className);
-        $[25] = className;
-        $[26] = t8;
+      t6 = contentIconRef;
+      t7 = fontSize;
+      t8 = color;
+      if ($[28] !== className) {
+        t9 = classNames("PIcon", className);
+        $[28] = className;
+        $[29] = t9;
       } else {
-        t8 = $[26];
+        t9 = $[29];
       }
-      t9 = mergeSx(sx, extraSx);
-      $[13] = breakpointColor;
-      $[14] = breakpointSize;
-      $[15] = className;
-      $[16] = contentIconRef;
-      $[17] = sx;
-      $[18] = T0;
-      $[19] = _t2;
-      $[20] = t5;
-      $[21] = t6;
-      $[22] = t7;
-      $[23] = t8;
-      $[24] = t9;
+      t10 = mergeSx(sx, extraSx);
+      $[16] = breakpointColor;
+      $[17] = breakpointSize;
+      $[18] = className;
+      $[19] = contentIconRef;
+      $[20] = sx;
+      $[21] = T0;
+      $[22] = t10;
+      $[23] = _t2;
+      $[24] = t6;
+      $[25] = t7;
+      $[26] = t8;
+      $[27] = t9;
     } else {
-      T0 = $[18];
-      _t2 = $[19];
-      t5 = $[20];
-      t6 = $[21];
-      t7 = $[22];
-      t8 = $[23];
-      t9 = $[24];
-    }
-    var t10;
-    if ($[27] === Symbol["for"]("react.memo_cache_sentinel")) {
-      t10 = ["color", "fontSize"];
-      $[27] = t10;
-    } else {
-      t10 = $[27];
+      T0 = $[21];
+      t10 = $[22];
+      _t2 = $[23];
+      t6 = $[24];
+      t7 = $[25];
+      t8 = $[26];
+      t9 = $[27];
     }
     var t11;
-    if ($[28] !== InitChildren) {
-      t11 = typeof InitChildren === "string" ? InitChildren.replace(/[A-Z]/g, _temp$2) : /*#__PURE__*/React.createElement(InitChildren, null);
-      $[28] = InitChildren;
-      $[29] = t11;
+    if ($[30] === Symbol["for"]("react.memo_cache_sentinel")) {
+      t11 = ["color", "fontSize"];
+      $[30] = t11;
     } else {
-      t11 = $[29];
+      t11 = $[30];
     }
     var t12;
-    if ($[30] !== T0 || $[31] !== props || $[32] !== t11 || $[33] !== _t2 || $[34] !== t5 || $[35] !== t6 || $[36] !== t7 || $[37] !== t8 || $[38] !== t9) {
-      t12 = /*#__PURE__*/React.createElement(T0, _extends({
-        baseComponent: _t2,
-        ref: t5,
-        fontSize: t6,
-        color: t7,
-        className: t8,
-        sx: t9,
-        customCssProperties: t10
-      }, props), t11);
-      $[30] = T0;
-      $[31] = props;
-      $[32] = t11;
-      $[33] = _t2;
-      $[34] = t5;
-      $[35] = t6;
-      $[36] = t7;
-      $[37] = t8;
-      $[38] = t9;
-      $[39] = t12;
+    if ($[31] !== InitChildren) {
+      t12 = typeof InitChildren === "string" ? InitChildren.replace(/[A-Z]/g, _temp$2) : /*#__PURE__*/React.createElement(InitChildren, null);
+      $[31] = InitChildren;
+      $[32] = t12;
     } else {
-      t12 = $[39];
+      t12 = $[32];
     }
-    t3 = t12;
+    var t13;
+    if ($[33] !== T0 || $[34] !== props || $[35] !== t10 || $[36] !== t12 || $[37] !== _t2 || $[38] !== t6 || $[39] !== t7 || $[40] !== t8 || $[41] !== t9) {
+      t13 = /*#__PURE__*/React.createElement(T0, _extends({
+        baseComponent: _t2,
+        ref: t6,
+        fontSize: t7,
+        color: t8,
+        className: t9,
+        sx: t10,
+        customCssProperties: t11
+      }, props), t12);
+      $[33] = T0;
+      $[34] = props;
+      $[35] = t10;
+      $[36] = t12;
+      $[37] = _t2;
+      $[38] = t6;
+      $[39] = t7;
+      $[40] = t8;
+      $[41] = t9;
+      $[42] = t13;
+    } else {
+      t13 = $[42];
+    }
+    t4 = t13;
   }
-  var content = t3;
-  var t4;
-  if ($[40] !== content || $[41] !== tooltip || $[42] !== tooltipPlacement || $[43] !== tooltipProps) {
-    t4 = !content ? null : tooltip ? /*#__PURE__*/React.createElement(Tooltip, _extends({
+  var content = t4;
+  var t5;
+  if ($[43] !== content || $[44] !== tooltip || $[45] !== tooltipPlacement || $[46] !== tooltipProps) {
+    t5 = !content ? null : tooltip ? /*#__PURE__*/React.createElement(Tooltip, _extends({
       title: tooltip,
       placement: tooltipPlacement,
       arrow: true
     }, tooltipProps), content) : content;
-    $[40] = content;
-    $[41] = tooltip;
-    $[42] = tooltipPlacement;
-    $[43] = tooltipProps;
-    $[44] = t4;
+    $[43] = content;
+    $[44] = tooltip;
+    $[45] = tooltipPlacement;
+    $[46] = tooltipProps;
+    $[47] = t5;
   } else {
-    t4 = $[44];
+    t5 = $[47];
   }
-  return t4;
+  return t5;
 };
 function _temp$2(letter, idx) {
   return "".concat(idx > 0 ? "_" : "").concat(letter.toLowerCase());
@@ -619,109 +681,136 @@ function _temp$2(letter, idx) {
   return t0;
 };var _excluded$j = ["className", "span", "inline", "center", "centerHorizontal", "centerCenter", "gap", "spacing", "flexWrap", "nowrap", "alignItems", "justifyContent"];
 var PFlexRowBox = function PFlexRowBox(t0) {
-  var $ = c(25);
+  var $ = c(32);
   var alignItems;
-  var center;
-  var centerCenter;
-  var centerHorizontal;
   var className;
   var flexWrap;
   var gap;
-  var inline;
+  var initCenter;
+  var initCenterCenter;
+  var initCenterHorizontal;
+  var initInline;
+  var initNowrap;
+  var initSpan;
   var justifyContent;
-  var nowrap;
   var props;
   var spacing;
-  var span;
   if ($[0] !== t0) {
     var _t = t0;
     className = _t.className;
-    span = _t.span;
-    inline = _t.inline;
-    center = _t.center;
-    centerHorizontal = _t.centerHorizontal;
-    centerCenter = _t.centerCenter;
+    initSpan = _t.span;
+    initInline = _t.inline;
+    initCenter = _t.center;
+    initCenterHorizontal = _t.centerHorizontal;
+    initCenterCenter = _t.centerCenter;
     gap = _t.gap;
     spacing = _t.spacing;
     flexWrap = _t.flexWrap;
-    nowrap = _t.nowrap;
+    initNowrap = _t.nowrap;
     alignItems = _t.alignItems;
     justifyContent = _t.justifyContent;
     props = _objectWithoutProperties(_t, _excluded$j);
     $[0] = t0;
     $[1] = alignItems;
-    $[2] = center;
-    $[3] = centerCenter;
-    $[4] = centerHorizontal;
-    $[5] = className;
-    $[6] = flexWrap;
-    $[7] = gap;
-    $[8] = inline;
-    $[9] = justifyContent;
-    $[10] = nowrap;
-    $[11] = props;
-    $[12] = spacing;
-    $[13] = span;
+    $[2] = className;
+    $[3] = flexWrap;
+    $[4] = gap;
+    $[5] = initCenter;
+    $[6] = initCenterCenter;
+    $[7] = initCenterHorizontal;
+    $[8] = initInline;
+    $[9] = initNowrap;
+    $[10] = initSpan;
+    $[11] = justifyContent;
+    $[12] = props;
+    $[13] = spacing;
   } else {
     alignItems = $[1];
-    center = $[2];
-    centerCenter = $[3];
-    centerHorizontal = $[4];
-    className = $[5];
-    flexWrap = $[6];
-    gap = $[7];
-    inline = $[8];
-    justifyContent = $[9];
-    nowrap = $[10];
-    props = $[11];
-    spacing = $[12];
-    span = $[13];
+    className = $[2];
+    flexWrap = $[3];
+    gap = $[4];
+    initCenter = $[5];
+    initCenterCenter = $[6];
+    initCenterHorizontal = $[7];
+    initInline = $[8];
+    initNowrap = $[9];
+    initSpan = $[10];
+    justifyContent = $[11];
+    props = $[12];
+    spacing = $[13];
   }
   var t1;
-  if ($[14] !== className) {
-    t1 = classNames("PFlexRowBox", className);
-    $[14] = className;
-    $[15] = t1;
+  if ($[14] !== initCenter || $[15] !== initCenterCenter || $[16] !== initCenterHorizontal || $[17] !== initInline || $[18] !== initNowrap || $[19] !== initSpan) {
+    t1 = {
+      span: initSpan,
+      inline: initInline,
+      center: initCenter,
+      centerHorizontal: initCenterHorizontal,
+      centerCenter: initCenterCenter,
+      nowrap: initNowrap
+    };
+    $[14] = initCenter;
+    $[15] = initCenterCenter;
+    $[16] = initCenterHorizontal;
+    $[17] = initInline;
+    $[18] = initNowrap;
+    $[19] = initSpan;
+    $[20] = t1;
   } else {
-    t1 = $[15];
+    t1 = $[20];
   }
-  var t2 = span ? "span" : "div";
-  var t3 = inline ? "inline-flex" : "flex";
-  var t4 = alignItems !== null && alignItems !== void 0 ? alignItems : center || centerCenter ? "center" : undefined;
-  var t5 = justifyContent !== null && justifyContent !== void 0 ? justifyContent : centerHorizontal || centerCenter ? "center" : undefined;
-  var t6 = gap !== null && gap !== void 0 ? gap : spacing;
-  var t7 = flexWrap !== null && flexWrap !== void 0 ? flexWrap : nowrap ? "nowrap" : "wrap";
-  var t8;
-  if ($[16] !== props || $[17] !== t1 || $[18] !== t2 || $[19] !== t3 || $[20] !== t4 || $[21] !== t5 || $[22] !== t6 || $[23] !== t7) {
-    t8 = /*#__PURE__*/React.createElement(PBox, _extends({
-      className: t1,
-      component: t2,
-      display: t3,
-      alignItems: t4,
-      justifyContent: t5,
-      gap: t6,
-      flexWrap: t7
+  var _useBreakpointValue = useBreakpointValue(t1),
+    span = _useBreakpointValue.span,
+    inline = _useBreakpointValue.inline,
+    center = _useBreakpointValue.center,
+    centerHorizontal = _useBreakpointValue.centerHorizontal,
+    centerCenter = _useBreakpointValue.centerCenter,
+    nowrap = _useBreakpointValue.nowrap;
+  var t2;
+  if ($[21] !== className) {
+    t2 = classNames("PFlexRowBox", className);
+    $[21] = className;
+    $[22] = t2;
+  } else {
+    t2 = $[22];
+  }
+  var t3 = span ? "span" : "div";
+  var t4 = inline ? "inline-flex" : "flex";
+  var t5 = alignItems !== null && alignItems !== void 0 ? alignItems : center || centerCenter ? "center" : undefined;
+  var t6 = justifyContent !== null && justifyContent !== void 0 ? justifyContent : centerHorizontal || centerCenter ? "center" : undefined;
+  var t7 = gap !== null && gap !== void 0 ? gap : spacing;
+  var t8 = flexWrap !== null && flexWrap !== void 0 ? flexWrap : nowrap ? "nowrap" : "wrap";
+  var t9;
+  if ($[23] !== props || $[24] !== t2 || $[25] !== t3 || $[26] !== t4 || $[27] !== t5 || $[28] !== t6 || $[29] !== t7 || $[30] !== t8) {
+    t9 = /*#__PURE__*/React.createElement(PBox, _extends({
+      className: t2,
+      component: t3,
+      display: t4,
+      alignItems: t5,
+      justifyContent: t6,
+      gap: t7,
+      flexWrap: t8
     }, props));
-    $[16] = props;
-    $[17] = t1;
-    $[18] = t2;
-    $[19] = t3;
-    $[20] = t4;
-    $[21] = t5;
-    $[22] = t6;
-    $[23] = t7;
-    $[24] = t8;
+    $[23] = props;
+    $[24] = t2;
+    $[25] = t3;
+    $[26] = t4;
+    $[27] = t5;
+    $[28] = t6;
+    $[29] = t7;
+    $[30] = t8;
+    $[31] = t9;
   } else {
-    t8 = $[24];
+    t9 = $[31];
   }
-  return t8;
+  return t9;
 };var _excluded$i = ["className", "style", "sx", "text", "icon", "position", "children"];
 var PHelper = function PHelper(t0) {
   var $ = c(28);
   var children;
   var className;
+  var initPosition;
   var initStyle;
-  var position;
   var props;
   var sx;
   var t1;
@@ -733,14 +822,14 @@ var PHelper = function PHelper(t0) {
     sx = _t.sx;
     text = _t.text;
     t1 = _t.icon;
-    position = _t.position;
+    initPosition = _t.position;
     children = _t.children;
     props = _objectWithoutProperties(_t, _excluded$i);
     $[0] = t0;
     $[1] = children;
     $[2] = className;
-    $[3] = initStyle;
-    $[4] = position;
+    $[3] = initPosition;
+    $[4] = initStyle;
     $[5] = props;
     $[6] = sx;
     $[7] = t1;
@@ -748,14 +837,15 @@ var PHelper = function PHelper(t0) {
   } else {
     children = $[1];
     className = $[2];
-    initStyle = $[3];
-    position = $[4];
+    initPosition = $[3];
+    initStyle = $[4];
     props = $[5];
     sx = $[6];
     t1 = $[7];
     text = $[8];
   }
   var icon = t1 === undefined ? "HelpOutline" : t1;
+  var position = useBreakpointValue(initPosition);
   var existsChildren = children != null;
   var t2;
   bb0: {
@@ -839,35 +929,50 @@ var PHelper = function PHelper(t0) {
   return t3;
 };var _excluded$h = ["size", "fontSize", "center", "line"];
 var PTypography = function PTypography(t0) {
-  var $ = c(13);
-  var center;
+  var $ = c(16);
+  var initCenter;
   var initFontSize;
+  var initLine;
   var initProps;
   var initSize;
-  var line;
   if ($[0] !== t0) {
     var _t = t0;
     initSize = _t.size;
     initFontSize = _t.fontSize;
-    center = _t.center;
-    line = _t.line;
+    initCenter = _t.center;
+    initLine = _t.line;
     initProps = _objectWithoutProperties(_t, _excluded$h);
     $[0] = t0;
-    $[1] = center;
+    $[1] = initCenter;
     $[2] = initFontSize;
-    $[3] = initProps;
-    $[4] = initSize;
-    $[5] = line;
+    $[3] = initLine;
+    $[4] = initProps;
+    $[5] = initSize;
   } else {
-    center = $[1];
+    initCenter = $[1];
     initFontSize = $[2];
-    initProps = $[3];
-    initSize = $[4];
-    line = $[5];
+    initLine = $[3];
+    initProps = $[4];
+    initSize = $[5];
   }
   var size = useBreakpointSxValue(initSize !== null && initSize !== void 0 ? initSize : initFontSize);
+  var t1;
+  if ($[6] !== initCenter || $[7] !== initLine) {
+    t1 = {
+      center: initCenter,
+      line: initLine
+    };
+    $[6] = initCenter;
+    $[7] = initLine;
+    $[8] = t1;
+  } else {
+    t1 = $[8];
+  }
+  var _useBreakpointValue = useBreakpointValue(t1),
+    center = _useBreakpointValue.center,
+    line = _useBreakpointValue.line;
   var newProps;
-  if ($[6] !== center || $[7] !== initProps || $[8] !== line || $[9] !== size) {
+  if ($[9] !== center || $[10] !== initProps || $[11] !== line || $[12] !== size) {
     newProps = _objectSpread2({}, initProps);
     if (size) {
       bb0: switch (size) {
@@ -897,26 +1002,26 @@ var PTypography = function PTypography(t0) {
     if (newProps.display === undefined && line) {
       newProps.display = "block";
     }
-    $[6] = center;
-    $[7] = initProps;
-    $[8] = line;
-    $[9] = size;
-    $[10] = newProps;
+    $[9] = center;
+    $[10] = initProps;
+    $[11] = line;
+    $[12] = size;
+    $[13] = newProps;
   } else {
-    newProps = $[10];
+    newProps = $[13];
   }
   var props = newProps;
-  var t1;
-  if ($[11] !== props) {
-    t1 = /*#__PURE__*/React.createElement(PBaseComponent, _extends({
+  var t2;
+  if ($[14] !== props) {
+    t2 = /*#__PURE__*/React.createElement(PBaseComponent, _extends({
       baseComponent: Typography
     }, props));
-    $[11] = props;
-    $[12] = t1;
+    $[14] = props;
+    $[15] = t2;
   } else {
-    t1 = $[12];
+    t2 = $[15];
   }
-  return t1;
+  return t2;
 };var _excluded$g = ["className", "size", "fontSize", "color", "helper", "children"];
 var PText = function PText(_ref) {
   var className = _ref.className,
@@ -1010,12 +1115,12 @@ var PDateText = function PDateText(t0) {
   var dateOpacity;
   var initDateStyle;
   var initTimeStyle;
+  var initTwoLine;
   var initValue;
   var props;
   var t1;
   var timeClassName;
   var timeOpacity;
-  var twoLine;
   var type;
   if ($[0] !== t0) {
     var _t = t0;
@@ -1030,7 +1135,7 @@ var PDateText = function PDateText(t0) {
     timeClassName = _t.timeClassName;
     initTimeStyle = _t.timeStyle;
     timeOpacity = _t.timeOpacity;
-    twoLine = _t.twoLine;
+    initTwoLine = _t.twoLine;
     props = _objectWithoutProperties(_t, _excluded$e);
     $[0] = t0;
     $[1] = children;
@@ -1039,12 +1144,12 @@ var PDateText = function PDateText(t0) {
     $[4] = dateOpacity;
     $[5] = initDateStyle;
     $[6] = initTimeStyle;
-    $[7] = initValue;
-    $[8] = props;
-    $[9] = t1;
-    $[10] = timeClassName;
-    $[11] = timeOpacity;
-    $[12] = twoLine;
+    $[7] = initTwoLine;
+    $[8] = initValue;
+    $[9] = props;
+    $[10] = t1;
+    $[11] = timeClassName;
+    $[12] = timeOpacity;
     $[13] = type;
   } else {
     children = $[1];
@@ -1053,15 +1158,16 @@ var PDateText = function PDateText(t0) {
     dateOpacity = $[4];
     initDateStyle = $[5];
     initTimeStyle = $[6];
-    initValue = $[7];
-    props = $[8];
-    t1 = $[9];
-    timeClassName = $[10];
-    timeOpacity = $[11];
-    twoLine = $[12];
+    initTwoLine = $[7];
+    initValue = $[8];
+    props = $[9];
+    t1 = $[10];
+    timeClassName = $[11];
+    timeOpacity = $[12];
     type = $[13];
   }
   var dateSeparator = t1 === undefined ? "-" : t1;
+  var twoLine = useBreakpointValue(initTwoLine);
   var value = children !== null && children !== void 0 ? children : initValue;
   var dateFormat = "YYYY".concat(dateSeparator, "MM").concat(dateSeparator, "DD");
   var format = type === "date" ? dateFormat : type === "hour" ? "".concat(dateFormat, " HH\uC2DC") : type === "minute" ? "".concat(dateFormat, " HH\uC2DC mm\uBD84") : "".concat(dateFormat, " HH:mm:ss");
@@ -1205,10 +1311,11 @@ var PEmailText = function PEmailText(t0) {
     t2 = $[12];
   }
   return t2;
-};var _excluded$c = ["children", "className", "color", "icon", "size", "iconMarginRight", "iconProps", "textProps", "helper"];
+};var _excluded$c = ["children", "className", "color", "icon", "size", "iconMarginRight", "iconProps", "textProps", "helper"],
+  _excluded2$1 = ["className", "sx"],
+  _excluded3$1 = ["className", "size", "color"];
 var PIconText = function PIconText(t0) {
-  var _textProps$size, _textProps$color;
-  var $ = c(34);
+  var $ = c(49);
   var children;
   var className;
   var color;
@@ -1216,9 +1323,9 @@ var PIconText = function PIconText(t0) {
   var icon;
   var iconMarginRight;
   var initIconProps;
+  var initTextProps;
   var props;
   var size;
-  var textProps;
   if ($[0] !== t0) {
     var _t = t0;
     children = _t.children;
@@ -1228,7 +1335,7 @@ var PIconText = function PIconText(t0) {
     size = _t.size;
     iconMarginRight = _t.iconMarginRight;
     initIconProps = _t.iconProps;
-    textProps = _t.textProps;
+    initTextProps = _t.textProps;
     helper = _t.helper;
     props = _objectWithoutProperties(_t, _excluded$c);
     $[0] = t0;
@@ -1239,9 +1346,9 @@ var PIconText = function PIconText(t0) {
     $[5] = icon;
     $[6] = iconMarginRight;
     $[7] = initIconProps;
-    $[8] = props;
-    $[9] = size;
-    $[10] = textProps;
+    $[8] = initTextProps;
+    $[9] = props;
+    $[10] = size;
   } else {
     children = $[1];
     className = $[2];
@@ -1250,91 +1357,146 @@ var PIconText = function PIconText(t0) {
     icon = $[5];
     iconMarginRight = $[6];
     initIconProps = $[7];
-    props = $[8];
-    size = $[9];
-    textProps = $[10];
+    initTextProps = $[8];
+    props = $[9];
+    size = $[10];
   }
   var t1;
-  if ($[11] !== className) {
-    t1 = classNames("PIconText", className);
-    $[11] = className;
+  if ($[11] !== initIconProps) {
+    t1 = initIconProps !== null && initIconProps !== void 0 ? initIconProps : {};
+    $[11] = initIconProps;
     $[12] = t1;
   } else {
     t1 = $[12];
   }
-  var t2 = size === "inherit" ? "inherit" : size === "small" ? "0.75rem" : size === "large" ? "1.2rem" : size;
+  var iconClassName;
+  var iconProps;
+  var iconSx;
+  if ($[13] !== t1) {
+    var _t2 = t1;
+    iconClassName = _t2.className;
+    iconSx = _t2.sx;
+    iconProps = _objectWithoutProperties(_t2, _excluded2$1);
+    $[13] = t1;
+    $[14] = iconClassName;
+    $[15] = iconProps;
+    $[16] = iconSx;
+  } else {
+    iconClassName = $[14];
+    iconProps = $[15];
+    iconSx = $[16];
+  }
+  var t2;
+  if ($[17] !== initTextProps) {
+    t2 = initTextProps !== null && initTextProps !== void 0 ? initTextProps : {};
+    $[17] = initTextProps;
+    $[18] = t2;
+  } else {
+    t2 = $[18];
+  }
+  var textClassName;
+  var textColor;
+  var textProps;
+  var textSize;
+  if ($[19] !== t2) {
+    var _t3 = t2;
+    textClassName = _t3.className;
+    textSize = _t3.size;
+    textColor = _t3.color;
+    textProps = _objectWithoutProperties(_t3, _excluded3$1);
+    $[19] = t2;
+    $[20] = textClassName;
+    $[21] = textColor;
+    $[22] = textProps;
+    $[23] = textSize;
+  } else {
+    textClassName = $[20];
+    textColor = $[21];
+    textProps = $[22];
+    textSize = $[23];
+  }
   var t3;
-  if ($[13] !== color || $[14] !== icon || $[15] !== iconMarginRight || $[16] !== initIconProps || $[17] !== size) {
-    t3 = icon && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(PIcon, _extends({}, initIconProps, {
+  if ($[24] !== className) {
+    t3 = classNames("PIconText", className);
+    $[24] = className;
+    $[25] = t3;
+  } else {
+    t3 = $[25];
+  }
+  var t4 = size === "inherit" ? "inherit" : size === "small" ? "0.75rem" : size === "large" ? "1.2rem" : size;
+  var t5;
+  if ($[26] !== color || $[27] !== icon || $[28] !== iconClassName || $[29] !== iconMarginRight || $[30] !== iconProps || $[31] !== iconSx || $[32] !== size) {
+    t5 = icon && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(PIcon, _extends({
+      className: classNames("PIconText-Icon", iconClassName),
       color: color,
       size: size,
-      style: _objectSpread2({
+      sx: mergeSx({
         marginRight: iconMarginRight
-      }, initIconProps === null || initIconProps === void 0 ? void 0 : initIconProps.style),
-      className: classNames("PIconText-Icon", initIconProps === null || initIconProps === void 0 ? void 0 : initIconProps.className)
-    }), icon), iconMarginRight === undefined && /*#__PURE__*/React.createElement("span", {
+      }, iconSx)
+    }, iconProps), icon), iconMarginRight === undefined && /*#__PURE__*/React.createElement("span", {
       style: {
         fontSize: "0.4rem"
       }
     }, "\xA0"));
-    $[13] = color;
-    $[14] = icon;
-    $[15] = iconMarginRight;
-    $[16] = initIconProps;
-    $[17] = size;
-    $[18] = t3;
+    $[26] = color;
+    $[27] = icon;
+    $[28] = iconClassName;
+    $[29] = iconMarginRight;
+    $[30] = iconProps;
+    $[31] = iconSx;
+    $[32] = size;
+    $[33] = t5;
   } else {
-    t3 = $[18];
+    t5 = $[33];
   }
-  var t4 = textProps === null || textProps === void 0 ? void 0 : textProps.className;
-  var t5;
-  if ($[19] !== t4) {
-    t5 = classNames("PIconText-Text", t4);
-    $[19] = t4;
-    $[20] = t5;
+  var t6;
+  if ($[34] !== textClassName) {
+    t6 = classNames("PIconText-Text", textClassName);
+    $[34] = textClassName;
+    $[35] = t6;
   } else {
-    t5 = $[20];
+    t6 = $[35];
   }
-  var t6 = (_textProps$size = textProps === null || textProps === void 0 ? void 0 : textProps.size) !== null && _textProps$size !== void 0 ? _textProps$size : size;
-  var t7 = (_textProps$color = textProps === null || textProps === void 0 ? void 0 : textProps.color) !== null && _textProps$color !== void 0 ? _textProps$color : color;
-  var t8;
-  if ($[21] !== children || $[22] !== helper || $[23] !== t5 || $[24] !== t6 || $[25] !== t7 || $[26] !== textProps) {
-    t8 = /*#__PURE__*/React.createElement(PText, _extends({}, textProps, {
-      className: t5,
-      size: t6,
-      color: t7,
-      helper: helper
-    }), children);
-    $[21] = children;
-    $[22] = helper;
-    $[23] = t5;
-    $[24] = t6;
-    $[25] = t7;
-    $[26] = textProps;
-    $[27] = t8;
-  } else {
-    t8 = $[27];
-  }
+  var t7 = textSize !== null && textSize !== void 0 ? textSize : size;
+  var t8 = textColor !== null && textColor !== void 0 ? textColor : color;
   var t9;
-  if ($[28] !== props || $[29] !== t1 || $[30] !== t2 || $[31] !== t3 || $[32] !== t8) {
-    t9 = /*#__PURE__*/React.createElement(PFlexRowBox, _extends({
+  if ($[36] !== children || $[37] !== helper || $[38] !== t6 || $[39] !== t7 || $[40] !== t8 || $[41] !== textProps) {
+    t9 = /*#__PURE__*/React.createElement(PText, _extends({
+      className: t6,
+      size: t7,
+      color: t8,
+      helper: helper
+    }, textProps), children);
+    $[36] = children;
+    $[37] = helper;
+    $[38] = t6;
+    $[39] = t7;
+    $[40] = t8;
+    $[41] = textProps;
+    $[42] = t9;
+  } else {
+    t9 = $[42];
+  }
+  var t10;
+  if ($[43] !== props || $[44] !== t3 || $[45] !== t4 || $[46] !== t5 || $[47] !== t9) {
+    t10 = /*#__PURE__*/React.createElement(PFlexRowBox, _extends({
       inline: true,
       center: true,
       span: true,
-      className: t1,
-      fontSize: t2
-    }, props), t3, t8);
-    $[28] = props;
-    $[29] = t1;
-    $[30] = t2;
-    $[31] = t3;
-    $[32] = t8;
-    $[33] = t9;
+      className: t3,
+      fontSize: t4
+    }, props), t5, t9);
+    $[43] = props;
+    $[44] = t3;
+    $[45] = t4;
+    $[46] = t5;
+    $[47] = t9;
+    $[48] = t10;
   } else {
-    t9 = $[33];
+    t10 = $[48];
   }
-  return t9;
-};var _templateObject$1, _templateObject2;
+  return t10;
+};var _templateObject$1, _templateObject2, _templateObject3;
 var _excluded$b = ["className", "children", "value", "decimalOpacity", "prefix", "prefixOpacity", "suffix", "suffixOpacity"];
 var PNumberText = function PNumberText(t0) {
   var $ = c(25);
@@ -1412,20 +1574,20 @@ var PNumberText = function PNumberText(t0) {
       className: classNames("PNumberText", className)
     }, props), prefix != null && /*#__PURE__*/React.createElement(StyledPrefix, {
       className: "PNumberText-Prefix",
-      style: {
-        opacity: prefixOpacity === undefined ? 0.6 : prefixOpacity
+      sx: {
+        opacity: prefixOpacity !== null && prefixOpacity !== void 0 ? prefixOpacity : 0.6
       }
     }, prefix), /*#__PURE__*/React.createElement("span", {
       className: "PNumberText-Integer"
-    }, integerValue_0 === "" ? "0" : integerValue_0), decimalValue_0 != null && /*#__PURE__*/React.createElement("span", {
+    }, integerValue_0 === "" ? "0" : integerValue_0), decimalValue_0 != null && /*#__PURE__*/React.createElement(StyledValue, {
       className: "PNumberText-Decimal",
-      style: {
-        opacity: decimalOpacity === undefined ? 1 : decimalOpacity
+      sx: {
+        opacity: decimalOpacity !== null && decimalOpacity !== void 0 ? decimalOpacity : 1
       }
     }, ".", decimalValue_0), suffix != null && /*#__PURE__*/React.createElement(StyledSuffix, {
       className: "PNumberText-Suffix",
-      style: {
-        opacity: suffixOpacity === undefined ? 0.6 : suffixOpacity
+      sx: {
+        opacity: suffixOpacity !== null && suffixOpacity !== void 0 ? suffixOpacity : 0.6
       }
     }, suffix)) : null;
     $[15] = className;
@@ -1449,7 +1611,8 @@ var PNumberText = function PNumberText(t0) {
  * ******************************************************************************************************************/
 
 var StyledPrefix = styled('span')(_templateObject$1 || (_templateObject$1 = _taggedTemplateLiteral(["\n  margin-right: 2px;\n"])));
-var StyledSuffix = styled('span')(_templateObject2 || (_templateObject2 = _taggedTemplateLiteral(["\n  margin-left: 2px;\n"])));var _excluded$a = ["children", "value", "className"];
+var StyledValue = styled('span')(_templateObject2 || (_templateObject2 = _taggedTemplateLiteral([""])));
+var StyledSuffix = styled('span')(_templateObject3 || (_templateObject3 = _taggedTemplateLiteral(["\n  margin-left: 2px;\n"])));var _excluded$a = ["children", "value", "className"];
 var PPersonalNoText = function PPersonalNoText(t0) {
   var _ref;
   var $ = c(11);
@@ -3745,10 +3908,12 @@ function zeroArray(array, length) {
 	}
 
 	return array;
-}var _excluded$7 = ["variant", "size", "children", "className", "sx", "color", "borderColor", "bgcolor", "backgroundColor", "disabled", "startIcon", "startIconMarginLeft", "startIconMarginRight", "startIconProps", "endIcon", "endIconMarginLeft", "endIconMarginRight", "endIconProps", "tooltip", "tooltipPlacement", "tooltipProps"];
+}var _excluded$7 = ["variant", "size", "children", "className", "sx", "color", "borderColor", "bgcolor", "backgroundColor", "disabled", "startIcon", "startIconMarginLeft", "startIconMarginRight", "startIconProps", "endIcon", "endIconMarginLeft", "endIconMarginRight", "endIconProps", "tooltip", "tooltipPlacement", "tooltipProps"],
+  _excluded2 = ["sx"],
+  _excluded3 = ["sx"];
 var NamedColor = ['inherit', 'primary', 'secondary', 'error', 'info', 'success', 'warning'];
 var PButton = function PButton(t0) {
-  var $ = c(93);
+  var $ = c(105);
   var backgroundColor;
   var borderColor;
   var children;
@@ -3757,15 +3922,15 @@ var PButton = function PButton(t0) {
   var endIcon;
   var endIconMarginLeft;
   var endIconMarginRight;
-  var endIconProps;
   var initBgcolor;
   var initColor;
+  var initEndIconProps;
+  var initStartIconProps;
   var props;
   var size;
   var startIcon;
   var startIconMarginLeft;
   var startIconMarginRight;
-  var startIconProps;
   var sx;
   var t1;
   var tooltip;
@@ -3786,11 +3951,11 @@ var PButton = function PButton(t0) {
     startIcon = _t.startIcon;
     startIconMarginLeft = _t.startIconMarginLeft;
     startIconMarginRight = _t.startIconMarginRight;
-    startIconProps = _t.startIconProps;
+    initStartIconProps = _t.startIconProps;
     endIcon = _t.endIcon;
     endIconMarginLeft = _t.endIconMarginLeft;
     endIconMarginRight = _t.endIconMarginRight;
-    endIconProps = _t.endIconProps;
+    initEndIconProps = _t.endIconProps;
     tooltip = _t.tooltip;
     t1 = _t.tooltipPlacement;
     tooltipProps = _t.tooltipProps;
@@ -3804,15 +3969,15 @@ var PButton = function PButton(t0) {
     $[6] = endIcon;
     $[7] = endIconMarginLeft;
     $[8] = endIconMarginRight;
-    $[9] = endIconProps;
-    $[10] = initBgcolor;
-    $[11] = initColor;
-    $[12] = props;
-    $[13] = size;
-    $[14] = startIcon;
-    $[15] = startIconMarginLeft;
-    $[16] = startIconMarginRight;
-    $[17] = startIconProps;
+    $[9] = initBgcolor;
+    $[10] = initColor;
+    $[11] = initEndIconProps;
+    $[12] = initStartIconProps;
+    $[13] = props;
+    $[14] = size;
+    $[15] = startIcon;
+    $[16] = startIconMarginLeft;
+    $[17] = startIconMarginRight;
     $[18] = sx;
     $[19] = t1;
     $[20] = tooltip;
@@ -3827,15 +3992,15 @@ var PButton = function PButton(t0) {
     endIcon = $[6];
     endIconMarginLeft = $[7];
     endIconMarginRight = $[8];
-    endIconProps = $[9];
-    initBgcolor = $[10];
-    initColor = $[11];
-    props = $[12];
-    size = $[13];
-    startIcon = $[14];
-    startIconMarginLeft = $[15];
-    startIconMarginRight = $[16];
-    startIconProps = $[17];
+    initBgcolor = $[9];
+    initColor = $[10];
+    initEndIconProps = $[11];
+    initStartIconProps = $[12];
+    props = $[13];
+    size = $[14];
+    startIcon = $[15];
+    startIconMarginLeft = $[16];
+    startIconMarginRight = $[17];
     sx = $[18];
     t1 = $[19];
     tooltip = $[20];
@@ -3846,8 +4011,50 @@ var PButton = function PButton(t0) {
   var parseSxValue = useParseSxValue();
   var color = useBreakpointSxValue(initColor);
   var bgcolor = useBreakpointSxValue(initBgcolor !== null && initBgcolor !== void 0 ? initBgcolor : backgroundColor);
+  var t2;
+  if ($[23] !== initStartIconProps) {
+    t2 = initStartIconProps !== null && initStartIconProps !== void 0 ? initStartIconProps : {};
+    $[23] = initStartIconProps;
+    $[24] = t2;
+  } else {
+    t2 = $[24];
+  }
+  var startIconProps;
+  var startIconSx;
+  if ($[25] !== t2) {
+    var _t2 = t2;
+    startIconSx = _t2.sx;
+    startIconProps = _objectWithoutProperties(_t2, _excluded2);
+    $[25] = t2;
+    $[26] = startIconProps;
+    $[27] = startIconSx;
+  } else {
+    startIconProps = $[26];
+    startIconSx = $[27];
+  }
+  var t3;
+  if ($[28] !== initEndIconProps) {
+    t3 = initEndIconProps !== null && initEndIconProps !== void 0 ? initEndIconProps : {};
+    $[28] = initEndIconProps;
+    $[29] = t3;
+  } else {
+    t3 = $[29];
+  }
+  var endIconProps;
+  var endIconSx;
+  if ($[30] !== t3) {
+    var _t3 = t3;
+    endIconSx = _t3.sx;
+    endIconProps = _objectWithoutProperties(_t3, _excluded3);
+    $[30] = t3;
+    $[31] = endIconProps;
+    $[32] = endIconSx;
+  } else {
+    endIconProps = $[31];
+    endIconSx = $[32];
+  }
   var extraProps;
-  if ($[23] !== bgcolor || $[24] !== borderColor || $[25] !== color || $[26] !== parseSxValue || $[27] !== sx || $[28] !== variant) {
+  if ($[33] !== bgcolor || $[34] !== borderColor || $[35] !== color || $[36] !== parseSxValue || $[37] !== sx || $[38] !== variant) {
     extraProps = {
       sx: sx
     };
@@ -3858,62 +4065,62 @@ var PButton = function PButton(t0) {
         case "contained":
           {
             if (color != null && bgcolor != null) {
-              var _t2;
-              if ($[30] !== bgcolor || $[31] !== color || $[32] !== parseSxValue || $[33] !== sx) {
-                _t2 = mergeSx({
+              var _t4;
+              if ($[40] !== bgcolor || $[41] !== color || $[42] !== parseSxValue || $[43] !== sx) {
+                _t4 = mergeSx({
                   color: color,
                   bgcolor: bgcolor,
                   "&:hover": {
                     backgroundColor: parseSxValue("bgcolor", bgcolor, _temp$1)
                   }
                 }, sx);
-                $[30] = bgcolor;
-                $[31] = color;
-                $[32] = parseSxValue;
-                $[33] = sx;
-                $[34] = _t2;
+                $[40] = bgcolor;
+                $[41] = color;
+                $[42] = parseSxValue;
+                $[43] = sx;
+                $[44] = _t4;
               } else {
-                _t2 = $[34];
+                _t4 = $[44];
               }
-              extraProps.sx = _t2;
+              extraProps.sx = _t4;
             } else {
               if (color != null) {
-                var _t3;
-                if ($[35] !== color || $[36] !== parseSxValue || $[37] !== sx) {
-                  _t3 = mergeSx({
+                var _t5;
+                if ($[45] !== color || $[46] !== parseSxValue || $[47] !== sx) {
+                  _t5 = mergeSx({
                     color: "#fff",
                     bgcolor: color,
                     "&:hover": {
                       backgroundColor: parseSxValue("color", color, _temp2)
                     }
                   }, sx);
-                  $[35] = color;
-                  $[36] = parseSxValue;
-                  $[37] = sx;
-                  $[38] = _t3;
+                  $[45] = color;
+                  $[46] = parseSxValue;
+                  $[47] = sx;
+                  $[48] = _t5;
                 } else {
-                  _t3 = $[38];
+                  _t5 = $[48];
                 }
-                extraProps.sx = _t3;
+                extraProps.sx = _t5;
               } else {
                 if (bgcolor != null) {
-                  var _t4;
-                  if ($[39] !== bgcolor || $[40] !== parseSxValue || $[41] !== sx) {
-                    _t4 = mergeSx({
+                  var _t6;
+                  if ($[49] !== bgcolor || $[50] !== parseSxValue || $[51] !== sx) {
+                    _t6 = mergeSx({
                       color: "#fff",
                       bgcolor: bgcolor,
                       "&:hover": {
                         backgroundColor: parseSxValue("bgcolor", bgcolor, _temp3)
                       }
                     }, sx);
-                    $[39] = bgcolor;
-                    $[40] = parseSxValue;
-                    $[41] = sx;
-                    $[42] = _t4;
+                    $[49] = bgcolor;
+                    $[50] = parseSxValue;
+                    $[51] = sx;
+                    $[52] = _t6;
                   } else {
-                    _t4 = $[42];
+                    _t6 = $[52];
                   }
-                  extraProps.sx = _t4;
+                  extraProps.sx = _t6;
                 }
               }
             }
@@ -3923,193 +4130,195 @@ var PButton = function PButton(t0) {
         case undefined:
           {
             if (color != null) {
-              var _t5 = borderColor !== null && borderColor !== void 0 ? borderColor : color;
-              var _t6;
-              if ($[43] !== color || $[44] !== parseSxValue || $[45] !== sx || $[46] !== _t5) {
-                _t6 = mergeSx({
+              var _t7 = borderColor !== null && borderColor !== void 0 ? borderColor : color;
+              var _t8;
+              if ($[53] !== color || $[54] !== parseSxValue || $[55] !== sx || $[56] !== _t7) {
+                _t8 = mergeSx({
                   color: color,
-                  borderColor: _t5,
+                  borderColor: _t7,
                   "&:hover": {
                     backgroundColor: parseSxValue("color", color, _temp4)
                   }
                 }, sx);
-                $[43] = color;
-                $[44] = parseSxValue;
-                $[45] = sx;
-                $[46] = _t5;
-                $[47] = _t6;
+                $[53] = color;
+                $[54] = parseSxValue;
+                $[55] = sx;
+                $[56] = _t7;
+                $[57] = _t8;
               } else {
-                _t6 = $[47];
+                _t8 = $[57];
               }
-              extraProps.sx = _t6;
+              extraProps.sx = _t8;
             }
             break bb0;
           }
         case "text":
           {
             if (color != null) {
-              var _t7;
-              if ($[48] !== color || $[49] !== parseSxValue || $[50] !== sx) {
-                _t7 = mergeSx({
+              var _t9;
+              if ($[58] !== color || $[59] !== parseSxValue || $[60] !== sx) {
+                _t9 = mergeSx({
                   color: color,
                   "&:hover": {
                     backgroundColor: parseSxValue("color", color, _temp5)
                   }
                 }, sx);
-                $[48] = color;
-                $[49] = parseSxValue;
-                $[50] = sx;
-                $[51] = _t7;
+                $[58] = color;
+                $[59] = parseSxValue;
+                $[60] = sx;
+                $[61] = _t9;
               } else {
-                _t7 = $[51];
+                _t9 = $[61];
               }
-              extraProps.sx = _t7;
+              extraProps.sx = _t9;
             }
           }
       }
     }
-    $[23] = bgcolor;
-    $[24] = borderColor;
-    $[25] = color;
-    $[26] = parseSxValue;
-    $[27] = sx;
-    $[28] = variant;
-    $[29] = extraProps;
+    $[33] = bgcolor;
+    $[34] = borderColor;
+    $[35] = color;
+    $[36] = parseSxValue;
+    $[37] = sx;
+    $[38] = variant;
+    $[39] = extraProps;
   } else {
-    extraProps = $[29];
+    extraProps = $[39];
   }
   var extraProps_0 = extraProps;
-  var t2;
-  if ($[52] !== className) {
-    t2 = classNames(className, "PButton");
-    $[52] = className;
-    $[53] = t2;
-  } else {
-    t2 = $[53];
-  }
-  var t3;
-  if ($[54] === Symbol["for"]("react.memo_cache_sentinel")) {
-    t3 = ["color"];
-    $[54] = t3;
-  } else {
-    t3 = $[54];
-  }
   var t4;
-  if ($[55] !== children || $[56] !== size || $[57] !== startIcon || $[58] !== startIconMarginLeft || $[59] !== startIconMarginRight || $[60] !== startIconProps || $[61] !== variant) {
-    t4 = startIcon && /*#__PURE__*/React.createElement(PIcon, _extends({
+  if ($[62] !== className) {
+    t4 = classNames(className, "PButton");
+    $[62] = className;
+    $[63] = t4;
+  } else {
+    t4 = $[63];
+  }
+  var t5;
+  if ($[64] === Symbol["for"]("react.memo_cache_sentinel")) {
+    t5 = ["color"];
+    $[64] = t5;
+  } else {
+    t5 = $[64];
+  }
+  var t6;
+  if ($[65] !== children || $[66] !== size || $[67] !== startIcon || $[68] !== startIconMarginLeft || $[69] !== startIconMarginRight || $[70] !== startIconProps || $[71] !== startIconSx || $[72] !== variant) {
+    t6 = startIcon && /*#__PURE__*/React.createElement(PIcon, _extends({
       className: "PButton-StartIcon",
       size: size,
-      style: _objectSpread2({
+      sx: mergeSx({
         marginLeft: startIconMarginLeft !== null && startIconMarginLeft !== void 0 ? startIconMarginLeft : variant !== "text" && children ? "-0.15em" : undefined,
         marginRight: startIconMarginRight !== null && startIconMarginRight !== void 0 ? startIconMarginRight : children ? "0.2em" : undefined
-      }, startIconProps === null || startIconProps === void 0 ? void 0 : startIconProps.style)
+      }, startIconSx)
     }, startIconProps), startIcon);
-    $[55] = children;
-    $[56] = size;
-    $[57] = startIcon;
-    $[58] = startIconMarginLeft;
-    $[59] = startIconMarginRight;
-    $[60] = startIconProps;
-    $[61] = variant;
-    $[62] = t4;
-  } else {
-    t4 = $[62];
-  }
-  var t5 = size === "small" ? "0.7rem" : size === "medium" ? undefined : size === "large" ? "1.0rem" : undefined;
-  var t6;
-  if ($[63] !== t5) {
-    t6 = {
-      fontSize: t5
-    };
-    $[63] = t5;
-    $[64] = t6;
-  } else {
-    t6 = $[64];
-  }
-  var t7;
-  if ($[65] !== children || $[66] !== t6) {
-    t7 = /*#__PURE__*/React.createElement("div", {
-      style: t6
-    }, children);
     $[65] = children;
-    $[66] = t6;
-    $[67] = t7;
+    $[66] = size;
+    $[67] = startIcon;
+    $[68] = startIconMarginLeft;
+    $[69] = startIconMarginRight;
+    $[70] = startIconProps;
+    $[71] = startIconSx;
+    $[72] = variant;
+    $[73] = t6;
   } else {
-    t7 = $[67];
+    t6 = $[73];
   }
+  var t7 = size === "small" ? "0.7rem" : size === "medium" ? undefined : size === "large" ? "1.0rem" : undefined;
   var t8;
-  if ($[68] !== children || $[69] !== endIcon || $[70] !== endIconMarginLeft || $[71] !== endIconMarginRight || $[72] !== endIconProps || $[73] !== size || $[74] !== variant) {
-    t8 = endIcon && /*#__PURE__*/React.createElement(PIcon, _extends({
-      className: "PButton-EndIcon",
-      size: size,
-      style: _objectSpread2({
-        marginLeft: endIconMarginLeft !== null && endIconMarginLeft !== void 0 ? endIconMarginLeft : children ? "0.2em" : undefined,
-        marginRight: endIconMarginRight !== null && endIconMarginRight !== void 0 ? endIconMarginRight : variant !== "text" && children ? "-0.15em" : undefined
-      }, endIconProps === null || endIconProps === void 0 ? void 0 : endIconProps.style)
-    }, endIconProps), endIcon);
-    $[68] = children;
-    $[69] = endIcon;
-    $[70] = endIconMarginLeft;
-    $[71] = endIconMarginRight;
-    $[72] = endIconProps;
-    $[73] = size;
-    $[74] = variant;
+  if ($[74] !== t7) {
+    t8 = {
+      fontSize: t7
+    };
+    $[74] = t7;
     $[75] = t8;
   } else {
     t8 = $[75];
   }
   var t9;
-  if ($[76] !== t4 || $[77] !== t7 || $[78] !== t8) {
-    t9 = /*#__PURE__*/React.createElement(PFlexRowBox, {
-      center: true,
-      inline: true,
-      nowrap: true
-    }, t4, t7, t8);
-    $[76] = t4;
-    $[77] = t7;
-    $[78] = t8;
-    $[79] = t9;
+  if ($[76] !== children || $[77] !== t8) {
+    t9 = /*#__PURE__*/React.createElement("div", {
+      style: t8
+    }, children);
+    $[76] = children;
+    $[77] = t8;
+    $[78] = t9;
   } else {
-    t9 = $[79];
+    t9 = $[78];
   }
   var t10;
-  if ($[80] !== disabled || $[81] !== extraProps_0 || $[82] !== props || $[83] !== size || $[84] !== t2 || $[85] !== t9 || $[86] !== variant) {
-    t10 = /*#__PURE__*/React.createElement(PBaseComponent, _extends({
-      baseComponent: Button,
-      variant: variant,
+  if ($[79] !== children || $[80] !== endIcon || $[81] !== endIconMarginLeft || $[82] !== endIconMarginRight || $[83] !== endIconProps || $[84] !== endIconSx || $[85] !== size || $[86] !== variant) {
+    t10 = endIcon && /*#__PURE__*/React.createElement(PIcon, _extends({
+      className: "PButton-EndIcon",
       size: size,
-      disabled: disabled,
-      className: t2,
-      customCssProperties: t3
-    }, props, extraProps_0), t9);
-    $[80] = disabled;
-    $[81] = extraProps_0;
-    $[82] = props;
-    $[83] = size;
-    $[84] = t2;
-    $[85] = t9;
+      sx: mergeSx({
+        marginLeft: endIconMarginLeft !== null && endIconMarginLeft !== void 0 ? endIconMarginLeft : children ? "0.2em" : undefined,
+        marginRight: endIconMarginRight !== null && endIconMarginRight !== void 0 ? endIconMarginRight : variant !== "text" && children ? "-0.15em" : undefined
+      }, endIconSx)
+    }, endIconProps), endIcon);
+    $[79] = children;
+    $[80] = endIcon;
+    $[81] = endIconMarginLeft;
+    $[82] = endIconMarginRight;
+    $[83] = endIconProps;
+    $[84] = endIconSx;
+    $[85] = size;
     $[86] = variant;
     $[87] = t10;
   } else {
     t10 = $[87];
   }
-  var content = t10;
   var t11;
-  if ($[88] !== content || $[89] !== tooltip || $[90] !== tooltipPlacement || $[91] !== tooltipProps) {
-    t11 = tooltip ? /*#__PURE__*/React.createElement(Tooltip, _extends({
+  if ($[88] !== t10 || $[89] !== t6 || $[90] !== t9) {
+    t11 = /*#__PURE__*/React.createElement(PFlexRowBox, {
+      center: true,
+      inline: true,
+      nowrap: true
+    }, t6, t9, t10);
+    $[88] = t10;
+    $[89] = t6;
+    $[90] = t9;
+    $[91] = t11;
+  } else {
+    t11 = $[91];
+  }
+  var t12;
+  if ($[92] !== disabled || $[93] !== extraProps_0 || $[94] !== props || $[95] !== size || $[96] !== t11 || $[97] !== t4 || $[98] !== variant) {
+    t12 = /*#__PURE__*/React.createElement(PBaseComponent, _extends({
+      baseComponent: Button,
+      variant: variant,
+      size: size,
+      disabled: disabled,
+      className: t4,
+      customCssProperties: t5
+    }, props, extraProps_0), t11);
+    $[92] = disabled;
+    $[93] = extraProps_0;
+    $[94] = props;
+    $[95] = size;
+    $[96] = t11;
+    $[97] = t4;
+    $[98] = variant;
+    $[99] = t12;
+  } else {
+    t12 = $[99];
+  }
+  var content = t12;
+  var t13;
+  if ($[100] !== content || $[101] !== tooltip || $[102] !== tooltipPlacement || $[103] !== tooltipProps) {
+    t13 = tooltip ? /*#__PURE__*/React.createElement(Tooltip, _extends({
       title: tooltip,
       placement: tooltipPlacement,
       arrow: true
     }, tooltipProps), content) : content;
-    $[88] = content;
-    $[89] = tooltip;
-    $[90] = tooltipPlacement;
-    $[91] = tooltipProps;
-    $[92] = t11;
+    $[100] = content;
+    $[101] = tooltip;
+    $[102] = tooltipPlacement;
+    $[103] = tooltipProps;
+    $[104] = t13;
   } else {
-    t11 = $[92];
+    t13 = $[104];
   }
-  return t11;
+  return t13;
 };
 function _temp$1(v_1) {
   return Color(v_1).darken(0.1).hexa();
@@ -4393,13 +4602,13 @@ function _temp(info, idx) {
   }, info.value));
 }var _excluded$4 = ["className", "row", "spacing", "center", "centerJustifyContent", "centerCenter", "alignItems", "justifyContent", "gap"];
 var PFlex = function PFlex(t0) {
-  var $ = c(20);
+  var $ = c(25);
   var alignItems;
-  var center;
-  var centerCenter;
-  var centerJustifyContent;
   var className;
   var gap;
+  var initCenter;
+  var initCenterCenter;
+  var initCenterJustifyContent;
   var justifyContent;
   var props;
   var spacing;
@@ -4409,80 +4618,101 @@ var PFlex = function PFlex(t0) {
     className = _t.className;
     t1 = _t.row;
     spacing = _t.spacing;
-    center = _t.center;
-    centerJustifyContent = _t.centerJustifyContent;
-    centerCenter = _t.centerCenter;
+    initCenter = _t.center;
+    initCenterJustifyContent = _t.centerJustifyContent;
+    initCenterCenter = _t.centerCenter;
     alignItems = _t.alignItems;
     justifyContent = _t.justifyContent;
     gap = _t.gap;
     props = _objectWithoutProperties(_t, _excluded$4);
     $[0] = t0;
     $[1] = alignItems;
-    $[2] = center;
-    $[3] = centerCenter;
-    $[4] = centerJustifyContent;
-    $[5] = className;
-    $[6] = gap;
+    $[2] = className;
+    $[3] = gap;
+    $[4] = initCenter;
+    $[5] = initCenterCenter;
+    $[6] = initCenterJustifyContent;
     $[7] = justifyContent;
     $[8] = props;
     $[9] = spacing;
     $[10] = t1;
   } else {
     alignItems = $[1];
-    center = $[2];
-    centerCenter = $[3];
-    centerJustifyContent = $[4];
-    className = $[5];
-    gap = $[6];
+    className = $[2];
+    gap = $[3];
+    initCenter = $[4];
+    initCenterCenter = $[5];
+    initCenterJustifyContent = $[6];
     justifyContent = $[7];
     props = $[8];
     spacing = $[9];
     t1 = $[10];
   }
-  var row = t1 === undefined ? false : t1;
+  var initRow = t1 === undefined ? false : t1;
   var t2;
-  if ($[11] !== className) {
-    t2 = classNames("PFlex", className);
-    $[11] = className;
-    $[12] = t2;
+  if ($[11] !== initCenter || $[12] !== initCenterCenter || $[13] !== initCenterJustifyContent || $[14] !== initRow) {
+    t2 = {
+      row: initRow,
+      center: initCenter,
+      centerJustifyContent: initCenterJustifyContent,
+      centerCenter: initCenterCenter
+    };
+    $[11] = initCenter;
+    $[12] = initCenterCenter;
+    $[13] = initCenterJustifyContent;
+    $[14] = initRow;
+    $[15] = t2;
   } else {
-    t2 = $[12];
+    t2 = $[15];
   }
-  var t3 = row ? "row" : "column";
-  var t4 = alignItems !== null && alignItems !== void 0 ? alignItems : center || centerCenter ? "center" : undefined;
-  var t5 = justifyContent !== null && justifyContent !== void 0 ? justifyContent : centerJustifyContent || centerCenter ? "center" : undefined;
-  var t6 = gap !== null && gap !== void 0 ? gap : spacing;
-  var t7;
-  if ($[13] !== props || $[14] !== t2 || $[15] !== t3 || $[16] !== t4 || $[17] !== t5 || $[18] !== t6) {
-    t7 = /*#__PURE__*/React.createElement(PBox, _extends({
-      className: t2,
+  var _useBreakpointValue = useBreakpointValue(t2),
+    row = _useBreakpointValue.row,
+    center = _useBreakpointValue.center,
+    centerJustifyContent = _useBreakpointValue.centerJustifyContent,
+    centerCenter = _useBreakpointValue.centerCenter;
+  var t3;
+  if ($[16] !== className) {
+    t3 = classNames("PFlex", className);
+    $[16] = className;
+    $[17] = t3;
+  } else {
+    t3 = $[17];
+  }
+  var t4 = row ? "row" : "column";
+  var t5 = alignItems !== null && alignItems !== void 0 ? alignItems : center || centerCenter ? "center" : undefined;
+  var t6 = justifyContent !== null && justifyContent !== void 0 ? justifyContent : centerJustifyContent || centerCenter ? "center" : undefined;
+  var t7 = gap !== null && gap !== void 0 ? gap : spacing;
+  var t8;
+  if ($[18] !== props || $[19] !== t3 || $[20] !== t4 || $[21] !== t5 || $[22] !== t6 || $[23] !== t7) {
+    t8 = /*#__PURE__*/React.createElement(PBox, _extends({
+      className: t3,
       component: "div",
       display: "flex",
-      flexDirection: t3,
-      alignItems: t4,
-      justifyContent: t5,
-      gap: t6
+      flexDirection: t4,
+      alignItems: t5,
+      justifyContent: t6,
+      gap: t7
     }, props));
-    $[13] = props;
-    $[14] = t2;
-    $[15] = t3;
-    $[16] = t4;
-    $[17] = t5;
-    $[18] = t6;
-    $[19] = t7;
+    $[18] = props;
+    $[19] = t3;
+    $[20] = t4;
+    $[21] = t5;
+    $[22] = t6;
+    $[23] = t7;
+    $[24] = t8;
   } else {
-    t7 = $[19];
+    t8 = $[24];
   }
-  return t7;
+  return t8;
 };var _excluded$3 = ["className", "spacing", "center", "centerVertical", "centerCenter", "alignItems", "justifyContent", "gap"];
 var PFlexColumnBox = function PFlexColumnBox(t0) {
-  var $ = c(18);
+  var $ = c(22);
   var alignItems;
-  var center;
-  var centerCenter;
-  var centerVertical;
   var className;
   var gap;
+  var initCenter;
+  var initCenterCenter;
+  var initCenterVertical;
   var justifyContent;
   var props;
   var spacing;
@@ -4490,171 +4720,219 @@ var PFlexColumnBox = function PFlexColumnBox(t0) {
     var _t = t0;
     className = _t.className;
     spacing = _t.spacing;
-    center = _t.center;
-    centerVertical = _t.centerVertical;
-    centerCenter = _t.centerCenter;
+    initCenter = _t.center;
+    initCenterVertical = _t.centerVertical;
+    initCenterCenter = _t.centerCenter;
     alignItems = _t.alignItems;
     justifyContent = _t.justifyContent;
     gap = _t.gap;
     props = _objectWithoutProperties(_t, _excluded$3);
     $[0] = t0;
     $[1] = alignItems;
-    $[2] = center;
-    $[3] = centerCenter;
-    $[4] = centerVertical;
-    $[5] = className;
-    $[6] = gap;
+    $[2] = className;
+    $[3] = gap;
+    $[4] = initCenter;
+    $[5] = initCenterCenter;
+    $[6] = initCenterVertical;
     $[7] = justifyContent;
     $[8] = props;
     $[9] = spacing;
   } else {
     alignItems = $[1];
-    center = $[2];
-    centerCenter = $[3];
-    centerVertical = $[4];
-    className = $[5];
-    gap = $[6];
+    className = $[2];
+    gap = $[3];
+    initCenter = $[4];
+    initCenterCenter = $[5];
+    initCenterVertical = $[6];
     justifyContent = $[7];
     props = $[8];
     spacing = $[9];
   }
   var t1;
-  if ($[10] !== className) {
-    t1 = classNames("PFlexColumnBox", className);
-    $[10] = className;
-    $[11] = t1;
+  if ($[10] !== initCenter || $[11] !== initCenterCenter || $[12] !== initCenterVertical) {
+    t1 = {
+      center: initCenter,
+      centerVertical: initCenterVertical,
+      centerCenter: initCenterCenter
+    };
+    $[10] = initCenter;
+    $[11] = initCenterCenter;
+    $[12] = initCenterVertical;
+    $[13] = t1;
   } else {
-    t1 = $[11];
+    t1 = $[13];
   }
-  var t2 = alignItems !== null && alignItems !== void 0 ? alignItems : center || centerCenter ? "center" : undefined;
-  var t3 = justifyContent !== null && justifyContent !== void 0 ? justifyContent : centerVertical || centerCenter ? "center" : undefined;
-  var t4 = gap !== null && gap !== void 0 ? gap : spacing;
-  var t5;
-  if ($[12] !== props || $[13] !== t1 || $[14] !== t2 || $[15] !== t3 || $[16] !== t4) {
-    t5 = /*#__PURE__*/React.createElement(PBox, _extends({
-      className: t1,
+  var _useBreakpointValue = useBreakpointValue(t1),
+    center = _useBreakpointValue.center,
+    centerVertical = _useBreakpointValue.centerVertical,
+    centerCenter = _useBreakpointValue.centerCenter;
+  var t2;
+  if ($[14] !== className) {
+    t2 = classNames("PFlexColumnBox", className);
+    $[14] = className;
+    $[15] = t2;
+  } else {
+    t2 = $[15];
+  }
+  var t3 = alignItems !== null && alignItems !== void 0 ? alignItems : center || centerCenter ? "center" : undefined;
+  var t4 = justifyContent !== null && justifyContent !== void 0 ? justifyContent : centerVertical || centerCenter ? "center" : undefined;
+  var t5 = gap !== null && gap !== void 0 ? gap : spacing;
+  var t6;
+  if ($[16] !== props || $[17] !== t2 || $[18] !== t3 || $[19] !== t4 || $[20] !== t5) {
+    t6 = /*#__PURE__*/React.createElement(PBox, _extends({
+      className: t2,
       component: "div",
       display: "flex",
       flexDirection: "column",
-      alignItems: t2,
-      justifyContent: t3,
-      gap: t4
+      alignItems: t3,
+      justifyContent: t4,
+      gap: t5
     }, props));
-    $[12] = props;
-    $[13] = t1;
-    $[14] = t2;
-    $[15] = t3;
-    $[16] = t4;
-    $[17] = t5;
+    $[16] = props;
+    $[17] = t2;
+    $[18] = t3;
+    $[19] = t4;
+    $[20] = t5;
+    $[21] = t6;
   } else {
-    t5 = $[17];
+    t6 = $[21];
   }
-  return t5;
-};var _excluded$2 = ["className", "row", "span", "inline", "center", "centerJustifyContent", "centerCenter", "gap", "spacing", "flexWrap", "wrap", "alignItems", "justifyContent"];
+  return t6;
+};var _excluded$2 = ["className", "row", "span", "inline", "center", "centerJustifyContent", "centerCenter", "wrap", "gap", "spacing", "flexWrap", "alignItems", "justifyContent"];
 var PStack = function PStack(t0) {
-  var $ = c(27);
+  var $ = c(35);
   var alignItems;
-  var center;
-  var centerCenter;
-  var centerJustifyContent;
   var className;
   var flexWrap;
   var gap;
-  var inline;
+  var initCenter;
+  var initCenterCenter;
+  var initCenterJustifyContent;
+  var initInline;
+  var initRow;
+  var initSpan;
+  var initWrap;
   var justifyContent;
   var props;
-  var row;
   var spacing;
-  var span;
-  var wrap;
   if ($[0] !== t0) {
     var _t = t0;
     className = _t.className;
-    row = _t.row;
-    span = _t.span;
-    inline = _t.inline;
-    center = _t.center;
-    centerJustifyContent = _t.centerJustifyContent;
-    centerCenter = _t.centerCenter;
+    initRow = _t.row;
+    initSpan = _t.span;
+    initInline = _t.inline;
+    initCenter = _t.center;
+    initCenterJustifyContent = _t.centerJustifyContent;
+    initCenterCenter = _t.centerCenter;
+    initWrap = _t.wrap;
     gap = _t.gap;
     spacing = _t.spacing;
     flexWrap = _t.flexWrap;
-    wrap = _t.wrap;
     alignItems = _t.alignItems;
     justifyContent = _t.justifyContent;
     props = _objectWithoutProperties(_t, _excluded$2);
     $[0] = t0;
     $[1] = alignItems;
-    $[2] = center;
-    $[3] = centerCenter;
-    $[4] = centerJustifyContent;
-    $[5] = className;
-    $[6] = flexWrap;
-    $[7] = gap;
-    $[8] = inline;
-    $[9] = justifyContent;
-    $[10] = props;
-    $[11] = row;
-    $[12] = spacing;
-    $[13] = span;
-    $[14] = wrap;
+    $[2] = className;
+    $[3] = flexWrap;
+    $[4] = gap;
+    $[5] = initCenter;
+    $[6] = initCenterCenter;
+    $[7] = initCenterJustifyContent;
+    $[8] = initInline;
+    $[9] = initRow;
+    $[10] = initSpan;
+    $[11] = initWrap;
+    $[12] = justifyContent;
+    $[13] = props;
+    $[14] = spacing;
   } else {
     alignItems = $[1];
-    center = $[2];
-    centerCenter = $[3];
-    centerJustifyContent = $[4];
-    className = $[5];
-    flexWrap = $[6];
-    gap = $[7];
-    inline = $[8];
-    justifyContent = $[9];
-    props = $[10];
-    row = $[11];
-    spacing = $[12];
-    span = $[13];
-    wrap = $[14];
+    className = $[2];
+    flexWrap = $[3];
+    gap = $[4];
+    initCenter = $[5];
+    initCenterCenter = $[6];
+    initCenterJustifyContent = $[7];
+    initInline = $[8];
+    initRow = $[9];
+    initSpan = $[10];
+    initWrap = $[11];
+    justifyContent = $[12];
+    props = $[13];
+    spacing = $[14];
   }
   var t1;
-  if ($[15] !== className) {
-    t1 = classNames("PStack", className);
-    $[15] = className;
-    $[16] = t1;
+  if ($[15] !== initCenter || $[16] !== initCenterCenter || $[17] !== initCenterJustifyContent || $[18] !== initInline || $[19] !== initRow || $[20] !== initSpan || $[21] !== initWrap) {
+    t1 = {
+      row: initRow,
+      span: initSpan,
+      inline: initInline,
+      center: initCenter,
+      centerJustifyContent: initCenterJustifyContent,
+      centerCenter: initCenterCenter,
+      wrap: initWrap
+    };
+    $[15] = initCenter;
+    $[16] = initCenterCenter;
+    $[17] = initCenterJustifyContent;
+    $[18] = initInline;
+    $[19] = initRow;
+    $[20] = initSpan;
+    $[21] = initWrap;
+    $[22] = t1;
   } else {
-    t1 = $[16];
+    t1 = $[22];
   }
-  var t2 = span ? "span" : "div";
-  var t3 = inline ? "inline-flex" : "flex";
-  var t4 = row ? "row" : "column";
-  var t5 = alignItems !== null && alignItems !== void 0 ? alignItems : center || centerCenter ? "center" : undefined;
-  var t6 = justifyContent !== null && justifyContent !== void 0 ? justifyContent : centerJustifyContent || centerCenter ? "center" : undefined;
-  var t7 = gap !== null && gap !== void 0 ? gap : spacing;
-  var t8 = flexWrap !== null && flexWrap !== void 0 ? flexWrap : wrap ? "wrap" : "nowrap";
-  var t9;
-  if ($[17] !== props || $[18] !== t1 || $[19] !== t2 || $[20] !== t3 || $[21] !== t4 || $[22] !== t5 || $[23] !== t6 || $[24] !== t7 || $[25] !== t8) {
-    t9 = /*#__PURE__*/React.createElement(PBox, _extends({
-      className: t1,
-      component: t2,
-      display: t3,
-      flexDirection: t4,
-      alignItems: t5,
-      justifyContent: t6,
-      gap: t7,
-      flexWrap: t8
+  var _useBreakpointValue = useBreakpointValue(t1),
+    row = _useBreakpointValue.row,
+    span = _useBreakpointValue.span,
+    inline = _useBreakpointValue.inline,
+    center = _useBreakpointValue.center,
+    centerJustifyContent = _useBreakpointValue.centerJustifyContent,
+    centerCenter = _useBreakpointValue.centerCenter,
+    wrap = _useBreakpointValue.wrap;
+  var t2;
+  if ($[23] !== className) {
+    t2 = classNames("PStack", className);
+    $[23] = className;
+    $[24] = t2;
+  } else {
+    t2 = $[24];
+  }
+  var t3 = span ? "span" : "div";
+  var t4 = inline ? "inline-flex" : "flex";
+  var t5 = row ? "row" : "column";
+  var t6 = alignItems !== null && alignItems !== void 0 ? alignItems : center || centerCenter ? "center" : undefined;
+  var t7 = justifyContent !== null && justifyContent !== void 0 ? justifyContent : centerJustifyContent || centerCenter ? "center" : undefined;
+  var t8 = gap !== null && gap !== void 0 ? gap : spacing;
+  var t9 = flexWrap !== null && flexWrap !== void 0 ? flexWrap : wrap ? "wrap" : "nowrap";
+  var t10;
+  if ($[25] !== props || $[26] !== t2 || $[27] !== t3 || $[28] !== t4 || $[29] !== t5 || $[30] !== t6 || $[31] !== t7 || $[32] !== t8 || $[33] !== t9) {
+    t10 = /*#__PURE__*/React.createElement(PBox, _extends({
+      className: t2,
+      component: t3,
+      display: t4,
+      flexDirection: t5,
+      alignItems: t6,
+      justifyContent: t7,
+      gap: t8,
+      flexWrap: t9
     }, props));
-    $[17] = props;
-    $[18] = t1;
-    $[19] = t2;
-    $[20] = t3;
-    $[21] = t4;
-    $[22] = t5;
-    $[23] = t6;
-    $[24] = t7;
-    $[25] = t8;
-    $[26] = t9;
+    $[25] = props;
+    $[26] = t2;
+    $[27] = t3;
+    $[28] = t4;
+    $[29] = t5;
+    $[30] = t6;
+    $[31] = t7;
+    $[32] = t8;
+    $[33] = t9;
+    $[34] = t10;
   } else {
-    t9 = $[26];
+    t10 = $[34];
   }
-  return t9;
+  return t10;
 };var _excluded$1 = ["text", "options", "children", "onCopy"];
 var PCopyToClipboard = function PCopyToClipboard(t0) {
   var $ = c(20);
@@ -4737,51 +5015,69 @@ var PCopyToClipboard = function PCopyToClipboard(t0) {
   return t3;
 };var _excluded = ["alignItems", "justifyContent", "center", "centerJustifyContent", "centerCenter"];
 var PGrid = function PGrid(t0) {
-  var $ = c(11);
+  var $ = c(15);
   var alignItems;
-  var center;
-  var centerCenter;
-  var centerJustifyContent;
+  var initCenter;
+  var initCenterCenter;
+  var initCenterJustifyContent;
   var justifyContent;
   var props;
   if ($[0] !== t0) {
     var _t = t0;
     alignItems = _t.alignItems;
     justifyContent = _t.justifyContent;
-    center = _t.center;
-    centerJustifyContent = _t.centerJustifyContent;
-    centerCenter = _t.centerCenter;
+    initCenter = _t.center;
+    initCenterJustifyContent = _t.centerJustifyContent;
+    initCenterCenter = _t.centerCenter;
     props = _objectWithoutProperties(_t, _excluded);
     $[0] = t0;
     $[1] = alignItems;
-    $[2] = center;
-    $[3] = centerCenter;
-    $[4] = centerJustifyContent;
+    $[2] = initCenter;
+    $[3] = initCenterCenter;
+    $[4] = initCenterJustifyContent;
     $[5] = justifyContent;
     $[6] = props;
   } else {
     alignItems = $[1];
-    center = $[2];
-    centerCenter = $[3];
-    centerJustifyContent = $[4];
+    initCenter = $[2];
+    initCenterCenter = $[3];
+    initCenterJustifyContent = $[4];
     justifyContent = $[5];
     props = $[6];
   }
-  var t1 = alignItems !== null && alignItems !== void 0 ? alignItems : center || centerCenter ? "center" : undefined;
-  var t2 = justifyContent !== null && justifyContent !== void 0 ? justifyContent : centerJustifyContent || centerCenter ? "center" : undefined;
-  var t3;
-  if ($[7] !== props || $[8] !== t1 || $[9] !== t2) {
-    t3 = /*#__PURE__*/React.createElement(PBaseComponent, _extends({
-      baseComponent: Grid,
-      alignItems: t1,
-      justifyContent: t2
-    }, props));
-    $[7] = props;
-    $[8] = t1;
-    $[9] = t2;
-    $[10] = t3;
+  var t1;
+  if ($[7] !== initCenter || $[8] !== initCenterCenter || $[9] !== initCenterJustifyContent) {
+    t1 = {
+      center: initCenter,
+      centerJustifyContent: initCenterJustifyContent,
+      centerCenter: initCenterCenter
+    };
+    $[7] = initCenter;
+    $[8] = initCenterCenter;
+    $[9] = initCenterJustifyContent;
+    $[10] = t1;
   } else {
-    t3 = $[10];
+    t1 = $[10];
   }
-  return t3;
+  var _useBreakpointValue = useBreakpointValue(t1),
+    center = _useBreakpointValue.center,
+    centerJustifyContent = _useBreakpointValue.centerJustifyContent,
+    centerCenter = _useBreakpointValue.centerCenter;
+  var t2 = alignItems !== null && alignItems !== void 0 ? alignItems : center || centerCenter ? "center" : undefined;
+  var t3 = justifyContent !== null && justifyContent !== void 0 ? justifyContent : centerJustifyContent || centerCenter ? "center" : undefined;
+  var t4;
+  if ($[11] !== props || $[12] !== t2 || $[13] !== t3) {
+    t4 = /*#__PURE__*/React.createElement(PBaseComponent, _extends({
+      baseComponent: Grid,
+      alignItems: t2,
+      justifyContent: t3
+    }, props));
+    $[11] = props;
+    $[12] = t2;
+    $[13] = t3;
+    $[14] = t4;
+  } else {
+    t4 = $[14];
+  }
+  return t4;
 };export{PBox,PBusinessNoText,PButton,PCopyToClipboard,PDateText,PEmailText,PFlex,PFlexColumnBox,PFlexRowBox,PGrid,PHelper,PIcon,PIconButton,PIconText,PNumberText,PPersonalNoText,PReactCode,PStack,PTelText,PText,PWonText};

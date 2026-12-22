@@ -1,5 +1,10 @@
 import type { SystemCssProperties } from '@mui/system';
 import type { Theme } from '@mui/material';
+import type { ResponsiveStyleValue } from '@mui/system/styleFunctionSx';
+/********************************************************************************************************************
+ * PResponsiveValue
+ * ******************************************************************************************************************/
+export type PResponsiveValue<Value> = ResponsiveStyleValue<Value> | ((theme: Theme) => ResponsiveStyleValue<Value>) | null;
 /********************************************************************************************************************
  * PCommonBaseCssPropertyKeys
  * ******************************************************************************************************************/
@@ -18,7 +23,7 @@ export interface PCommonCssProperties extends Pick<SystemCssProperties<Theme>, P
     pv?: SystemCssProperties<Theme>['py'];
     mh?: SystemCssProperties<Theme>['mx'];
     mv?: SystemCssProperties<Theme>['my'];
-    fullWidth?: boolean;
-    fullHeight?: boolean;
-    fullSize?: boolean;
+    fullWidth?: PResponsiveValue<boolean>;
+    fullHeight?: PResponsiveValue<boolean>;
+    fullSize?: PResponsiveValue<boolean>;
 }

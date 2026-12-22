@@ -45,24 +45,18 @@ const PNumberText = ({
   return integerValue != undefined ? (
     <PText className={classNames('PNumberText', className)} {...props}>
       {prefix != null && (
-        <StyledPrefix
-          className='PNumberText-Prefix'
-          style={{ opacity: prefixOpacity === undefined ? 0.6 : prefixOpacity }}
-        >
+        <StyledPrefix className='PNumberText-Prefix' sx={{ opacity: prefixOpacity ?? 0.6 }}>
           {prefix}
         </StyledPrefix>
       )}
       <span className='PNumberText-Integer'>{integerValue === '' ? '0' : integerValue}</span>
       {decimalValue != null && (
-        <span className='PNumberText-Decimal' style={{ opacity: decimalOpacity === undefined ? 1 : decimalOpacity }}>
+        <StyledValue className='PNumberText-Decimal' sx={{ opacity: decimalOpacity ?? 1 }}>
           .{decimalValue}
-        </span>
+        </StyledValue>
       )}
       {suffix != null && (
-        <StyledSuffix
-          className='PNumberText-Suffix'
-          style={{ opacity: suffixOpacity === undefined ? 0.6 : suffixOpacity }}
-        >
+        <StyledSuffix className='PNumberText-Suffix' sx={{ opacity: suffixOpacity ?? 0.6 }}>
           {suffix}
         </StyledSuffix>
       )}
@@ -79,6 +73,8 @@ export default PNumberText;
 const StyledPrefix = styled('span')`
   margin-right: 2px;
 `;
+
+const StyledValue = styled('span')``;
 
 const StyledSuffix = styled('span')`
   margin-left: 2px;

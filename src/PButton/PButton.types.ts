@@ -14,12 +14,12 @@ export interface PButtonProps extends Omit<
   ref?: React.Ref<HTMLButtonElement>;
   color?: ResponsiveButtonColor | ((theme: Theme) => ResponsiveButtonColor) | null;
   startIcon?: PIconProps['children'];
-  startIconMarginLeft?: number | string;
-  startIconMarginRight?: number | string;
+  startIconMarginLeft?: PIconProps['marginLeft'];
+  startIconMarginRight?: PIconProps['marginRight'];
   startIconProps?: Omit<PIconProps, 'children'>;
   endIcon?: PIconProps['children'];
-  endIconMarginLeft?: number | string;
-  endIconMarginRight?: number | string;
+  endIconMarginLeft?: PIconProps['marginLeft'];
+  endIconMarginRight?: PIconProps['marginRight'];
   endIconProps?: Omit<PIconProps, 'children'>;
   tooltip?: TooltipProps['title'];
   tooltipPlacement?: TooltipProps['placement'];

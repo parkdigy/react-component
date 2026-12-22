@@ -4,10 +4,11 @@
 
 import React from 'react';
 import { type PIconTextProps as Props } from './PIconText.types';
-import { PIcon } from '../PIcon';
+import { PIcon, type PIconProps } from '../PIcon';
 import classNames from 'classnames';
-import { PText } from '../PText';
+import { PText, type PTextProps } from '../PText';
 import { PFlexRowBox } from '../PFlexRowBox';
+import { mergeSx } from '@pdg/react-mui';
 
 const PIconText = ({
   children,
@@ -17,10 +18,22 @@ const PIconText = ({
   size,
   iconMarginRight,
   iconProps: initIconProps,
-  textProps,
+  textProps: initTextProps,
   helper,
   ...props
 }: Props) => {
+  /********************************************************************************************************************
+   * Variable
+   * ******************************************************************************************************************/
+
+  const { className: iconClassName, sx: iconSx, ...iconProps } = initIconProps ?? ({} as PIconProps);
+  const {
+    className: textClassName,
+    size: textSize,
+    color: textColor,
+    ...textProps
+  } = initTextProps ?? ({} as PTextProps);
+
   /********************************************************************************************************************
    * Render
    * ******************************************************************************************************************/
@@ -37,14 +50,16 @@ const PIconText = ({
       {icon && (
         <>
           <PIcon
-            {...initIconProps}
+            className={classNames('PIconText-Icon', iconClassName)}
             color={color}
             size={size}
-            style={{
-              marginRight: iconMarginRight,
-              ...initIconProps?.style,
-            }}
-            className={classNames('PIconText-Icon', initIconProps?.className)}
+            sx={mergeSx(
+              {
+                marginRight: iconMarginRight,
+              },
+              iconSx
+            )}
+            {...iconProps}
           >
             {icon}
           </PIcon>
@@ -52,11 +67,11 @@ const PIconText = ({
         </>
       )}
       <PText
-        {...textProps}
-        className={classNames('PIconText-Text', textProps?.className)}
-        size={textProps?.size ?? size}
-        color={textProps?.color ?? color}
+        className={classNames('PIconText-Text', textClassName)}
+        size={textSize ?? size}
+        color={textColor ?? color}
         helper={helper}
+        {...textProps}
       >
         {children}
       </PText>

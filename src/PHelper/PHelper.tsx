@@ -3,6 +3,7 @@ import { type PHelperProps as Props } from './PHelper.types';
 import PIcon from '../PIcon';
 import { PFlexRowBox } from '../PFlexRowBox';
 import classNames from 'classnames';
+import { useBreakpointValue } from '@pdg/react-mui';
 
 export const PHelper = ({
   className,
@@ -10,10 +11,16 @@ export const PHelper = ({
   sx,
   text,
   icon = 'HelpOutline',
-  position,
+  position: initPosition,
   children,
   ...props
 }: Props) => {
+  /********************************************************************************************************************
+   * Use
+   * ******************************************************************************************************************/
+
+  const position = useBreakpointValue(initPosition);
+
   /********************************************************************************************************************
    * Variable
    * ******************************************************************************************************************/

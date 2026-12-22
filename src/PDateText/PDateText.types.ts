@@ -1,6 +1,7 @@
 import { Dayjs } from 'dayjs';
 import { type CSSProperties } from 'react';
 import { type PTextProps } from '../PText';
+import type { PResponsiveValue } from '../@Common';
 
 export type PDateTextType = 'datetime' | 'date' | 'hour' | 'minute';
 
@@ -12,7 +13,7 @@ export interface PDateTextProps extends Omit<PTextProps, 'children'> {
   // 표시 구분
   type?: PDateTextType;
   // 두 줄로 표시 여부
-  twoLine?: boolean;
+  twoLine?: PResponsiveValue<boolean>;
   // 날짜 클래스명
   dateClassName?: string; // 날짜 클래스명
   // 날짜 스타일

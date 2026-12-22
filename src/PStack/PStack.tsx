@@ -2,23 +2,34 @@ import React from 'react';
 import { type PStackProps as Props } from './PStack.types';
 import classNames from 'classnames';
 import { PBox } from '../PBox';
+import { useBreakpointValue } from '@pdg/react-mui';
 
 export const PStack = ({
   className,
-  row,
-  span,
-  inline,
-  center,
-  centerJustifyContent,
-  centerCenter,
+  row: initRow,
+  span: initSpan,
+  inline: initInline,
+  center: initCenter,
+  centerJustifyContent: initCenterJustifyContent,
+  centerCenter: initCenterCenter,
+  wrap: initWrap,
   gap,
   spacing,
   flexWrap,
-  wrap,
   alignItems,
   justifyContent,
   ...props
 }: Props) => {
+  const { row, span, inline, center, centerJustifyContent, centerCenter, wrap } = useBreakpointValue({
+    row: initRow,
+    span: initSpan,
+    inline: initInline,
+    center: initCenter,
+    centerJustifyContent: initCenterJustifyContent,
+    centerCenter: initCenterCenter,
+    wrap: initWrap,
+  });
+
   return (
     <PBox
       className={classNames('PStack', className)}

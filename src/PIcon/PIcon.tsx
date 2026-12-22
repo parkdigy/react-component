@@ -42,8 +42,10 @@ const PIcon = ({
    * Use
    * ******************************************************************************************************************/
 
-  const breakpointColor = useBreakpointSxValue(initColor);
-  const breakpointSize = useBreakpointSxValue(initSize);
+  const { breakpointColor, breakpointSize } = useBreakpointSxValue({
+    breakpointColor: initColor,
+    breakpointSize: initSize,
+  });
 
   /********************************************************************************************************************
    * Ref
