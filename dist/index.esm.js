@@ -679,9 +679,9 @@ function _temp$2(letter, idx) {
     t0 = $[1];
   }
   return t0;
-};var _excluded$j = ["className", "span", "inline", "center", "centerHorizontal", "centerCenter", "gap", "spacing", "flexWrap", "nowrap", "alignItems", "justifyContent"];
+};var _excluded$j = ["className", "span", "inline", "center", "centerHorizontal", "centerCenter", "gap", "spacing", "flexWrap", "nowrap", "alignItems", "justifyContent", "reverse"];
 var PFlexRowBox = function PFlexRowBox(t0) {
-  var $ = c(32);
+  var $ = c(35);
   var alignItems;
   var className;
   var flexWrap;
@@ -691,6 +691,7 @@ var PFlexRowBox = function PFlexRowBox(t0) {
   var initCenterHorizontal;
   var initInline;
   var initNowrap;
+  var initReverse;
   var initSpan;
   var justifyContent;
   var props;
@@ -709,6 +710,7 @@ var PFlexRowBox = function PFlexRowBox(t0) {
     initNowrap = _t.nowrap;
     alignItems = _t.alignItems;
     justifyContent = _t.justifyContent;
+    initReverse = _t.reverse;
     props = _objectWithoutProperties(_t, _excluded$j);
     $[0] = t0;
     $[1] = alignItems;
@@ -720,10 +722,11 @@ var PFlexRowBox = function PFlexRowBox(t0) {
     $[7] = initCenterHorizontal;
     $[8] = initInline;
     $[9] = initNowrap;
-    $[10] = initSpan;
-    $[11] = justifyContent;
-    $[12] = props;
-    $[13] = spacing;
+    $[10] = initReverse;
+    $[11] = initSpan;
+    $[12] = justifyContent;
+    $[13] = props;
+    $[14] = spacing;
   } else {
     alignItems = $[1];
     className = $[2];
@@ -734,30 +737,33 @@ var PFlexRowBox = function PFlexRowBox(t0) {
     initCenterHorizontal = $[7];
     initInline = $[8];
     initNowrap = $[9];
-    initSpan = $[10];
-    justifyContent = $[11];
-    props = $[12];
-    spacing = $[13];
+    initReverse = $[10];
+    initSpan = $[11];
+    justifyContent = $[12];
+    props = $[13];
+    spacing = $[14];
   }
   var t1;
-  if ($[14] !== initCenter || $[15] !== initCenterCenter || $[16] !== initCenterHorizontal || $[17] !== initInline || $[18] !== initNowrap || $[19] !== initSpan) {
+  if ($[15] !== initCenter || $[16] !== initCenterCenter || $[17] !== initCenterHorizontal || $[18] !== initInline || $[19] !== initNowrap || $[20] !== initReverse || $[21] !== initSpan) {
     t1 = {
       span: initSpan,
       inline: initInline,
       center: initCenter,
       centerHorizontal: initCenterHorizontal,
       centerCenter: initCenterCenter,
-      nowrap: initNowrap
+      nowrap: initNowrap,
+      reverse: initReverse
     };
-    $[14] = initCenter;
-    $[15] = initCenterCenter;
-    $[16] = initCenterHorizontal;
-    $[17] = initInline;
-    $[18] = initNowrap;
-    $[19] = initSpan;
-    $[20] = t1;
+    $[15] = initCenter;
+    $[16] = initCenterCenter;
+    $[17] = initCenterHorizontal;
+    $[18] = initInline;
+    $[19] = initNowrap;
+    $[20] = initReverse;
+    $[21] = initSpan;
+    $[22] = t1;
   } else {
-    t1 = $[20];
+    t1 = $[22];
   }
   var _useBreakpointValue = useBreakpointValue(t1),
     span = _useBreakpointValue.span,
@@ -765,14 +771,15 @@ var PFlexRowBox = function PFlexRowBox(t0) {
     center = _useBreakpointValue.center,
     centerHorizontal = _useBreakpointValue.centerHorizontal,
     centerCenter = _useBreakpointValue.centerCenter,
-    nowrap = _useBreakpointValue.nowrap;
+    nowrap = _useBreakpointValue.nowrap,
+    reverse = _useBreakpointValue.reverse;
   var t2;
-  if ($[21] !== className) {
+  if ($[23] !== className) {
     t2 = classNames("PFlexRowBox", className);
-    $[21] = className;
-    $[22] = t2;
+    $[23] = className;
+    $[24] = t2;
   } else {
-    t2 = $[22];
+    t2 = $[24];
   }
   var t3 = span ? "span" : "div";
   var t4 = inline ? "inline-flex" : "flex";
@@ -780,30 +787,33 @@ var PFlexRowBox = function PFlexRowBox(t0) {
   var t6 = justifyContent !== null && justifyContent !== void 0 ? justifyContent : centerHorizontal || centerCenter ? "center" : undefined;
   var t7 = gap !== null && gap !== void 0 ? gap : spacing;
   var t8 = flexWrap !== null && flexWrap !== void 0 ? flexWrap : nowrap ? "nowrap" : "wrap";
-  var t9;
-  if ($[23] !== props || $[24] !== t2 || $[25] !== t3 || $[26] !== t4 || $[27] !== t5 || $[28] !== t6 || $[29] !== t7 || $[30] !== t8) {
-    t9 = /*#__PURE__*/React.createElement(PBox, _extends({
+  var t9 = reverse ? "row-reverse" : "row";
+  var t10;
+  if ($[25] !== props || $[26] !== t2 || $[27] !== t3 || $[28] !== t4 || $[29] !== t5 || $[30] !== t6 || $[31] !== t7 || $[32] !== t8 || $[33] !== t9) {
+    t10 = /*#__PURE__*/React.createElement(PBox, _extends({
       className: t2,
       component: t3,
       display: t4,
       alignItems: t5,
       justifyContent: t6,
       gap: t7,
-      flexWrap: t8
+      flexWrap: t8,
+      flexDirection: t9
     }, props));
-    $[23] = props;
-    $[24] = t2;
-    $[25] = t3;
-    $[26] = t4;
-    $[27] = t5;
-    $[28] = t6;
-    $[29] = t7;
-    $[30] = t8;
-    $[31] = t9;
+    $[25] = props;
+    $[26] = t2;
+    $[27] = t3;
+    $[28] = t4;
+    $[29] = t5;
+    $[30] = t6;
+    $[31] = t7;
+    $[32] = t8;
+    $[33] = t9;
+    $[34] = t10;
   } else {
-    t9 = $[31];
+    t10 = $[34];
   }
-  return t9;
+  return t10;
 };var _excluded$i = ["className", "style", "sx", "text", "icon", "position", "children"];
 var PHelper = function PHelper(t0) {
   var $ = c(28);
@@ -4611,15 +4621,17 @@ function _temp(info, idx) {
       color: "yellow"
     }
   }, info.value));
-}var _excluded$4 = ["className", "row", "spacing", "center", "centerJustifyContent", "centerCenter", "alignItems", "justifyContent", "gap"];
+}var _excluded$4 = ["className", "row", "spacing", "center", "centerJustifyContent", "centerCenter", "alignItems", "justifyContent", "reverse", "wrap", "gap"];
 var PFlex = function PFlex(t0) {
-  var $ = c(25);
+  var $ = c(30);
   var alignItems;
   var className;
   var gap;
   var initCenter;
   var initCenterCenter;
   var initCenterJustifyContent;
+  var initReverse;
+  var initWrap;
   var justifyContent;
   var props;
   var spacing;
@@ -4634,6 +4646,8 @@ var PFlex = function PFlex(t0) {
     initCenterCenter = _t.centerCenter;
     alignItems = _t.alignItems;
     justifyContent = _t.justifyContent;
+    initReverse = _t.reverse;
+    initWrap = _t.wrap;
     gap = _t.gap;
     props = _objectWithoutProperties(_t, _excluded$4);
     $[0] = t0;
@@ -4643,10 +4657,12 @@ var PFlex = function PFlex(t0) {
     $[4] = initCenter;
     $[5] = initCenterCenter;
     $[6] = initCenterJustifyContent;
-    $[7] = justifyContent;
-    $[8] = props;
-    $[9] = spacing;
-    $[10] = t1;
+    $[7] = initReverse;
+    $[8] = initWrap;
+    $[9] = justifyContent;
+    $[10] = props;
+    $[11] = spacing;
+    $[12] = t1;
   } else {
     alignItems = $[1];
     className = $[2];
@@ -4654,76 +4670,89 @@ var PFlex = function PFlex(t0) {
     initCenter = $[4];
     initCenterCenter = $[5];
     initCenterJustifyContent = $[6];
-    justifyContent = $[7];
-    props = $[8];
-    spacing = $[9];
-    t1 = $[10];
+    initReverse = $[7];
+    initWrap = $[8];
+    justifyContent = $[9];
+    props = $[10];
+    spacing = $[11];
+    t1 = $[12];
   }
   var initRow = t1 === undefined ? false : t1;
   var t2;
-  if ($[11] !== initCenter || $[12] !== initCenterCenter || $[13] !== initCenterJustifyContent || $[14] !== initRow) {
+  if ($[13] !== initCenter || $[14] !== initCenterCenter || $[15] !== initCenterJustifyContent || $[16] !== initReverse || $[17] !== initRow || $[18] !== initWrap) {
     t2 = {
       row: initRow,
       center: initCenter,
       centerJustifyContent: initCenterJustifyContent,
-      centerCenter: initCenterCenter
+      centerCenter: initCenterCenter,
+      reverse: initReverse,
+      wrap: initWrap
     };
-    $[11] = initCenter;
-    $[12] = initCenterCenter;
-    $[13] = initCenterJustifyContent;
-    $[14] = initRow;
-    $[15] = t2;
+    $[13] = initCenter;
+    $[14] = initCenterCenter;
+    $[15] = initCenterJustifyContent;
+    $[16] = initReverse;
+    $[17] = initRow;
+    $[18] = initWrap;
+    $[19] = t2;
   } else {
-    t2 = $[15];
+    t2 = $[19];
   }
   var _useBreakpointValue = useBreakpointValue(t2),
     row = _useBreakpointValue.row,
     center = _useBreakpointValue.center,
     centerJustifyContent = _useBreakpointValue.centerJustifyContent,
-    centerCenter = _useBreakpointValue.centerCenter;
+    centerCenter = _useBreakpointValue.centerCenter,
+    reverse = _useBreakpointValue.reverse,
+    wrap = _useBreakpointValue.wrap;
   var t3;
-  if ($[16] !== className) {
+  if ($[20] !== className) {
     t3 = classNames("PFlex", className);
-    $[16] = className;
-    $[17] = t3;
+    $[20] = className;
+    $[21] = t3;
   } else {
-    t3 = $[17];
+    t3 = $[21];
   }
-  var t4 = row ? "row" : "column";
+  var t4 = row ? reverse ? "row-reverse" : "row" : reverse ? "column-reverse" : "column";
   var t5 = alignItems !== null && alignItems !== void 0 ? alignItems : center || centerCenter ? "center" : undefined;
   var t6 = justifyContent !== null && justifyContent !== void 0 ? justifyContent : centerJustifyContent || centerCenter ? "center" : undefined;
-  var t7 = gap !== null && gap !== void 0 ? gap : spacing;
-  var t8;
-  if ($[18] !== props || $[19] !== t3 || $[20] !== t4 || $[21] !== t5 || $[22] !== t6 || $[23] !== t7) {
-    t8 = /*#__PURE__*/React.createElement(PBox, _extends({
+  var t7 = wrap ? "wrap" : undefined;
+  var t8 = gap !== null && gap !== void 0 ? gap : spacing;
+  var t9;
+  if ($[22] !== props || $[23] !== t3 || $[24] !== t4 || $[25] !== t5 || $[26] !== t6 || $[27] !== t7 || $[28] !== t8) {
+    t9 = /*#__PURE__*/React.createElement(PBox, _extends({
       className: t3,
       component: "div",
       display: "flex",
       flexDirection: t4,
       alignItems: t5,
       justifyContent: t6,
-      gap: t7
+      flexWrap: t7,
+      gap: t8
     }, props));
-    $[18] = props;
-    $[19] = t3;
-    $[20] = t4;
-    $[21] = t5;
-    $[22] = t6;
-    $[23] = t7;
-    $[24] = t8;
+    $[22] = props;
+    $[23] = t3;
+    $[24] = t4;
+    $[25] = t5;
+    $[26] = t6;
+    $[27] = t7;
+    $[28] = t8;
+    $[29] = t9;
   } else {
-    t8 = $[24];
+    t9 = $[29];
   }
-  return t8;
-};var _excluded$3 = ["className", "spacing", "center", "centerVertical", "centerCenter", "alignItems", "justifyContent", "gap"];
+  return t9;
+};var _excluded$3 = ["className", "spacing", "center", "centerVertical", "centerCenter", "alignItems", "justifyContent", "gap", "reverse", "wrap"];
 var PFlexColumnBox = function PFlexColumnBox(t0) {
-  var $ = c(22);
+  var $ = c(28);
   var alignItems;
   var className;
   var gap;
   var initCenter;
   var initCenterCenter;
   var initCenterVertical;
+  var initReverse;
+  var initWrap;
   var justifyContent;
   var props;
   var spacing;
@@ -4737,6 +4766,8 @@ var PFlexColumnBox = function PFlexColumnBox(t0) {
     alignItems = _t.alignItems;
     justifyContent = _t.justifyContent;
     gap = _t.gap;
+    initReverse = _t.reverse;
+    initWrap = _t.wrap;
     props = _objectWithoutProperties(_t, _excluded$3);
     $[0] = t0;
     $[1] = alignItems;
@@ -4745,9 +4776,11 @@ var PFlexColumnBox = function PFlexColumnBox(t0) {
     $[4] = initCenter;
     $[5] = initCenterCenter;
     $[6] = initCenterVertical;
-    $[7] = justifyContent;
-    $[8] = props;
-    $[9] = spacing;
+    $[7] = initReverse;
+    $[8] = initWrap;
+    $[9] = justifyContent;
+    $[10] = props;
+    $[11] = spacing;
   } else {
     alignItems = $[1];
     className = $[2];
@@ -4755,63 +4788,76 @@ var PFlexColumnBox = function PFlexColumnBox(t0) {
     initCenter = $[4];
     initCenterCenter = $[5];
     initCenterVertical = $[6];
-    justifyContent = $[7];
-    props = $[8];
-    spacing = $[9];
+    initReverse = $[7];
+    initWrap = $[8];
+    justifyContent = $[9];
+    props = $[10];
+    spacing = $[11];
   }
   var t1;
-  if ($[10] !== initCenter || $[11] !== initCenterCenter || $[12] !== initCenterVertical) {
+  if ($[12] !== initCenter || $[13] !== initCenterCenter || $[14] !== initCenterVertical || $[15] !== initReverse || $[16] !== initWrap) {
     t1 = {
       center: initCenter,
       centerVertical: initCenterVertical,
-      centerCenter: initCenterCenter
+      centerCenter: initCenterCenter,
+      reverse: initReverse,
+      wrap: initWrap
     };
-    $[10] = initCenter;
-    $[11] = initCenterCenter;
-    $[12] = initCenterVertical;
-    $[13] = t1;
+    $[12] = initCenter;
+    $[13] = initCenterCenter;
+    $[14] = initCenterVertical;
+    $[15] = initReverse;
+    $[16] = initWrap;
+    $[17] = t1;
   } else {
-    t1 = $[13];
+    t1 = $[17];
   }
   var _useBreakpointValue = useBreakpointValue(t1),
     center = _useBreakpointValue.center,
     centerVertical = _useBreakpointValue.centerVertical,
-    centerCenter = _useBreakpointValue.centerCenter;
+    centerCenter = _useBreakpointValue.centerCenter,
+    reverse = _useBreakpointValue.reverse,
+    wrap = _useBreakpointValue.wrap;
   var t2;
-  if ($[14] !== className) {
+  if ($[18] !== className) {
     t2 = classNames("PFlexColumnBox", className);
-    $[14] = className;
-    $[15] = t2;
+    $[18] = className;
+    $[19] = t2;
   } else {
-    t2 = $[15];
+    t2 = $[19];
   }
-  var t3 = alignItems !== null && alignItems !== void 0 ? alignItems : center || centerCenter ? "center" : undefined;
-  var t4 = justifyContent !== null && justifyContent !== void 0 ? justifyContent : centerVertical || centerCenter ? "center" : undefined;
-  var t5 = gap !== null && gap !== void 0 ? gap : spacing;
-  var t6;
-  if ($[16] !== props || $[17] !== t2 || $[18] !== t3 || $[19] !== t4 || $[20] !== t5) {
-    t6 = /*#__PURE__*/React.createElement(PBox, _extends({
+  var t3 = reverse ? "column-reverse" : "column";
+  var t4 = alignItems !== null && alignItems !== void 0 ? alignItems : center || centerCenter ? "center" : undefined;
+  var t5 = justifyContent !== null && justifyContent !== void 0 ? justifyContent : centerVertical || centerCenter ? "center" : undefined;
+  var t6 = gap !== null && gap !== void 0 ? gap : spacing;
+  var t7 = wrap ? "wrap" : undefined;
+  var t8;
+  if ($[20] !== props || $[21] !== t2 || $[22] !== t3 || $[23] !== t4 || $[24] !== t5 || $[25] !== t6 || $[26] !== t7) {
+    t8 = /*#__PURE__*/React.createElement(PBox, _extends({
       className: t2,
       component: "div",
       display: "flex",
-      flexDirection: "column",
-      alignItems: t3,
-      justifyContent: t4,
-      gap: t5
+      flexDirection: t3,
+      alignItems: t4,
+      justifyContent: t5,
+      gap: t6,
+      flexWrap: t7
     }, props));
-    $[16] = props;
-    $[17] = t2;
-    $[18] = t3;
-    $[19] = t4;
-    $[20] = t5;
-    $[21] = t6;
+    $[20] = props;
+    $[21] = t2;
+    $[22] = t3;
+    $[23] = t4;
+    $[24] = t5;
+    $[25] = t6;
+    $[26] = t7;
+    $[27] = t8;
   } else {
-    t6 = $[21];
+    t8 = $[27];
   }
-  return t6;
-};var _excluded$2 = ["className", "row", "span", "inline", "center", "centerJustifyContent", "centerCenter", "wrap", "gap", "spacing", "flexWrap", "alignItems", "justifyContent"];
+  return t8;
+};var _excluded$2 = ["className", "row", "span", "inline", "center", "centerJustifyContent", "centerCenter", "wrap", "reverse", "gap", "spacing", "flexWrap", "alignItems", "justifyContent"];
 var PStack = function PStack(t0) {
-  var $ = c(35);
+  var $ = c(37);
   var alignItems;
   var className;
   var flexWrap;
@@ -4820,6 +4866,7 @@ var PStack = function PStack(t0) {
   var initCenterCenter;
   var initCenterJustifyContent;
   var initInline;
+  var initReverse;
   var initRow;
   var initSpan;
   var initWrap;
@@ -4836,6 +4883,7 @@ var PStack = function PStack(t0) {
     initCenterJustifyContent = _t.centerJustifyContent;
     initCenterCenter = _t.centerCenter;
     initWrap = _t.wrap;
+    initReverse = _t.reverse;
     gap = _t.gap;
     spacing = _t.spacing;
     flexWrap = _t.flexWrap;
@@ -4851,12 +4899,13 @@ var PStack = function PStack(t0) {
     $[6] = initCenterCenter;
     $[7] = initCenterJustifyContent;
     $[8] = initInline;
-    $[9] = initRow;
-    $[10] = initSpan;
-    $[11] = initWrap;
-    $[12] = justifyContent;
-    $[13] = props;
-    $[14] = spacing;
+    $[9] = initReverse;
+    $[10] = initRow;
+    $[11] = initSpan;
+    $[12] = initWrap;
+    $[13] = justifyContent;
+    $[14] = props;
+    $[15] = spacing;
   } else {
     alignItems = $[1];
     className = $[2];
@@ -4866,15 +4915,16 @@ var PStack = function PStack(t0) {
     initCenterCenter = $[6];
     initCenterJustifyContent = $[7];
     initInline = $[8];
-    initRow = $[9];
-    initSpan = $[10];
-    initWrap = $[11];
-    justifyContent = $[12];
-    props = $[13];
-    spacing = $[14];
+    initReverse = $[9];
+    initRow = $[10];
+    initSpan = $[11];
+    initWrap = $[12];
+    justifyContent = $[13];
+    props = $[14];
+    spacing = $[15];
   }
   var t1;
-  if ($[15] !== initCenter || $[16] !== initCenterCenter || $[17] !== initCenterJustifyContent || $[18] !== initInline || $[19] !== initRow || $[20] !== initSpan || $[21] !== initWrap) {
+  if ($[16] !== initCenter || $[17] !== initCenterCenter || $[18] !== initCenterJustifyContent || $[19] !== initInline || $[20] !== initReverse || $[21] !== initRow || $[22] !== initSpan || $[23] !== initWrap) {
     t1 = {
       row: initRow,
       span: initSpan,
@@ -4882,18 +4932,20 @@ var PStack = function PStack(t0) {
       center: initCenter,
       centerJustifyContent: initCenterJustifyContent,
       centerCenter: initCenterCenter,
-      wrap: initWrap
+      wrap: initWrap,
+      reverse: initReverse
     };
-    $[15] = initCenter;
-    $[16] = initCenterCenter;
-    $[17] = initCenterJustifyContent;
-    $[18] = initInline;
-    $[19] = initRow;
-    $[20] = initSpan;
-    $[21] = initWrap;
-    $[22] = t1;
+    $[16] = initCenter;
+    $[17] = initCenterCenter;
+    $[18] = initCenterJustifyContent;
+    $[19] = initInline;
+    $[20] = initReverse;
+    $[21] = initRow;
+    $[22] = initSpan;
+    $[23] = initWrap;
+    $[24] = t1;
   } else {
-    t1 = $[22];
+    t1 = $[24];
   }
   var _useBreakpointValue = useBreakpointValue(t1),
     row = _useBreakpointValue.row,
@@ -4902,24 +4954,25 @@ var PStack = function PStack(t0) {
     center = _useBreakpointValue.center,
     centerJustifyContent = _useBreakpointValue.centerJustifyContent,
     centerCenter = _useBreakpointValue.centerCenter,
-    wrap = _useBreakpointValue.wrap;
+    wrap = _useBreakpointValue.wrap,
+    reverse = _useBreakpointValue.reverse;
   var t2;
-  if ($[23] !== className) {
+  if ($[25] !== className) {
     t2 = classNames("PStack", className);
-    $[23] = className;
-    $[24] = t2;
+    $[25] = className;
+    $[26] = t2;
   } else {
-    t2 = $[24];
+    t2 = $[26];
   }
   var t3 = span ? "span" : "div";
   var t4 = inline ? "inline-flex" : "flex";
-  var t5 = row ? "row" : "column";
+  var t5 = row ? reverse ? "row-reverse" : "row" : reverse ? "column-reverse" : "column";
   var t6 = alignItems !== null && alignItems !== void 0 ? alignItems : center || centerCenter ? "center" : undefined;
   var t7 = justifyContent !== null && justifyContent !== void 0 ? justifyContent : centerJustifyContent || centerCenter ? "center" : undefined;
   var t8 = gap !== null && gap !== void 0 ? gap : spacing;
   var t9 = flexWrap !== null && flexWrap !== void 0 ? flexWrap : wrap ? "wrap" : "nowrap";
   var t10;
-  if ($[25] !== props || $[26] !== t2 || $[27] !== t3 || $[28] !== t4 || $[29] !== t5 || $[30] !== t6 || $[31] !== t7 || $[32] !== t8 || $[33] !== t9) {
+  if ($[27] !== props || $[28] !== t2 || $[29] !== t3 || $[30] !== t4 || $[31] !== t5 || $[32] !== t6 || $[33] !== t7 || $[34] !== t8 || $[35] !== t9) {
     t10 = /*#__PURE__*/React.createElement(PBox, _extends({
       className: t2,
       component: t3,
@@ -4930,18 +4983,18 @@ var PStack = function PStack(t0) {
       gap: t8,
       flexWrap: t9
     }, props));
-    $[25] = props;
-    $[26] = t2;
-    $[27] = t3;
-    $[28] = t4;
-    $[29] = t5;
-    $[30] = t6;
-    $[31] = t7;
-    $[32] = t8;
-    $[33] = t9;
-    $[34] = t10;
+    $[27] = props;
+    $[28] = t2;
+    $[29] = t3;
+    $[30] = t4;
+    $[31] = t5;
+    $[32] = t6;
+    $[33] = t7;
+    $[34] = t8;
+    $[35] = t9;
+    $[36] = t10;
   } else {
-    t10 = $[34];
+    t10 = $[36];
   }
   return t10;
 };var _excluded$1 = ["text", "options", "children", "onCopy"];

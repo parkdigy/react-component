@@ -13,14 +13,18 @@ export const PFlex = ({
   centerCenter: initCenterCenter,
   alignItems,
   justifyContent,
+  reverse: initReverse,
+  wrap: initWrap,
   gap,
   ...props
 }: Props) => {
-  const { row, center, centerJustifyContent, centerCenter } = useBreakpointValue({
+  const { row, center, centerJustifyContent, centerCenter, reverse, wrap } = useBreakpointValue({
     row: initRow,
     center: initCenter,
     centerJustifyContent: initCenterJustifyContent,
     centerCenter: initCenterCenter,
+    reverse: initReverse,
+    wrap: initWrap,
   });
 
   return (
@@ -28,9 +32,10 @@ export const PFlex = ({
       className={classNames('PFlex', className)}
       component='div'
       display='flex'
-      flexDirection={row ? 'row' : 'column'}
+      flexDirection={row ? (reverse ? 'row-reverse' : 'row') : reverse ? 'column-reverse' : 'column'}
       alignItems={alignItems ?? (center || centerCenter ? 'center' : undefined)}
       justifyContent={justifyContent ?? (centerJustifyContent || centerCenter ? 'center' : undefined)}
+      flexWrap={wrap ? 'wrap' : undefined}
       gap={gap ?? spacing}
       {...props}
     />

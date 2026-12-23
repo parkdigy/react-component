@@ -9,4 +9,6 @@ export interface PFlexProps extends Omit<PBoxProps, 'display' | 'flexDirection' 
   center?: PResponsiveValue<boolean>;
   centerJustifyContent?: PResponsiveValue<boolean>;
   centerCenter?: PResponsiveValue<boolean>;
+  reverse?: PResponsiveValue<boolean>;
+  wrap?: PResponsiveValue<boolean>;
 }

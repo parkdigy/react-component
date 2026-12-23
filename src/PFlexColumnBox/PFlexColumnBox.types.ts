@@ -8,4 +8,6 @@ export interface PFlexColumnBoxProps extends Omit<PBoxProps, 'ref' | 'display' |
   center?: PResponsiveValue<boolean>;
   centerVertical?: PResponsiveValue<boolean>;
   centerCenter?: PResponsiveValue<boolean>;
+  reverse?: PResponsiveValue<boolean>;
+  wrap?: PResponsiveValue<boolean>;
 }

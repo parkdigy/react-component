@@ -10,5 +10,6 @@ export interface PStackProps extends Omit<PBoxProps, 'ref' | 'display' | 'flexDi
     inline?: PResponsiveValue<boolean>;
     span?: PResponsiveValue<boolean>;
     wrap?: PResponsiveValue<boolean>;
+    reverse?: PResponsiveValue<boolean>;
     spacing?: PBoxProps['gap'];
 }

@@ -10,4 +10,5 @@ export interface PFlexRowBoxProps extends Omit<PBoxProps, 'ref' | 'display' | 'f
     span?: PResponsiveValue<boolean>;
     nowrap?: PResponsiveValue<boolean>;
     spacing?: PBoxProps['gap'];
+    reverse?: PResponsiveValue<boolean>;
 }

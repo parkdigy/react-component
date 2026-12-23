@@ -17,15 +17,17 @@ export const PFlexRowBox = ({
   nowrap: initNowrap,
   alignItems,
   justifyContent,
+  reverse: initReverse,
   ...props
 }: Props) => {
-  const { span, inline, center, centerHorizontal, centerCenter, nowrap } = useBreakpointValue({
+  const { span, inline, center, centerHorizontal, centerCenter, nowrap, reverse } = useBreakpointValue({
     span: initSpan,
     inline: initInline,
     center: initCenter,
     centerHorizontal: initCenterHorizontal,
     centerCenter: initCenterCenter,
     nowrap: initNowrap,
+    reverse: initReverse,
   });
 
   return (
@@ -37,6 +39,7 @@ export const PFlexRowBox = ({
       justifyContent={justifyContent ?? (centerHorizontal || centerCenter ? 'center' : undefined)}
       gap={gap ?? spacing}
       flexWrap={flexWrap ?? (nowrap ? 'nowrap' : 'wrap')}
+      flexDirection={reverse ? 'row-reverse' : 'row'}
       {...props}
     />
   );

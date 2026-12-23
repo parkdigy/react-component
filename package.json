@@ -2,7 +2,7 @@
   "name": "@pdg/react-component",
   "title": "Typescript React Component Module",
   "description": "Typescript React Component Module",
-  "version": "2.0.4",
+  "version": "2.0.5",
   "type": "module",
   "main": "./dist/index.js",
   "module": "./dist/index.esm.js",

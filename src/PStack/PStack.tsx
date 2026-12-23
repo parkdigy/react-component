@@ -13,6 +13,7 @@ export const PStack = ({
   centerJustifyContent: initCenterJustifyContent,
   centerCenter: initCenterCenter,
   wrap: initWrap,
+  reverse: initReverse,
   gap,
   spacing,
   flexWrap,
@@ -20,7 +21,7 @@ export const PStack = ({
   justifyContent,
   ...props
 }: Props) => {
-  const { row, span, inline, center, centerJustifyContent, centerCenter, wrap } = useBreakpointValue({
+  const { row, span, inline, center, centerJustifyContent, centerCenter, wrap, reverse } = useBreakpointValue({
     row: initRow,
     span: initSpan,
     inline: initInline,
@@ -28,6 +29,7 @@ export const PStack = ({
     centerJustifyContent: initCenterJustifyContent,
     centerCenter: initCenterCenter,
     wrap: initWrap,
+    reverse: initReverse,
   });
 
   return (
@@ -35,7 +37,7 @@ export const PStack = ({
       className={classNames('PStack', className)}
       component={span ? 'span' : 'div'}
       display={inline ? 'inline-flex' : 'flex'}
-      flexDirection={row ? 'row' : 'column'}
+      flexDirection={row ? (reverse ? 'row-reverse' : 'row') : reverse ? 'column-reverse' : 'column'}
       alignItems={alignItems ?? (center || centerCenter ? 'center' : undefined)}
       justifyContent={justifyContent ?? (centerJustifyContent || centerCenter ? 'center' : undefined)}
       gap={gap ?? spacing}
